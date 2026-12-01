@@ -6,11 +6,11 @@ Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [b
 
 ## Source layout
 
-- [packages/](packages/README.md): future standalone shared code, with descriptive package names.
+- [packages/](packages/README.md): 32 documented candidate source directories with descriptive names; no runtime implementations yet.
 - [assets/](assets/README.md): reviewed reusable static assets.
 - [Repository layout](docs/architecture/repository-layout.md): naming rules, directory responsibilities and illustrative package structure.
 - [STD-010](docs/standards/STD-010/README.md): public package format and local storage engine design.
-- [Licensing proposal](docs/licensing/README.md): proposed MIT license, pending approval. This is not an effective license grant.
+- [Licensing proposal](docs/licensing/README.md): proposed Boost Software License 1.0, pending approval. This is not an effective license grant.
 
 Run `python3 -m unittest discover -s tests -v` and `python3 tools/release_manifest.py verify --allow-missing` for baseline checks. These do not replace licensing, security or full release review.
 
