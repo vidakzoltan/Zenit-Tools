@@ -36,6 +36,7 @@ This is the actual source root for independently consumable, application-agnosti
 | [schema-compatibility/](schema-compatibility/README.md) | STD-029 | Schema compatibility |
 | [data-quality/](data-quality/README.md) | STD-030 | Data quality |
 | [pwa-offline/](pwa-offline/README.md) | STD-031 | PWA and offline |
+| [chart-diagram-engine/](chart-diagram-engine/README.md) | STD-032 | Chart and diagram engine |
 
 Each directory has a short bilingual README. Real `src/`, tests, examples and standard Composer/npm metadata will be added when implementing reviewed code. No fictitious entrypoint or empty runtime package is published. Actual package boundaries are subject to source audit and documented change review.
 

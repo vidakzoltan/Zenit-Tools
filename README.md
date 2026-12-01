@@ -2,11 +2,11 @@
 
 Zenit Webapp Tools – application-independent, versioned shared components for web applications.
 
-Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [bilingual standard catalog](docs/standards/STANDARD-CATALOG.md), [candidate registry](json/standards/registry.json) and [release contract](docs/release-contract.md). All 31 entries are candidates, not implemented packages. A published package must pass its licensing, security and compatibility checks. Consumers pin exact release and artifact hashes. No package is released yet.
+Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [bilingual standard catalog](docs/standards/STANDARD-CATALOG.md), [candidate registry](json/standards/registry.json) and [release contract](docs/release-contract.md). All 32 entries are candidates, not implemented packages. A published package must pass its licensing, security and compatibility checks. Consumers pin exact release and artifact hashes. No package is released yet.
 
 ## Source layout
 
-- [packages/](packages/README.md): 32 documented candidate source directories with descriptive names; no runtime implementations yet.
+- [packages/](packages/README.md): 33 documented candidate source directories with descriptive names; no runtime implementations yet.
 - [assets/](assets/README.md): reviewed reusable static assets.
 - [Repository layout](docs/architecture/repository-layout.md): naming rules, directory responsibilities and illustrative package structure.
 - [STD-010](docs/standards/STD-010/README.md): public package format and local storage engine design.
@@ -14,7 +14,7 @@ Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [b
 
 Run `python3 -m unittest discover -s tests -v` and `python3 tools/release_manifest.py verify --allow-missing` for baseline checks. These do not replace licensing, security or full release review.
 
-Development is tracked in #1; the local storage engine in #2.
+Development is tracked in #1; the local storage engine in #2 and the chart and diagram engine in #6.
 
 ## Deployment
 

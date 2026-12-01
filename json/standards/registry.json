@@ -682,6 +682,33 @@
       "tests": [],
       "consumers": [],
       "replaces": []
+    },
+    {
+      "id": "STD-032",
+      "title": "Chart and diagram engine",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "render chart or diagram",
+        "update chart or diagram",
+        "export chart or diagram"
+      ],
+      "aliases": [
+        "chart-diagram-engine",
+        "chart",
+        "diagram",
+        "data-visualization"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
     }
   ]
 }

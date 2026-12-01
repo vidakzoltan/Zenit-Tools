@@ -64,7 +64,7 @@ class RegistryBaseline(unittest.TestCase):
         schema = json.loads((ROOT / "json/schemas/standards-registry.schema.json").read_text())
         rows = data["standards"]
         self.assertEqual(data["schemaVersion"], 1)
-        self.assertEqual([x["id"] for x in rows], [f"STD-{i:03d}" for i in range(1,32)])
+        self.assertEqual([x["id"] for x in rows], [f"STD-{i:03d}" for i in range(1,33)])
         required = set(schema["properties"]["standards"]["items"]["required"])
         aliases = set()
         for row in rows:

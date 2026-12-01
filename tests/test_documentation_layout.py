@@ -27,7 +27,7 @@ class DocumentationLayout(unittest.TestCase):
                 self.assertIsNone(re.fullmatch(r"std[-_]?\d+", path.name, re.I))
 
     def test_candidate_source_directories_present(self):
-        expected = ["bootstrap","database","configuration","authentication","session","authorization","security","licensing","error-handling","package-format","local-storage-engine","audit","mcp","demo","maintenance-mode","file-transfer","document-engine","import-engine","export-engine","master-data","bulk-operations","backup-restore","theme","ui-components","lists-search","user-preferences","localization","error-reporting","workspace","schema-compatibility","data-quality","pwa-offline"]
+        expected = ["bootstrap","database","configuration","authentication","session","authorization","security","licensing","error-handling","package-format","local-storage-engine","audit","mcp","demo","maintenance-mode","file-transfer","document-engine","import-engine","export-engine","master-data","bulk-operations","backup-restore","theme","ui-components","lists-search","user-preferences","localization","error-reporting","workspace","schema-compatibility","data-quality","pwa-offline","chart-diagram-engine"]
         for name in expected:
             with self.subTest(package=name):
                 path = ROOT / "packages" / name / "README.md"
