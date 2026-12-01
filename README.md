@@ -7,3 +7,7 @@ Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [c
 Run `python3 -m unittest discover -s tests -v` and `python3 tools/release_manifest.py verify --allow-missing` for baseline checks. These do not replace licensing, security or full release review.
 
 Development is tracked in #1; the local storage engine in #2.
+
+## Deployment
+
+The root `.cpanel.yml` uses the standard `deployment.tasks` convention. The generic `DEPLOYPATH` points to the common webapps directory; `zenit-tools-release` is the fixed task dispatched by the managed merge-deployment worker. It is not a standalone shell command. The worker validates the descriptor and deploys only approved manifest-listed artifacts. Manual task execution and commit-only deployment are not supported. No account-specific paths, credentials or private deployment scripts are published.
