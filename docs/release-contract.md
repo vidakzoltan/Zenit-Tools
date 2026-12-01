@@ -1,0 +1,30 @@
+# Zenit-Tools release contract (proposed v1)
+
+## Package boundaries
+
+- `packages/`: application-independent PHP and JS/TS/WASM packages.
+- `assets/`: distributable common UI resources.
+- `json/`: public registries and schemas.
+- Documentation, source/build tooling and tests are not runtime deployment inputs unless explicitly included as an allowed runtime artifact.
+
+## Distribution manifest
+
+A release candidate contains `release/manifest.tsv` (ASCII-compatible UTF-8, no BOM). Despite the filename, each line follows the GNU `sha256sum` text convention: 64 lowercase hexadecimal SHA-256 characters, two ASCII spaces, then a repository-relative path. No header, blank lines, duplicate paths or absolute paths. Generate the manifest from the exact distributed bytes in a clean reproducible build. Only explicitly listed regular Git blobs are distributed; symlinks, submodules, hidden paths and traversal are forbidden.
+
+Supported roots are `packages/`, `assets/` and `json/`; each path segment starts with an ASCII letter or digit and contains only letters, digits, dot, underscore or hyphen. Runtime extensions currently allowed: php, js, mjs, css, json, wasm, svg, png, jpg, jpeg, webp, woff, woff2. Limits: 2,000 files, 32 MiB per file, 128 MiB total, 256 KiB manifest. Other types require a reviewed contract change. Source `.ts` files must be built to distributable JavaScript before inclusion.
+
+The manifest digest is the SHA-256 of its exact bytes. It identifies the candidate's file list and content; a digest alone is not a signature, license approval or proof of provenance. Before release, the maintainer must separately approve the manifest digest after license/third-party notices and SBOM review, secret scan, reproducible build, regression and compatibility checks. The release identity records the source commit, package versions, manifest digest and dependency lock. These controls are not yet a completed STANDARD-FIRST registry or release pipeline.
+
+## Consumer contract
+
+- Use a pinned release identity and verified manifest digest. A new release must not replace the bytes of an existing release or switch consumers automatically.
+- PHP libraries are loaded by a consumer's server-side integration, not invoked through a shared HTTP endpoint.
+- Browser bundles are delivered on the consumer's own origin; separate origins use a verified pinned artifact, not a mutable central URL. No central service is required by the local storage engine.
+- Consumers keep business rules, app definitions, database schemas, configuration and private data outside the shared generic packages.
+- No production credentials, private deployment configuration, logs or real customer data are permitted in this repository. Only synthetic examples and audited source are eligible for release.
+
+A docs-only commit does not constitute a release. No deployable package or manifest is supplied by this proposal. Publication and consumer rollout remain separate approvals.
+
+## Developer tooling
+
+Python 3.9+ required. Run `python3 tools/release_manifest.py generate packages/example/library.php` (illustrative path only). Select explicit built artifact paths, review stdout, save it as release/manifest.tsv, stage it and the listed files, then run `python3 tools/release_manifest.py verify`. Verification checks exact staged regular blobs, SHA-256, path and size limits. `--allow-missing` is for pre-release documentation/baseline only; it does not declare or approve a release. CI does not deploy or execute the listed artifacts.

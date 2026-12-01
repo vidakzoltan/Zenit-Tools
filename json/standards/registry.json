@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 1,
+  "standards": [
+    {
+      "id": "STD-001",
+      "title": "Bootstrap",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "initialize application"
+      ],
+      "aliases": [
+        "bootstrap"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-002",
+      "title": "Database",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "connect to database"
+      ],
+      "aliases": [
+        "database"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-003",
+      "title": "Configuration",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "load configuration"
+      ],
+      "aliases": [
+        "configuration"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-004",
+      "title": "Authentication and SSO",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "authenticate user"
+      ],
+      "aliases": [
+        "authentication-and-sso"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-005",
+      "title": "Session",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "manage session"
+      ],
+      "aliases": [
+        "session"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-006",
+      "title": "Authorization",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "check permission"
+      ],
+      "aliases": [
+        "authorization"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-007",
+      "title": "CSRF, escaping and validation",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "validate input, escape output, verify CSRF"
+      ],
+      "aliases": [
+        "csrf-escaping-and-validation"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-008",
+      "title": "License interface",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "validate entitlement"
+      ],
+      "aliases": [
+        "license-interface"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-009",
+      "title": "Error handling",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "classify error"
+      ],
+      "aliases": [
+        "error-handling"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-010",
+      "title": "Local storage engine",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "open and save local package"
+      ],
+      "aliases": [
+        "local-storage-engine"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-011",
+      "title": "Audit and mutation receipt",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "record mutation"
+      ],
+      "aliases": [
+        "audit-and-mutation-receipt"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-012",
+      "title": "Generic MCP and OAuth",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "handle MCP and OAuth"
+      ],
+      "aliases": [
+        "generic-mcp-and-oauth"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-013",
+      "title": "Demo",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "select demo environment"
+      ],
+      "aliases": [
+        "demo"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-014",
+      "title": "Maintenance mode",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "check maintenance state"
+      ],
+      "aliases": [
+        "maintenance-mode"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-015",
+      "title": "FTP and FTPS",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "transfer file"
+      ],
+      "aliases": [
+        "ftp-and-ftps"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-016",
+      "title": "Documents",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "generate document"
+      ],
+      "aliases": [
+        "documents"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-017",
+      "title": "Import",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "import records"
+      ],
+      "aliases": [
+        "import"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-018",
+      "title": "Export",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "export records"
+      ],
+      "aliases": [
+        "export"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-019",
+      "title": "Master-data CRUD",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "edit reference data"
+      ],
+      "aliases": [
+        "master-data-crud"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-020",
+      "title": "Bulk operations",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "execute batch operation"
+      ],
+      "aliases": [
+        "bulk-operations"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-021",
+      "title": "Backup and restore",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "create and restore backup"
+      ],
+      "aliases": [
+        "backup-and-restore"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-022",
+      "title": "Theme",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "select theme"
+      ],
+      "aliases": [
+        "theme"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-023",
+      "title": "UI",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "render component"
+      ],
+      "aliases": [
+        "ui"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-024",
+      "title": "Lists and search",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "filter and search records"
+      ],
+      "aliases": [
+        "lists-and-search"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-025",
+      "title": "User preferences",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "save user preference"
+      ],
+      "aliases": [
+        "user-preferences"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-026",
+      "title": "Localization",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "translate interface"
+      ],
+      "aliases": [
+        "localization"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-027",
+      "title": "Error reporting",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "report error"
+      ],
+      "aliases": [
+        "error-reporting"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-028",
+      "title": "Workspace",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "manage workspace"
+      ],
+      "aliases": [
+        "workspace"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-029",
+      "title": "Schema and dialect compatibility",
+      "priority": "P2",
+      "status": "candidate",
+      "operations": [
+        "check schema compatibility"
+      ],
+      "aliases": [
+        "schema-and-dialect-compatibility"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-030",
+      "title": "Data quality",
+      "priority": "P3",
+      "status": "candidate",
+      "operations": [
+        "evaluate data quality"
+      ],
+      "aliases": [
+        "data-quality"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    },
+    {
+      "id": "STD-031",
+      "title": "PWA and offline",
+      "priority": "P3",
+      "status": "candidate",
+      "operations": [
+        "manage offline application"
+      ],
+      "aliases": [
+        "pwa-and-offline"
+      ],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": [],
+      "tests": [],
+      "consumers": [],
+      "replaces": []
+    }
+  ]
+}
