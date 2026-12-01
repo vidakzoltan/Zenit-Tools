@@ -24,3 +24,7 @@ The manifest digest is the SHA-256 of its exact bytes. It identifies the candida
 - No production credentials, private deployment configuration, logs or real customer data are permitted in this repository. Only synthetic examples and audited source are eligible for release.
 
 A docs-only commit does not constitute a release. No deployable package or manifest is supplied by this proposal. Publication and consumer rollout remain separate approvals.
+
+## Developer tooling
+
+Python 3.9+ required. Run `python3 tools/release_manifest.py generate packages/example/library.php` (illustrative path only). Select explicit built artifact paths, review stdout, save it as release/manifest.tsv, stage it and the listed files, then run `python3 tools/release_manifest.py verify`. Verification checks exact staged regular blobs, SHA-256, path and size limits. `--allow-missing` is for pre-release documentation/baseline only; it does not declare or approve a release. CI does not deploy or execute the listed artifacts.
