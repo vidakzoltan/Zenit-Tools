@@ -14,5 +14,11 @@ jobs:
           persist-credentials: false
       - name: Candidate registry and manifest tests
         run: python3 -m unittest discover -s tests -v
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Local storage engine integration tests
+        run: node --test packages/local-storage-engine/tests/*.test.js
       - name: Validate release manifest when present
         run: python3 tools/release_manifest.py verify --allow-missing
