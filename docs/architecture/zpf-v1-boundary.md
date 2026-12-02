@@ -16,7 +16,7 @@ Use independent format, definition, profile, schema and engine/API versions. Onl
 
 Draft v1 uses a bounded classic ZIP subset, a portable lowercase ASCII path grammar, exact profile/schema matching and one self-contained SQLite 3 snapshot. These are reviewable design choices. ASCII applies to archive paths only. Applications can store Unicode labels and file names in their own data. Exact matching makes future upgrade paths explicit. A format reader may inventory the verified package before it has an application definition, but cannot activate it as an application workspace.
 
-The next design gate is an engine API and threat review covering the ZIP adapter's ability to enforce read bounds and header checks, SQLite import isolation, workspace locking, failed-save recovery and the browser capability matrix. Dependency selection, migration, engine release and application integration are later work.
+The [engine API draft](../standards/STD-010/engine-api.md) describes staged import, scoped editing and conditional save. The adapter review must demonstrate enforcement of ZIP bounds and header checks, SQLite import isolation, workspace locking, failed-save recovery and the browser capability matrix. Dependency selection, migration, engine release and application integration are later work.
 
 ## Háttér és döntés
 
@@ -32,6 +32,6 @@ A formátum, a definíció, a profil, a séma és a motor API-ja külön verzió
 
 A v1 tervezet méretkorlátos klasszikus ZIP-et, kisbetűs ASCII csomagútvonalakat, pontos profil- és sémaverzió-egyezést és önálló SQLite 3 adatbázis-pillanatképet használ. Ezek felülvizsgálható döntések. Az ASCII-korlát a csomagbeli utakra vonatkozik. Az alkalmazás a saját adataiban Unicode feliratokat és fájlneveket tárolhat. A pontos egyezés egyértelművé teszi, mikor kell migráció. Az olvasó alkalmazásdefiníció nélkül is ellenőrizheti és leltározhatja a csomagot, de alkalmazás-munkaterületté csak megbízható definíció alapján nyithatja meg.
 
-A következő tervezési lépés a motor API-ja és a biztonsági felülvizsgálat. Ez kiterjed a ZIP-adapter korlát- és fejléc-ellenőrzésére, az SQLite-import elkülönítésére, a munkaterület zárolására, a sikertelen mentés utáni helyreállításra és a böngészőképességekre. A függőségválasztás, a migráció, a motorkiadás és az alkalmazásintegráció későbbi feladat.
+A [motor API-tervezete](../standards/STD-010/engine-api.md) leírja az előkészített importot, a tranzakcióra korlátozott szerkesztést és a feltételes mentést. Az adapterek felülvizsgálatakor igazolni kell a ZIP-korlátok és -fejlécek ellenőrzését, az SQLite-import elkülönítését, a munkaterület zárolását és a hibás mentés utáni helyreállítást. A böngészőképességeket külön vizsgálat rögzíti. A függőségválasztás, a migráció, a motorkiadás és az alkalmazásintegráció későbbi feladat.
 
 [English format draft](../standards/STD-010/package-format.md) · [Magyar formátumtervezet](../standards/STD-010/package-format.hu.md)
