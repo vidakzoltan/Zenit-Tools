@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZPF v1 manifest (candidate)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "applicationId",
+    "profile",
+    "schema",
+    "databasePath",
+    "requiredCapabilities",
+    "packageId",
+    "revision"
+  ],
+  "properties": {
+    "format": {
+      "const": "zenit-package-format"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "applicationId": {
+      "$ref": "#/$defs/id"
+    },
+    "profile": {
+      "$ref": "#/$defs/versionedId"
+    },
+    "schema": {
+      "$ref": "#/$defs/versionedId"
+    },
+    "databasePath": {
+      "$ref": "#/$defs/path"
+    },
+    "requiredCapabilities": {
+      "const": [
+        "sqlite3"
+      ]
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+(?![\\s\\S])"
+    },
+    "versionedId": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "path": {
+      "type": "string",
+      "maxLength": 240,
+      "pattern": "^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9_-])?(?:/[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9_-])?)*(?![\\s\\S])"
+    }
+  }
+}

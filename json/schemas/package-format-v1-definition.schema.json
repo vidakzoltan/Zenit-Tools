@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZPF v1 definition (candidate)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "definitionVersion",
+    "formatVersion",
+    "applicationId",
+    "profile",
+    "schema",
+    "databasePath",
+    "requiredCapabilities",
+    "fileExtension",
+    "sqliteApplicationId",
+    "attachmentRoots",
+    "requiredFiles"
+  ],
+  "properties": {
+    "definitionVersion": {
+      "const": 1
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "applicationId": {
+      "$ref": "#/$defs/id"
+    },
+    "profile": {
+      "$ref": "#/$defs/versionedId"
+    },
+    "schema": {
+      "$ref": "#/$defs/versionedId"
+    },
+    "databasePath": {
+      "$ref": "#/$defs/path"
+    },
+    "requiredCapabilities": {
+      "const": [
+        "sqlite3"
+      ]
+    },
+    "fileExtension": {
+      "type": "string",
+      "pattern": "^\\.[a-z0-9]{1,16}(?![\\s\\S])"
+    },
+    "sqliteApplicationId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "attachmentRoots": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9_-])?(?![\\s\\S])"
+      }
+    },
+    "requiredFiles": {
+      "type": "array",
+      "maxItems": 4093,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/path"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+(?![\\s\\S])"
+    },
+    "versionedId": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "path": {
+      "type": "string",
+      "maxLength": 240,
+      "pattern": "^[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9_-])?(?:/[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9_-])?)*(?![\\s\\S])"
+    }
+  }
+}

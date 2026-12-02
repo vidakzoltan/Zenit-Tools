@@ -1,0 +1,25 @@
+{
+  "definitionVersion": 1,
+  "formatVersion": 1,
+  "applicationId": "example.task-list",
+  "profile": {
+    "id": "example.task-list.local",
+    "version": 1
+  },
+  "schema": {
+    "id": "example.task-list.sqlite",
+    "version": 1
+  },
+  "databasePath": "state/tasks.sqlite3",
+  "requiredCapabilities": [
+    "sqlite3"
+  ],
+  "fileExtension": ".taskzip",
+  "sqliteApplicationId": 1414744881,
+  "attachmentRoots": [
+    "notes"
+  ],
+  "requiredFiles": [
+    "notes/welcome.txt"
+  ]
+}

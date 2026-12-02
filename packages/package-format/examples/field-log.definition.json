@@ -1,0 +1,26 @@
+{
+  "definitionVersion": 1,
+  "formatVersion": 1,
+  "applicationId": "example.field-log",
+  "profile": {
+    "id": "example.field-log.portable",
+    "version": 2
+  },
+  "schema": {
+    "id": "example.field-log.sqlite",
+    "version": 3
+  },
+  "databasePath": "observations.sqlite",
+  "requiredCapabilities": [
+    "sqlite3"
+  ],
+  "fileExtension": ".fieldzip",
+  "sqliteApplicationId": 1179404081,
+  "attachmentRoots": [
+    "readings",
+    "media"
+  ],
+  "requiredFiles": [
+    "readings/units.txt"
+  ]
+}
