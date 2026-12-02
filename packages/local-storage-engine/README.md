@@ -1,11 +1,53 @@
 # Local storage engine
 
-**Status: candidate — reserved source directory, documentation only.**
+**Status: candidate. Initial engine implementation for development and review.**
 
 Standard reference: STD-010. See the [standard catalog](../../docs/standards/STANDARD-CATALOG.md).
 
-Local package lifecycle and storage adapters.
+The [source entrypoint](src/index.js) is a native JavaScript module with no runtime package dependencies. It runs with `Blob`, `structuredClone` and Web Crypto `randomUUID()`. Consumers provide format and database adapters. The included save target keeps snapshots in memory for development and testing.
 
-Magyarul: Helyi csomagéletciklus és tárolóadapterek.
+```js
+import { LocalStorageEngine, createMemoryTarget } from "./src/index.js";
 
-No runtime code, installable package, API, version or released artifact exists here yet. Implementation boundaries and necessary dependencies will be validated by consumer source audits. No application-specific business logic or mandatory project service dependency is allowed.
+const engine = new LocalStorageEngine({ format: formatAdapter, database: databaseAdapter });
+const workspace = await engine.create(definition);
+const target = createMemoryTarget();
+await engine.edit(workspace, (transaction, files) => {
+    files.add(attachmentPath, attachmentBlob);
+});
+const identity = await engine.save(workspace, target);
+const { archive } = engine.backup(workspace);
+engine.close(workspace);
+```
+
+`definition` comes from the application. In the example the adapters and attachment are supplied by the host. `validate` reports container or application validation, and `open` and `restore` require application validation. The engine copies the definition when opening a workspace. The same package UUID can have only one open workspace per application in each engine instance. Use a separate instance per user scope and close its workspaces when they are no longer in use.
+
+## Adapter contract
+
+The asynchronous adapter calls may also return values synchronously. The optional engine operation options are `signal` and `onProgress`. Format and database adapters receive both and the engine's `maxBytes`. The current default is 64 MiB per archive and 64 MiB for all expanded workspace files combined. This limit is for the in-memory implementation. The format's own limits still apply.
+
+| Adapter method | Responsibility |
+|---|---|
+| `format.read(archive, definition, context)` | Verify the bounded container and its integrity before returning `{ manifest, integrityDigest }`. With a definition, return the staged `database` Blob and `attachments` Map as well. The digest identifies the verified integrity list. |
+| `format.checkLayout({ database, attachments }, definition, context)` | Validate attachment paths, presence of required files and profile limits before activation or edit commit. |
+| `format.write({ packageId, revision, database, attachments }, definition, context)` | Produce a Blob with the requested identity and exact snapshot bytes. The engine independently calls the read and database checks on the returned archive before committing it. |
+| `database.create(definition, context)` | Initialize a trusted application schema and return `{ database, attachments }`. |
+| `database.verify(database, definition, context)` | Validate the supplied snapshot using a restricted read-only database check and trusted application rules. |
+| `database.read(database, callback, definition, context)` | Invoke the callback once with a read-only transaction. Return its result and close the transaction when it settles. |
+| `database.edit(database, callback, definition, context)` | Run the callback once in a write transaction over a staged copy and return `{ database, value }` only on success. Never mutate the input snapshot. |
+| `target.commit(expected, candidate)` | Atomically compare the verified current identity with `expected` (or check absence for `null`). Publish `candidate` and return `saved`, or return `conflict` or `unknown`. |
+| `target.readIdentity(context)` | Return the verified target identity or `null` for confirmed absence. An unreadable or unverifiable target throws. |
+
+`read` and `edit` take a callback receiving the database adapter's transaction and an attachment interface. It provides `get` and `list`. Edit also provides `add` and `remove`. The engine only replaces the working database and attachments after both adapter checks pass. Use `state` to read the confirmed archive revision, dirty state and uncertain-save state.
+
+`save` uses conditional replacement. An imported archive can first use `adopt(workspace, emptyTarget)` to copy its verified revision into an empty managed target. After an uncertain commit, `resolveSave` reads the target before confirming, retrying the same candidate or reporting a revision conflict. `saveAs` produces a fork with an independent identity. `backup` returns the last confirmed archive. `restore` creates a new workspace from a validated backup.
+
+The browser ZIP validator, SQLite WASM worker and durable OPFS or filesystem targets are subsequent work. The memory target coordinates writers that share the same target object during one session.
+
+## Ellenőrzés és használat
+
+A motor közös munkaterület-kezelést, tranzakcióhoz kötött szerkesztést, ellenőrzött mentést, exportot és visszaállítást ad. Az alkalmazás saját definíciót és adaptereket ad hozzá. Az első változat memóriában fut. A 64 MiB-os keret külön érvényes az archívumra és a teljes kibontott munkapéldányra. A böngészős ZIP-validátor, a SQLite WASM worker és a tartós OPFS-mentés külön fejlesztés.
+
+Node.js 24 és Python 3 mellett a repó gyökeréből futtatható a `node --test packages/local-storage-engine/tests/*.test.js`. A két szintetikus profil valódi ZIP- és SQLite-fájlokon halad végig. A tesztadapterek kizárólag ellenőrzött példákat kezelnek.
+
+[Engine API draft / Motor-API-tervezet](../../docs/standards/STD-010/engine-api.md)
