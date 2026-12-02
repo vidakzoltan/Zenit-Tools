@@ -1,6 +1,6 @@
 # Shared packages / Közös csomagok
 
-This is the actual source root for independently consumable, application-agnostic packages. The following directories are present now as documented candidate locations, not implemented or released packages.
+This is the source root for independently consumable, application-agnostic packages. The directories below document candidate standards. The local storage engine has an initial implementation under review.
 
 | Directory | Standard reference | Purpose |
 |---|---|---|
@@ -39,4 +39,4 @@ This is the actual source root for independently consumable, application-agnosti
 
 Each directory has a short bilingual README. Real `src/`, tests, examples and standard Composer/npm metadata will be added when implementing reviewed code. No fictitious entrypoint or empty runtime package is published. Actual package boundaries are subject to source audit and documented change review.
 
-Magyarul: a beszédes forráskönyvtárak már léteznek, de egyelőre csak dokumentációt tartalmaznak. A standardazonosító hivatkozás, nem csomagnév. Lásd a [repository layout](../docs/architecture/repository-layout.md) és [standard catalog](../docs/standards/STANDARD-CATALOG.md) dokumentumokat.
+Magyarul a könyvtárak a jelölt standardokat dokumentálják. A helyi tárolómotor első implementációja felülvizsgálat alatt áll. A [mappaszerkezet](../docs/architecture/repository-layout.md) és a [standardkatalógus](../docs/standards/STANDARD-CATALOG.md) írja le az elnevezéseket és a felelősségi köröket.
