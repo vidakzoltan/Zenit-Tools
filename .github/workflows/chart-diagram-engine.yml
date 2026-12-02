@@ -1,0 +1,25 @@
+name: Chart and diagram engine
+on:
+  pull_request:
+    paths:
+      - 'packages/chart-diagram-engine/**'
+      - '.github/workflows/chart-diagram-engine.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/chart-diagram-engine/**'
+      - '.github/workflows/chart-diagram-engine.yml'
+permissions:
+  contents: read
+jobs:
+  chart-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node --test packages/chart-diagram-engine/tests/*.test.js

@@ -1,6 +1,6 @@
 # Standard catalog / Standardkatalógus
 
-All 31 entries are candidates; no implementation, entrypoint, or released package is asserted here. See [registry](../../json/standards/registry.json) for machine-readable identifiers and status. Package boundaries follow source audits.
+All 32 entries are candidates; no implementation, entrypoint, or released package is asserted here. See [registry](../../json/standards/registry.json) for machine-readable identifiers and status. Package boundaries follow source audits.
 
 | STD-ID | English purpose | Magyar funkcionális leírás |
 |---|---|---|
@@ -35,5 +35,6 @@ All 31 entries are candidates; no implementation, entrypoint, or released packag
 | STD-029 | Schema and dialect compatibility | Sémaverzió, dialektus és képességkompatibilitás |
 | STD-030 | Declarative data-quality evaluation | Adatminőség, teljesség, konzisztencia |
 | STD-031 | PWA and offline capabilities | PWA, app shell, gyorsítótár, offline működés |
+| STD-032 | Chart and diagram engine: statistical and technical visualization | Statisztikai és műszaki diagramok megjelenítése, interakció és exportadapterek |
 
-P1: STD-001–012; P2: STD-013–029; P3: STD-030–031. The lifecycle follows candidate, experimental, stable, deprecated and retired; promotion requires registry and test evidence. Full bilingual per-standard specifications are developed with actual implementations, not empty placeholders. No domain schema or application-specific service belongs in these standards.
+P1: STD-001–012; P2: STD-013–029, STD-032; P3: STD-030–031. The lifecycle follows candidate, experimental, stable, deprecated and retired; promotion requires registry and test evidence. Full bilingual per-standard specifications are developed with actual implementations, not empty placeholders. No domain schema or application-specific service belongs in these standards.

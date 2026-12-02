@@ -1,0 +1,6 @@
+{
+  "name": "@zenit-tools/chart-diagram-engine",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.js"
+}
