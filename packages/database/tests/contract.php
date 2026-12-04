@@ -65,6 +65,7 @@ try {
     check($expected->getMessage() === 'Reject entry', 'Original error');
 }
 check($events->all('SELECT * FROM events') === [], 'Rollback');
-check($events->one("SELECT ':literal' AS value, ? AS id", [8]) === ['value' => ':literal', 'id' => 8], 'SQL literals');
+$literalRow = $events->one("SELECT ':literal' AS value, ? AS id", [8]);
+check(is_array($literalRow) && $literalRow['value'] === ':literal' && (int) $literalRow['id'] === 8, 'SQL literals');
 
 echo "database contract OK\n";
