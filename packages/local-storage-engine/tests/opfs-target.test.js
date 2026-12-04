@@ -52,7 +52,7 @@ test("conditional managed saves survive target re-creation and isolate local sco
     assert.equal(await b.commit(null,two),"conflict");
     const results=await Promise.all([a.commit(one.identity,two),b.commit(one.identity,candidate(3))]);
     assert.deepEqual(results.sort(),["conflict","saved"]);
-    assert.equal((await a.readIdentity()).revision,2);
+    assert.ok([2,3].includes((await a.readIdentity()).revision));
     assert.equal(await (await target(p,"user-b")).readIdentity(),null);
     assert.equal(await (await target(p,"user-a","library-b")).readIdentity(),null);
 });

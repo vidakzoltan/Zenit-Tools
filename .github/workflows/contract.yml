@@ -22,5 +22,9 @@ jobs:
         run: node --test packages/local-storage-engine/tests/*.test.js
       - name: ZPF format adapter tests
         run: node --test packages/package-format/tests/*.test.js
+      - name: Candidate SQLite WASM runtime (test-only pinned package)
+        run: npm install --prefix packages/local-storage-engine --ignore-scripts --no-audit --no-fund --no-save --package-lock=false @sqlite.org/sqlite-wasm@3.54.1-build1
+      - name: Real SQLite WASM and ZPF integration
+        run: node --test packages/local-storage-engine/tests/sqlite-wasm.integration.js
       - name: Validate release manifest when present
         run: python3 tools/release_manifest.py verify --allow-missing
