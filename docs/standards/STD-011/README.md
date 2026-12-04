@@ -18,7 +18,8 @@ rolls back both business data and the reservation.
 validation. It uses row locking on MySQL/MariaDB and a separate SQLite mode
 for synthetic tests or SQLite consumer adapters; database selection and schema
 creation remain the consumer's task. The ID column must be unique, the
-connection must be the same as the business mutation, and the consumer must
+connection must be the same as the business mutation (checked by the receipt
+coordinator), and the consumer must
 not manually commit or perform nontransactional side effects inside `work`.
 The host handles deadlock retries using the original request ID and payload,
 and only after verifying the previous outcome. No HTTP, OAuth, approval-token

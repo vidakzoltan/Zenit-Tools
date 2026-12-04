@@ -54,6 +54,12 @@ $journal->exec('CREATE TABLE events (id INTEGER PRIMARY KEY, event TEXT NOT NULL
 $ledgerB = new PdoReceiptLedger($journal, 'ledger_b', 'rid', 'hash_value', 'receipt', 'sqlite');
 $digestB = ReceiptIdentity::fingerprint('append', ['event' => 'first']);
 try {
+    MutationReceipts::apply($journal, $ledgerA, 'journal:wrong', $digestB, static fn (): array => []);
+    throw new RuntimeException('Expected cross-connection rejection');
+} catch (LogicException $expected) {
+    check(str_contains($expected->getMessage(), 'same connection'), 'Different connections rejected');
+}
+try {
     MutationReceipts::apply($journal, $ledgerB, 'journal:0001', $digestB, static function (PDO $pdo): array {
         $pdo->exec("INSERT INTO events (event) VALUES ('first')");
         throw new RuntimeException('Write failed');

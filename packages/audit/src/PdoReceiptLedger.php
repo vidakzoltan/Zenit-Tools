@@ -33,6 +33,11 @@ final class PdoReceiptLedger implements ReceiptLedger
         $this->result = self::quote($resultColumn);
     }
 
+    public function connection(): PDO
+    {
+        return $this->connection;
+    }
+
     public function begin(string $requestId, string $digest): ?array
     {
         ReceiptIdentity::validate($requestId, $digest);

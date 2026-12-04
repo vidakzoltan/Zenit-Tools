@@ -19,6 +19,9 @@ final class MutationReceipts
         callable $work,
     ): array {
         ReceiptIdentity::validate($requestId, $digest);
+        if ($ledger->connection() !== $connection) {
+            throw new LogicException('Receipt and business mutation must use the same connection.');
+        }
         if ($connection->inTransaction()) {
             throw new LogicException('A mutation transaction is already active.');
         }
