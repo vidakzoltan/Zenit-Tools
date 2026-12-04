@@ -38,6 +38,7 @@ export function createSqliteWorkerAdapter({
             port1.close();
         }
         function rejectAll(error) {
+            if (closed) return;
             readyReject?.(error);
             for (const [, reject] of pending.values()) reject(error);
             pending.clear();
@@ -46,7 +47,10 @@ export function createSqliteWorkerAdapter({
         }
         function crash() { rejectAll(failure("WORKER_FAILED")); }
         function cancel() {
-            try { port1.postMessage({ type: "cancel" }); } catch { crash(); }
+            try { port1.postMessage({ type: "cancel" }); } catch {}
+            // SQLite is synchronous inside the worker. Its event loop may not
+            // receive the cancellation message until the current call yields.
+            rejectAll(failure("CANCELLED"));
         }
         port1.onmessage = ({ data }) => {
             if (data?.type === "ready") readyResolve?.();
@@ -71,6 +75,8 @@ export function createSqliteWorkerAdapter({
         worker.addEventListener?.("error", crash);
         worker.addEventListener?.("messageerror", crash);
         context?.signal?.addEventListener?.("abort", cancel, { once: true });
+        if (context?.signal?.aborted) cancel();
+        if (closed) return { ready, complete, query, end, pending };
         try {
             const requestedMaxBytes = Number.isSafeInteger(context?.maxBytes) && context.maxBytes > 0
                 ? Math.min(context.maxBytes, maxBytes) : maxBytes;
