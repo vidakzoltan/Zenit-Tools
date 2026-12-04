@@ -1,6 +1,6 @@
 # Database
 
-**Status: candidate — reserved source directory, documentation only.**
+**Status: candidate — initial PHP source, no approved release.**
 
 Standard reference: STD-002. See the [standard catalog](../../docs/standards/STANDARD-CATALOG.md).
 
@@ -8,4 +8,10 @@ Connections, parameterized queries and transaction management.
 
 Magyarul: Adatbázis-kapcsolatok, paraméterezett lekérdezések és tranzakciók.
 
-No runtime code, installable package, API, version or released artifact exists here yet. Implementation boundaries and necessary dependencies will be validated by consumer source audits. No application-specific business logic or mandatory project service dependency is allowed.
+The dependency-free PHP source offers a validated MySQL/MariaDB PDO connection,
+strict named or positional parameter binding and an explicit transaction
+boundary. Consumers supply credentials, statements, ownership checks and
+schema policy. The SQLite WASM adapter for local packages belongs to STD-010.
+See [the versioned candidate contract](../../docs/standards/STD-002/README.md).
+The Composer metadata describes this source tree; no license or release has
+yet been approved.

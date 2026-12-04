@@ -40,8 +40,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-002/README.md"],
+      "tests": ["packages/database/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },
@@ -150,8 +150,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-007/README.md"],
+      "tests": ["packages/security/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },
@@ -238,8 +238,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-011/README.md"],
+      "tests": ["packages/audit/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },

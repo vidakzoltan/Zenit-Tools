@@ -1,7 +1,6 @@
 # Shared packages / Közös csomagok
 
-This is the source root for independently consumable, application-agnostic packages. The directories below document candidate standards and link to development implementations where available.
-This is the source root for independently consumable, application-agnostic packages. The directories below document candidate standards. The local storage engine has an initial implementation under review.
+This is the source root for independently consumable, application-agnostic packages. The directories below document candidate standards and link to development implementations where available. Database, security and mutation receipts have initial PHP source; local storage and chart rendering have development implementations. None of these candidates is an approved release.
 
 | Directory | Standard reference | Purpose |
 |---|---|---|
@@ -39,7 +38,6 @@ This is the source root for independently consumable, application-agnostic packa
 | [pwa-offline/](pwa-offline/README.md) | STD-031 | PWA and offline |
 | [chart-diagram-engine/](chart-diagram-engine/README.md) | STD-032 | Chart and diagram engine |
 
-Each directory has a short bilingual README. Real `src/`, tests, examples and standard Composer/npm metadata will be added when implementing reviewed code. No fictitious entrypoint or empty runtime package is published. Actual package boundaries are subject to source audit and documented change review.
+Each directory has a short bilingual README. Source, tests and Composer/npm metadata exist only where an implementation has begun. No fictitious entrypoint or empty runtime package is published. Actual package boundaries are subject to source audit and documented change review.
 
 Magyarul a könyvtárak a jelölt standardokat dokumentálják, és hivatkoznak az elérhető fejlesztési implementációkra. A [mappaszerkezet](../docs/architecture/repository-layout.md) és a [standardkatalógus](../docs/standards/STANDARD-CATALOG.md) rögzíti az elnevezéseket és a felelősségi köröket.
-Magyarul a könyvtárak a jelölt standardokat dokumentálják. A helyi tárolómotor első implementációja felülvizsgálat alatt áll. A [mappaszerkezet](../docs/architecture/repository-layout.md) és a [standardkatalógus](../docs/standards/STANDARD-CATALOG.md) írja le az elnevezéseket és a felelősségi köröket.

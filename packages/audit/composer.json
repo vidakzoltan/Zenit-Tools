@@ -1,0 +1,7 @@
+{
+  "name": "zenit-tools/audit",
+  "description": "Application-neutral transactional mutation receipts (candidate)",
+  "type": "library",
+  "require": {"php": ">=8.2", "ext-pdo": "*"},
+  "autoload": {"psr-4": {"ZenitTools\\Audit\\": "src/"}}
+}
