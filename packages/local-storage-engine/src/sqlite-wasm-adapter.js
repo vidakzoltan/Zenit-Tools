@@ -126,9 +126,9 @@ export function createSqliteWasmAdapter({sqlite3, schemas}) {
         const tables=new Set(expected.filter(r=>r.type==="table"&&!r.name.startsWith("sqlite_")).map(r=>r.name));
         db.checkRc(capi.sqlite3_set_authorizer(db.pointer,(_ignored,action,a,b,dbName)=>{
             if(action===capi.SQLITE_SELECT) return capi.SQLITE_OK;
-            // SQLite reports no database name for a columnless table read (e.g. COUNT(*)).
+            // SQLite reports no database name for a columnless table read (e.g. COUNT(*)); the pinned WASM wrapper uses numeric 0.
             // ATTACH and TEMP creation are denied, and the known main-schema allowlist still applies.
-            if(action===capi.SQLITE_READ && (dbName==="main" || ((dbName==null || dbName==="") && (b==null || b===""))) && readable.has(a) && !a.startsWith("sqlite_")) return capi.SQLITE_OK;
+            if(action===capi.SQLITE_READ && (dbName==="main" || ((dbName===0 || dbName==null) && b==="")) && readable.has(a) && !a.startsWith("sqlite_")) return capi.SQLITE_OK;
             if(action===capi.SQLITE_FUNCTION && SQL_FUNCTIONS.has((b??"").toLowerCase())) return capi.SQLITE_OK;
             if(writable && dbName==="main" && tables.has(a) &&
                 [capi.SQLITE_INSERT,capi.SQLITE_UPDATE,capi.SQLITE_DELETE].includes(action)) return capi.SQLITE_OK;

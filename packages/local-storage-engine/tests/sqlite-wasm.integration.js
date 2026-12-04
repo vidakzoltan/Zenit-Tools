@@ -50,7 +50,6 @@ test("runtime authorizer columnless-read callback contract",()=>{
             observed.push({action,a,b,dbName,trigger});return sqlite3.capi.SQLITE_OK;
         },0));
         raw.exec("SELECT count(*) AS n FROM sample");
-        console.log("Synthetic COUNT authorizer callbacks:",JSON.stringify(observed));
-        assert.ok(observed.some(row=>row.action===sqlite3.capi.SQLITE_READ&&row.a==="sample"));
+        assert.ok(observed.some(row=>row.action===sqlite3.capi.SQLITE_READ&&row.a==="sample"&&row.b===""&&(row.dbName===0||row.dbName==null)));
     } finally {raw.close();}
 });
