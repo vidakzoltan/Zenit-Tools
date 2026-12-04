@@ -105,7 +105,12 @@ export function createSqliteWorkerAdapter({
         });
         let value;
         try {
-            value = await callback(tx);
+            // A callback may be waiting on unrelated application work. A worker
+            // failure or timeout must still release the caller and close tx.
+            value = await Promise.race([
+                Promise.resolve().then(() => callback(tx)),
+                channel.complete.then(() => { throw failure("WORKER_PROTOCOL"); }),
+            ]);
             if (channel.pending.size) throw failure("UNAWAITED_QUERY");
             channel.end("done");
             const result = await channel.complete;

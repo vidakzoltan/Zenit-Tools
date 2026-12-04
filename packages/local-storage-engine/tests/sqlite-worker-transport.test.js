@@ -3,7 +3,7 @@ import test from "node:test";
 import { MessageChannel } from "node:worker_threads";
 import { createSqliteWorkerAdapter, installSqliteWorkerHost } from "../src/index.js";
 
-function fixture() {
+function fixture({ clientTimeoutMs = 2000, sessionTimeoutMs = 2000 } = {}) {
     let listener;
     const scope = {
         addEventListener(_type, callback) { listener = callback; },
@@ -28,9 +28,9 @@ function fixture() {
             return { database: new Blob(["changed"]), value };
         },
     };
-    const uninstall = installSqliteWorkerHost({ scope, databaseAdapter, sessionTimeoutMs: 2000 });
+    const uninstall = installSqliteWorkerHost({ scope, databaseAdapter, sessionTimeoutMs });
     const worker = { postMessage(data) { queueMicrotask(() => listener({ data })); } };
-    return { adapter: createSqliteWorkerAdapter({ worker, MessageChannelCtor: MessageChannel, timeoutMs: 2000 }), calls, uninstall };
+    return { adapter: createSqliteWorkerAdapter({ worker, MessageChannelCtor: MessageChannel, timeoutMs: clientTimeoutMs }), calls, uninstall };
 }
 
 test("worker transport returns snapshots and scopes asynchronous queries", async () => {
@@ -71,4 +71,24 @@ test("unawaited writes fail before a snapshot can be committed", async () => {
         controller.abort();
         await assert.rejects(adapter.verify(database, {}, { signal: controller.signal }));
     } finally { uninstall(); }
+});
+
+test("abort and timeout release callers with stalled callbacks", async () => {
+    const cancelled = fixture({ clientTimeoutMs: 250, sessionTimeoutMs: 250 });
+    try {
+        const { database } = await cancelled.adapter.create({});
+        const controller = new AbortController();
+        const reading = cancelled.adapter.read(database, () => new Promise(() => {}), {}, { signal: controller.signal });
+        setTimeout(() => controller.abort(), 5);
+        await assert.rejects(reading, { code: "CANCELLED" });
+    } finally { cancelled.uninstall(); }
+
+    const timedOut = fixture({ clientTimeoutMs: 20, sessionTimeoutMs: 40 });
+    try {
+        const { database } = await timedOut.adapter.create({});
+        await assert.rejects(
+            timedOut.adapter.read(database, () => new Promise(() => {}), {}),
+            { code: "WORKER_TIMEOUT" },
+        );
+    } finally { timedOut.uninstall(); }
 });
