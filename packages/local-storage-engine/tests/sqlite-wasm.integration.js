@@ -28,6 +28,8 @@ test("real SQLite WASM + common ZIP and engine round trip",async()=>{
     engine.close(workspace);
     const opened=await engine.open(target.read(),d);
     assert.equal(await engine.read(opened,(tx,files)=>tx.get("SELECT title FROM tasks").title),"Synthetic");
+    assert.equal(await engine.read(opened,tx=>tx.get("SELECT count(*) AS n FROM tasks").n),1);
+    await assert.rejects(engine.read(opened,tx=>tx.get("SELECT count(*) FROM sqlite_schema")));
     assert.equal(await engine.read(opened,(_,files)=>files.get(d.requiredFiles[0]).text()),"Revised");
 });
 test("rejects schema with an unexpected trigger even with the correct header",async()=>{
