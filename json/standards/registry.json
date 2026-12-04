@@ -238,8 +238,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-011/README.md"],
+      "tests": ["packages/audit/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },

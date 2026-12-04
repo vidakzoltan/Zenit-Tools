@@ -1,6 +1,6 @@
 # Audit
 
-**Status: candidate — reserved source directory, documentation only.**
+**Status: candidate — initial PHP receipt source, no approved release.**
 
 Standard reference: STD-011. See the [standard catalog](../../docs/standards/STANDARD-CATALOG.md).
 
@@ -8,4 +8,9 @@ Mutation records and transactional receipts.
 
 Magyarul: Adatváltozások naplózása és tranzakciós nyugták.
 
-No runtime code, installable package, API, version or released artifact exists here yet. Implementation boundaries and necessary dependencies will be validated by consumer source audits. No application-specific business logic or mandatory project service dependency is allowed.
+The initial PHP implementation coordinates a request identifier, canonical
+payload digest, one transactional ledger row and the consumer's business
+mutation. The consumer provides its ledger table/column mapping and remains
+responsible for its audit event schema and authorization. See
+[the candidate receipt contract](../../docs/standards/STD-011/README.md).
+No released package or licensed artifact exists yet.

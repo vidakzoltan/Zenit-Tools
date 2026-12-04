@@ -19,7 +19,7 @@ csak publikálható, alkalmazásfüggetlen működési követelmények szerepeln
 | 008 | Jogosultság/entitlement ellenőrző interfész időponttal és képességgel. | Licenckulcs, értékesítési csomag, központi CLT és offline döntések. |
 | 009 | Gépi hibakód, biztonságos publikus üzenet, belső ok és korreláció különválasztva. | Fordítás, HTTP/MCP státusz és megjelenítés. |
 | 010 | Nyilvános ZIP/SQLite csomagformátum és böngészős helyi motor, külön verziózott API-val. | A `.zkny` profil, üzleti adapter, SQLite séma, fiók és fájlválasztó. |
-| 011 | Mutációs azonosító + payload-lenyomat + eredmény ugyanabban a tranzakcióban; visszajátszás. | Tábla, naplófejléc, sorváltozás, jóváhagyási szabály. |
+| 011 | Mutációs azonosító + payload-lenyomat + eredmény ugyanabban a tranzakcióban; visszajátszás. Első PHP-nyugtakomponens a `packages/audit` alatt. | Tábla, naplófejléc, sorváltozás, jóváhagyási szabály. |
 | 012 | MCP-eszköz/scope/hiba/adatátvitel adapterek és OAuth szolgáltatóhatár. | Konkrét eszközök, adatforrás és telepítési útvonal. |
 | 013 | Demo adatok izolálása és reset-képesség, csak szintetikus minta. | Demo séma, időzítés, éles adatokhoz való hozzáférés tilalma. |
 | 014 | Karbantartási állapot lekérdezése és ellenőrzött kivétel. | Üzemeltetési állapotforrás, feliratok és kivételjog. |

@@ -1,6 +1,6 @@
 # Shared packages / Közös csomagok
 
-This is the source root for independently consumable, application-agnostic packages. The directories below document candidate standards and link to development implementations where available. Database and security have initial PHP source; local storage and chart rendering have development implementations. None of these candidates is an approved release.
+This is the source root for independently consumable, application-agnostic packages. The directories below document candidate standards and link to development implementations where available. Database, security and mutation receipts have initial PHP source; local storage and chart rendering have development implementations. None of these candidates is an approved release.
 
 | Directory | Standard reference | Purpose |
 |---|---|---|

@@ -4,11 +4,13 @@ on:
     paths:
       - 'packages/database/**'
       - 'packages/security/**'
+      - 'packages/audit/**'
       - '.github/workflows/non-ui-php-contract.yml'
   push:
     paths:
       - 'packages/database/**'
       - 'packages/security/**'
+      - 'packages/audit/**'
       - '.github/workflows/non-ui-php-contract.yml'
 jobs:
   php-contracts:
@@ -18,6 +20,6 @@ jobs:
       - name: Check PHP and SQLite PDO
         run: php -v && php -m | grep -Fx pdo_sqlite
       - name: Syntax
-        run: find packages/database packages/security -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find packages/database packages/security packages/audit -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Independent synthetic consumers
-        run: php packages/database/tests/contract.php && php packages/security/tests/contract.php
+        run: php packages/database/tests/contract.php && php packages/security/tests/contract.php && php packages/audit/tests/contract.php
