@@ -23,6 +23,12 @@ Migration is deferred until the application supplies versioned migration rules a
 
 A migráció akkor kerülhet be, ha az alkalmazás verziózott átállási szabályt ad, és a motor igazoltan vissza tud állni hibánál. Az első megvalósítás a támogatott profil és séma pontos verzióját nyitja meg.
 
+## Worker boundary / Worker-határ
+
+The host supplies an origin-local module worker, a pinned SQLite WASM runtime and its own trusted schema registry. The shared `createSqliteWorkerAdapter` and `installSqliteWorkerHost` pass snapshot Blobs, trusted definitions and bounded query messages over a fresh MessagePort per operation. The application callback stays outside the worker; its `all/get/run` methods return Promises, and the callback must await them before completion. Failed edits discard the staged database snapshot. Imported packages cannot supply worker code, SQL, a schema or a runtime. A timeout on the caller prevents a hung request from blocking that caller, but cannot forcibly interrupt a synchronous SQLite call; the host must manage worker lifetime and resource limits. Browser worker and OPFS integration need separate evidence before release.
+
+Az alkalmazás originhez kötött modulos workert, rögzített SQLite WASM futtatókörnyezetet és saját megbízható sématárat ad. A közös `createSqliteWorkerAdapter` és `installSqliteWorkerHost` műveletenként külön MessagePorton továbbítja a pillanatkép Blobot, a megbízható definíciót és a korlátozott lekérdezési üzeneteket. A visszahívás a workeren kívül marad; az `all/get/run` Promise-t ad, ezért a visszahívás végéig meg kell várni a lekérdezéseket. Sikertelen szerkesztésnél az előkészített adatbázis nem lép érvénybe. Importált csomag nem adhat worker-kódot, SQL-t, sémát vagy futtatókörnyezetet. A hívó oldali időkorlát elengedi az elakadt kérést, de a szinkron SQLite-hívást nem szakítja meg; a worker élettartamát és erőforrásait az alkalmazás kezeli. Kiadás előtt valódi böngészős worker- és OPFS-próba szükséges.
+
 ## Import stages / Az import szakaszai
 
 | Stage / Szakasz | Contract | Magyar szerződés |

@@ -26,5 +26,7 @@ jobs:
         run: npm install --prefix packages/local-storage-engine --ignore-scripts --no-audit --no-fund --no-save --package-lock=false @sqlite.org/sqlite-wasm@3.54.1-build1
       - name: Real SQLite WASM and ZPF integration
         run: node --test packages/local-storage-engine/tests/sqlite-wasm.integration.js
+      - name: Isolated worker and ZPF integration
+        run: node --test packages/local-storage-engine/tests/sqlite-worker.integration.js
       - name: Validate release manifest when present
         run: python3 tools/release_manifest.py verify --allow-missing
