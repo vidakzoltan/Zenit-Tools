@@ -41,7 +41,7 @@ function checkPaths(paths) {
 }
 function exactKeys(obj, keys) {
     require(obj && typeof obj === "object" && !Array.isArray(obj) &&
-        Object.keys(obj).sort().join("|") === [...keys].sort().join("|"), "Unexpected JSON fields");
+        Object.keys(obj).length === keys.length && keys.every(k => Object.hasOwn(obj,k)), "Unexpected JSON fields");
 }
 function versioned(obj) {
     exactKeys(obj, ["id","version"]);
@@ -244,6 +244,7 @@ async function readArchive(archive,d,ctx={}) {
     const manifest=parseManifest(files.get(MANIFEST));
     manifestCheck(manifest,d);
     require(files.has(manifest.databasePath),"Missing database");
+    require(!["-wal","-shm","-journal"].some(suffix=>files.has(manifest.databasePath+suffix)), "SQLite companion files forbidden");
     headerCheck(files.get(manifest.databasePath),d);
     const identity={manifest:JSON.parse(JSON.stringify(manifest)),integrityDigest:await sha(integrity)};
     if(d===undefined) return identity;
