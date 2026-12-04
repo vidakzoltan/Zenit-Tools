@@ -1,5 +1,5 @@
 // Candidate adapter for a host-supplied, pinned SQLite WASM runtime.
-const SQL_FUNCTIONS = new Set(["abs","avg","coalesce","count","date","datetime","glob",
+const SQL_FUNCTIONS = new Set(["abs","avg","char","coalesce","count","date","datetime","glob",
     "group_concat","ifnull","instr","julianday","length","like","lower","ltrim","max","min",
     "nullif","printf","replace","round","rtrim","strftime","substr","substring","sum","time",
     "total","trim","typeof","unicode","upper","concat","current_timestamp","current_date"]);
@@ -142,6 +142,7 @@ export function createSqliteWasmAdapter({sqlite3, schemas}) {
             get(sql,params=[]) { assertActive();return boundedRows(db,sql,params,1)[0]??null; },
             run(sql,params=[]) {
                 assertActive();check(writable,"Read-only transaction");
+                check(typeof sql==="string" && !sql.includes("\0") && Array.isArray(params),"Invalid SQL binding");
                 const stmt=db.prepare(sql);
                 try {
                     check(!stmt.isReadOnly() && stmt.columnCount===0 && stmt.parameterCount===params.length,"Expected a parameterized write");
