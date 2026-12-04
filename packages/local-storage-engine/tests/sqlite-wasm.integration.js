@@ -40,3 +40,17 @@ test("rejects schema with an unexpected trigger even with the correct header",as
         await assert.rejects(db.verify(blob,d),/altered SQLite schema/);
     } finally {raw.close();}
 });
+
+test("runtime authorizer columnless-read callback contract",()=>{
+    const raw=new sqlite3.oo1.DB(":memory:","c");
+    const observed=[];
+    try {
+        raw.exec("CREATE TABLE sample(id INTEGER)");
+        raw.checkRc(sqlite3.capi.sqlite3_set_authorizer(raw.pointer,(_ignored,action,a,b,dbName,trigger)=>{
+            observed.push({action,a,b,dbName,trigger});return sqlite3.capi.SQLITE_OK;
+        },0));
+        raw.exec("SELECT count(*) AS n FROM sample");
+        console.log("Synthetic COUNT authorizer callbacks:",JSON.stringify(observed));
+        assert.ok(observed.some(row=>row.action===sqlite3.capi.SQLITE_READ&&row.a==="sample"));
+    } finally {raw.close();}
+});
