@@ -20,5 +20,7 @@ jobs:
           package-manager-cache: false
       - name: Local storage engine integration tests
         run: node --test packages/local-storage-engine/tests/*.test.js
+      - name: ZPF format adapter tests
+        run: node --test packages/package-format/tests/*.test.js
       - name: Validate release manifest when present
         run: python3 tools/release_manifest.py verify --allow-missing
