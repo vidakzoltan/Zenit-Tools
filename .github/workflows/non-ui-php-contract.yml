@@ -1,0 +1,23 @@
+name: Non-UI PHP candidate contracts
+on:
+  pull_request:
+    paths:
+      - 'packages/database/**'
+      - 'packages/security/**'
+      - '.github/workflows/non-ui-php-contract.yml'
+  push:
+    paths:
+      - 'packages/database/**'
+      - 'packages/security/**'
+      - '.github/workflows/non-ui-php-contract.yml'
+jobs:
+  php-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP and SQLite PDO
+        run: php -v && php -m | grep -Fx pdo_sqlite
+      - name: Syntax
+        run: find packages/database packages/security -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Independent synthetic consumers
+        run: php packages/database/tests/contract.php && php packages/security/tests/contract.php

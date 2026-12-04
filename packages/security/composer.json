@@ -1,0 +1,7 @@
+{
+  "name": "zenit-tools/security",
+  "description": "Session-neutral CSRF and contextual HTML escaping (candidate)",
+  "type": "library",
+  "require": {"php": ">=8.2"},
+  "autoload": {"psr-4": {"ZenitTools\\Security\\": "src/"}}
+}

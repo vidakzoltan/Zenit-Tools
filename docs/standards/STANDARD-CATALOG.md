@@ -1,6 +1,10 @@
 # Standard catalog / Standardkatalógus
 
-All 32 entries are candidates; no implementation, entrypoint, or released package is asserted here. See [registry](../../json/standards/registry.json) for machine-readable identifiers and status. Package boundaries follow source audits.
+All 32 entries are candidates; an initial source implementation exists for some,
+but no released package is asserted here. See [registry](../../json/standards/registry.json)
+for machine-readable identifiers and status. Package boundaries follow source audits.
+The [non-UI contract map](../architecture/non-ui-contracts.hu.md) records backend
+boundaries, including the distinct STD-010 local SQLite motor.
 
 | STD-ID | English purpose | Magyar funkcionális leírás |
 |---|---|---|

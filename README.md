@@ -7,14 +7,15 @@ Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [b
 ## Source layout
 
 - [packages/](packages/README.md) contains the documented candidate source directories and development implementations.
-- [packages/](packages/README.md) contains the candidate source directories and the first local storage engine implementation.
 - [assets/](assets/README.md): reviewed reusable static assets.
 - [Repository layout](docs/architecture/repository-layout.md): naming rules, directory responsibilities and illustrative package structure.
 - [STD-010](docs/standards/STD-010/README.md): public package format and local storage engine design.
+- [Backend contract map](docs/architecture/non-ui-contracts.hu.md): application-neutral operations and boundaries, including the `.zkny` engine.
+- [STD-002](docs/standards/STD-002/README.md) and [STD-007](docs/standards/STD-007/README.md): initial PHP database and security source contracts.
 - [STD-032](docs/standards/STD-032/README.md) contains the chart standard and renderer contract.
 - [Licensing proposal](docs/licensing/README.md): proposed Boost Software License 1.0, pending approval. This is not an effective license grant.
 
-Run `python3 -m unittest discover -s tests -v`, `node --test packages/local-storage-engine/tests/*.test.js` and `python3 tools/release_manifest.py verify --allow-missing` for baseline checks. These do not replace licensing, security or full release review.
+Run `python3 -m unittest discover -s tests -v`, `node --test packages/local-storage-engine/tests/*.test.js` and `python3 tools/release_manifest.py verify --allow-missing` for baseline checks. The new PHP candidate tests run with `php packages/database/tests/contract.php` and `php packages/security/tests/contract.php` in CI. These do not replace licensing, security or full release review.
 
 Development is tracked in #1; the local storage engine in #2 and the chart and diagram engine in #6.
 
