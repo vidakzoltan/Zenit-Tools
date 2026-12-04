@@ -316,11 +316,32 @@ export class LocalStorageEngine {
         const archive = await this.#format.write({
             packageId, revision, database: snapshot.database, attachments: new Map(snapshot.attachments),
         }, definition, this.#context(options));
-        const { identity } = await this.#inspect(archive, definition, options);
+        const { identity, snapshot: verified } = await this.#inspect(archive, definition, options);
         if (identity.packageId !== packageId || identity.revision !== revision) {
             throw new StorageError("INVALID_PACKAGE", "The written archive has an unexpected identity.");
         }
+        await this.#compareSnapshots(snapshot, verified, options);
         return Object.freeze({ archive, identity });
+    }
+
+    async #compareSnapshots(expected, actual, options) {
+        const sameBlob = async (left, right) => {
+            if (!(right instanceof Blob) || left.size !== right.size) return false;
+            const chunk = 1024 * 1024;
+            for (let offset=0; offset<left.size; offset+=chunk) {
+                checkCancelled(options.signal);
+                const a=new Uint8Array(await left.slice(offset,offset+chunk).arrayBuffer());
+                const b=new Uint8Array(await right.slice(offset,offset+chunk).arrayBuffer());
+                if (!a.every((byte,i)=>byte===b[i])) return false;
+            }
+            return true;
+        };
+        if (!(await sameBlob(expected.database, actual.database)) || expected.attachments.size !== actual.attachments.size) {
+            throw new StorageError("INVALID_PACKAGE", "The written archive differs from the staged snapshot.");
+        }
+        for (const [path,file] of expected.attachments) {
+            if (!(await sameBlob(file,actual.attachments.get(path)))) throw new StorageError("INVALID_PACKAGE", "The written attachment differs from the staged snapshot.");
+        }
     }
 
     #openWorkspace(definition, snapshot, packageId, saved = null) {

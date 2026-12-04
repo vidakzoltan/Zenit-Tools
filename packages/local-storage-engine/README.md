@@ -42,7 +42,7 @@ The asynchronous adapter calls may also return values synchronously. The optiona
 
 `save` uses conditional replacement. An imported archive can first use `adopt(workspace, emptyTarget)` to copy its verified revision into an empty managed target. After an uncertain commit, `resolveSave` reads the target before confirming, retrying the same candidate or reporting a revision conflict. `saveAs` produces a fork with an independent identity. `backup` returns the last confirmed archive. `restore` creates a new workspace from a validated backup.
 
-The browser ZIP validator, SQLite WASM worker and durable OPFS or filesystem targets are subsequent work. The memory target coordinates writers that share the same target object during one session.
+A candidate ZIP adapter and a managed OPFS target are available on the development branch. The SQLite WASM worker and browser validation remain subsequent work. The memory target coordinates writers that share the same target object during one session.
 
 ## Ellenőrzés és használat
 
@@ -51,3 +51,11 @@ A motor közös munkaterület-kezelést, tranzakcióhoz kötött szerkesztést, 
 Node.js 24 és Python 3 mellett a repó gyökeréből futtatható a `node --test packages/local-storage-engine/tests/*.test.js`. A két szintetikus profil valódi ZIP- és SQLite-fájlokon halad végig. A tesztadapterek kizárólag ellenőrzött példákat kezelnek.
 
 [Engine API draft / Motor-API-tervezet](../../docs/standards/STD-010/engine-api.md)
+
+## Managed OPFS target (candidate)
+
+`createOpfsTarget({ applicationId, userScope, targetId, verifyArchive })` stores a verified archive in the origin's private filesystem using a hashed scope and Web Locks. `verifyArchive(blob, context)` must return the fully application-verified identity (e.g. from engine.validate). `read()` returns the verified archive and identity, or null for confirmed absence. Writes check the current identity under the exclusive lock, stage via createWritable and verify readback. A failed initial write may leave an invalid placeholder: this is not treated as absence and requires explicit recovery. A thrown or unknown close is resolved by the engine's readback protocol. No promise of cross-origin or arbitrary external-writer coordination; arbitrary same-origin code is not isolated by the hashed name. If capabilities are missing, do not claim persistence. Browser-real quota/crash/cross-tab tests remain open; current tests use a deterministic fake platform.
+
+## SQLite WASM adapter (candidate)
+
+`createSqliteWasmAdapter({sqlite3, schemas})` accepts a host-provided SQLite WASM runtime and trusted registry keyed by schema ID + @ + version. Each entry supplies trusted DDL (never imported SQL) and optional initial attachments. It checks SQLite identity, exact sqlite_schema, integrity and FKs; uses trusted_schema OFF, defensive mode, bounded progress/rows/pages and SQL authorizer; read and edit expose scoped all/get/run with bound positional values. Write transactions stage independent in-memory snapshots. Only a fixed function allowlist and known schema objects are allowed; app SQL must be trusted, not user-provided. This is a candidate in-memory adapter, not yet a browser worker transport or full production security proof. The test-only Node runtime is pinned to @sqlite.org/sqlite-wasm@3.54.1-build1 (Apache-2.0 npm wrapper, SQLite WASM upstream); no package is vendored or automatically fetched by the application. Runtime version, provenance, lock/hash, notices and browser worker resource isolation are release gates. Sources: https://sqlite.org/wasm/doc/tip/api-c-style.md and https://www.sqlite.org/c3ref/deserialize.html. The engine now compares the verified archive bytes against the original staged snapshot before commit.
