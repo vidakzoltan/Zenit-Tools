@@ -29,7 +29,8 @@
       "priority": "P1",
       "status": "candidate",
       "operations": [
-        "connect to database"
+        "connect to database",
+        "execute prepared statement on an existing connection"
       ],
       "aliases": [
         "database"
@@ -41,7 +42,7 @@
       "version": null,
       "compatibility": [],
       "documentation": ["docs/standards/STD-002/README.md"],
-      "tests": ["packages/database/tests/contract.php"],
+      "tests": ["packages/database/tests/contract.php", "packages/database/tests/prepared-execution.php"],
       "consumers": [],
       "replaces": []
     },

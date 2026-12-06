@@ -26,6 +26,7 @@ jobs:
       - name: Independent synthetic consumers
         run: |
           php packages/database/tests/contract.php
+          php packages/database/tests/prepared-execution.php
           php packages/security/tests/contract.php
           php packages/audit/tests/contract.php
           php packages/error-handling/tests/contract.php

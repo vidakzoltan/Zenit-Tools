@@ -14,9 +14,12 @@ final class Queries
 
     public function statement(string $sql, array $parameters = []): PDOStatement
     {
-        $statement = $this->connection->prepare($sql);
-        $statement->execute(ParameterBindings::normalize($parameters));
-        return $statement;
+        return PreparedExecution::run(
+            $this->connection,
+            $sql,
+            $parameters,
+            static fn (string $sql, array $input): array => ParameterBindings::normalize($input),
+        );
     }
 
     public function one(string $sql, array $parameters = []): ?array

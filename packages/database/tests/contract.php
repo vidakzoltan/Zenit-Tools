@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/ConnectionFactory.php';
 require_once __DIR__ . '/../src/ParameterBindings.php';
+require_once __DIR__ . '/../src/PreparedExecution.php';
 require_once __DIR__ . '/../src/Queries.php';
 require_once __DIR__ . '/../src/Transactions.php';
 
