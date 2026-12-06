@@ -1,0 +1,7 @@
+{
+  "name": "zenit-tools/bootstrap",
+  "description": "Application-neutral PHP startup preflight (candidate)",
+  "type": "library",
+  "require": {"php": ">=7.1"},
+  "autoload": {"psr-4": {"ZenitTools\\Bootstrap\\": "src/"}}
+}

@@ -11,6 +11,7 @@ Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [b
 - [Repository layout](docs/architecture/repository-layout.md): naming rules, directory responsibilities and illustrative package structure.
 - [STD-010](docs/standards/STD-010/README.md): public package format and local storage engine design.
 - [Backend contract map](docs/architecture/non-ui-contracts.hu.md): application-neutral operations and boundaries, including the `.zkny` engine.
+- [STD-001](docs/standards/STD-001/README.md): PHP startup preflight.
 - [STD-002](docs/standards/STD-002/README.md), [STD-007](docs/standards/STD-007/README.md) and [STD-011](docs/standards/STD-011/README.md): initial PHP database, request security and mutation receipt contracts.
 - [STD-009](docs/standards/STD-009/README.md): PHP JSON error and diagnostic contract.
 - [STD-032](docs/standards/STD-032/README.md) contains the chart standard and renderer contract.

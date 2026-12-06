@@ -18,8 +18,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-001/README.md"],
+      "tests": ["packages/bootstrap/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },
