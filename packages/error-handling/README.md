@@ -1,6 +1,6 @@
 # Error handling
 
-**Status: candidate — reserved source directory, documentation only.**
+**Status: candidate — initial PHP source, no approved release.**
 
 Standard reference: STD-009. See the [standard catalog](../../docs/standards/STANDARD-CATALOG.md).
 
@@ -8,4 +8,6 @@ Error codes, exceptions and safe diagnostics.
 
 Magyarul: Hibakódok, kivételek és biztonságos diagnosztika.
 
-No runtime code, installable package, API, version or released artifact exists here yet. Implementation boundaries and necessary dependencies will be validated by consumer source audits. No application-specific business logic or mandatory project service dependency is allowed.
+The initial PHP 8.2+ component sends JSON errors and can log a fixed diagnostic
+code. It requires no application services or third-party packages.
+See the [candidate contract](../../docs/standards/STD-009/README.md).

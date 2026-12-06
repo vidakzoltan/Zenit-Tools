@@ -183,7 +183,8 @@
       "priority": "P1",
       "status": "candidate",
       "operations": [
-        "classify error"
+        "classify error",
+        "send JSON HTTP error"
       ],
       "aliases": [
         "error-handling"
@@ -194,8 +195,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-009/README.md"],
+      "tests": ["packages/error-handling/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },

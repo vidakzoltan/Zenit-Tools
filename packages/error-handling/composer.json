@@ -1,0 +1,7 @@
+{
+  "name": "zenit-tools/error-handling",
+  "description": "JSON error response and bounded diagnostic code helpers (candidate)",
+  "type": "library",
+  "require": {"php": ">=8.2"},
+  "autoload": {"psr-4": {"ZenitTools\\ErrorHandling\\": "src/"}}
+}
