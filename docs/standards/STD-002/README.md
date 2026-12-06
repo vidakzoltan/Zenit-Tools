@@ -1,8 +1,8 @@
-# STD-002 — Database, candidate v0.1 contract
+# STD-002 — Database, candidate v0.2 contract
 
 ## Purpose and API
 
-`packages/database` provides four PHP 8.2+ classes in the
+`packages/database` provides PHP 8.2+ classes in the
 `ZenitTools\Database` namespace. The source has no nonstandard runtime package
 dependencies and requires PDO; connecting to MySQL/MariaDB requires pdo_mysql.
 `ConnectionFactory::mysqlDsn(target)` validates `host`, integer `port` in
@@ -28,7 +28,7 @@ interface; no shared PDO or server-side user workspace is assumed.
 ## Compatibility and adoption
 
 The current PHP source is a candidate, not an approved release. Its proposed
-contract revision is 0.1; no registry package/version or distribution manifest
+contract revision is 0.2; no registry package/version or distribution manifest
 has been set. The consumer can require this package independently via Composer
 once licensing and release are approved. Until then, application integrations
 must not claim a pinned released dependency. Each consumer adapter keeps its
@@ -38,6 +38,25 @@ transactions, privilege failures and prepared queries, plus a clean independent
 Composer install. The synthetic inventory/ledger contract test covers the
 driver-independent behaviors using pdo_sqlite; it is not MySQL validation.
 
+## Incremental adoption on an existing connection
+
+`PreparedExecution::run($pdo, $sql, $parameters, $adaptParameters = null)`
+prepares the original SQL, invokes an optional trusted
+`callable(string, array): array` once with the original input, executes the
+bindings, and returns the original PDOStatement. With no adapter, bindings are
+passed unchanged. Existing fetch mode, connection and transaction ownership
+remain with the caller. PDO and adapter exceptions propagate unchanged.
+Silent PDO failures are explicit `PDO_PREPARE_FAILED` or `PDO_EXECUTE_FAILED`
+exceptions without SQL or parameters in their messages. The helper does not
+parse SQL, interpolate values, change attributes, connect, commit or retry.
+
+A DEV pilot may use only this file with an existing application PDO and
+its existing binding policy. `Queries` still uses the stricter
+`ParameterBindings` policy. A pilot of this small seam is not adoption of
+the connection factory or transaction API, nor proof of production MySQL behavior.
+Run `php packages/database/tests/prepared-execution.php` for the isolated
+execution contract.
+
 ## Magyar összefoglaló
 
 A közös PHP-kód ellenőrzött PDO célparamétereket, paraméterkötést és egyetlen
@@ -45,3 +64,7 @@ tranzakcióhatárt ad. A kapcsolati adatokat, a lekérdezéseket, a felhasznál�
 jogosultságot és az adatbázissémát az alkalmazás adja. A `.zkny` csomag
 SQLite WASM kapcsolata az STD-010 külön szerződése. Az első kód jelölt,
 nem kiadott csomag.
+
+A `PreparedExecution` külön is bevezethető: meglévő PDO-kapcsolaton futtatja
+a paraméterezett utasítást, a helyi paraméterkezelés és eredményolvasás
+megtartásával. Nem választ adatbázist, nem nyit tranzakciót és nem készít SQL-t.
