@@ -1,0 +1,31 @@
+name: Bootstrap candidate contract
+on:
+  pull_request:
+    paths:
+      - 'packages/bootstrap/**'
+      - '.github/workflows/bootstrap-contract.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/bootstrap/**'
+      - '.github/workflows/bootstrap-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.1', '8.5']
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - run: php -l packages/bootstrap/src/StartupPlan.php
+      - run: php packages/bootstrap/tests/contract.php
