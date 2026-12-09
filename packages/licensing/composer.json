@@ -1,0 +1,7 @@
+{
+  "name": "zenit-tools/licensing",
+  "description": "Provider-neutral entitlement checks (candidate)",
+  "type": "library",
+  "require": {"php": ">=8.2"},
+  "autoload": {"psr-4": {"ZenitTools\\Licensing\\": "src/"}}
+}
