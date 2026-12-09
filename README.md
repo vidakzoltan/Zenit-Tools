@@ -13,6 +13,7 @@ Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [b
 - [Backend contract map](docs/architecture/non-ui-contracts.hu.md): application-neutral operations and boundaries, including the `.zkny` engine.
 - [STD-001](docs/standards/STD-001/README.md): PHP startup preflight.
 - [STD-002](docs/standards/STD-002/README.md), [STD-007](docs/standards/STD-007/README.md) and [STD-011](docs/standards/STD-011/README.md): initial PHP database, request security and mutation receipt contracts.
+- [STD-008](docs/standards/STD-008/README.md): provider-neutral PHP license entitlement gate.
 - [STD-009](docs/standards/STD-009/README.md): PHP JSON error and diagnostic contract.
 - [STD-032](docs/standards/STD-032/README.md) contains the chart standard and renderer contract.
 - [Licensing proposal](docs/licensing/README.md): proposed Boost Software License 1.0, pending approval. This is not an effective license grant.

@@ -19,7 +19,7 @@ Status: approved structural direction, pre-implementation baseline.
 
 Use descriptive English kebab-case directory names. STD IDs identify contracts, not source files, packages or classes. PHP classes use PSR-4-compatible names; JS/TS modules and exported functions describe their responsibilities. The registry must map only verified package locations and entrypoints.
 
-The following candidate directories are already present with README-only documentation. See [the complete directory inventory](../../packages/README.md). The future inner runtime layout below remains illustrative, not a claim of existing code:
+The candidate directories are already present; some contain only README documentation and others have initial source. See [the complete directory inventory](../../packages/README.md). The future inner runtime layout below remains illustrative, not a claim of existing code:
 
 ```text
 packages/
