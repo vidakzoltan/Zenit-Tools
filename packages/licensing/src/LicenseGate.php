@@ -24,7 +24,7 @@ final class LicenseGate
         try {
             $grant = $provider->findCurrent($application, $subject, $sessionProof);
         } catch (Throwable) {
-            // The caller handles diagnostics; never disclose provider errors or proofs.
+            // Providers own safe diagnostics; never disclose errors or proofs here.
             return false;
         }
 
