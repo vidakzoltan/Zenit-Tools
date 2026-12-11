@@ -24,6 +24,18 @@ use a byte-identical checkout snapshot pinned by commit and SHA-256. This is
 not a distribution release. Approved packaging, licensing, independent
 consumer validation and release identity remain separate steps.
 
+The optional browser source `packages/error-handling/src/browser-json-response.js`
+exposes `window.ZenitToolsJsonResponse.readJson(fetchResponse, options)` as a
+classic script and the same API via CommonJS for tests. The caller supplies
+`invalidResponseMessage` and `unavailableMessage`. It returns parsed JSON for
+successful HTTP responses. For a non-2xx JSON response with a nonempty string
+`error`, it rejects with that existing server error; it never changes the PHP
+envelope. A non-JSON response or invalid JSON rejects with a safe caller
+fallback (`unavailableMessage` for HTTP 503; `invalidResponseMessage` otherwise),
+with `error.isResponseFallback === true`. Response bodies from HTML or plain
+text are not displayed. The caller owns its UI wording and any checks on the
+successful JSON shape. Run `node --test packages/error-handling/tests/browser-json-response.test.js`.
+
 ## Magyarul
 
 A jelölt komponens változatlan `ok: false` és `error` mezőkkel ad JSON-hibát.
@@ -34,3 +46,6 @@ státuszt az alkalmazás határozza meg. A sikeres válaszok, a meglévő
 hibasémák és a belépés nem részei ennek a csomagnak.
 
 A forrás függőségmentes PHP 8.2+ jelölt, nem jóváhagyott kiadás.
+A böngészős JS-segéd a sima szöveges vagy HTML-es, illetve hibás JSON-t
+visszaadó HTTP 503-at a hívó által megadott üzenettel jelzi. A meglévő,
+érvényes PHP JSON-hibakódot átadja az alkalmazásnak.

@@ -185,7 +185,8 @@
       "status": "candidate",
       "operations": [
         "classify error",
-        "send JSON HTTP error"
+        "send JSON HTTP error",
+        "read browser JSON HTTP response"
       ],
       "aliases": [
         "error-handling"
@@ -197,7 +198,7 @@
       "version": null,
       "compatibility": [],
       "documentation": ["docs/standards/STD-009/README.md"],
-      "tests": ["packages/error-handling/tests/contract.php"],
+      "tests": ["packages/error-handling/tests/contract.php", "packages/error-handling/tests/browser-json-response.test.js"],
       "consumers": [],
       "replaces": []
     },

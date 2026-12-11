@@ -9,5 +9,7 @@ Error codes, exceptions and safe diagnostics.
 Magyarul: Hibakódok, kivételek és biztonságos diagnosztika.
 
 The initial PHP 8.2+ component sends JSON errors and can log a fixed diagnostic
-code. It requires no application services or third-party packages.
+code. The browser JavaScript helper reads fetch JSON responses and maps
+non-JSON HTTP errors to caller-supplied safe messages. Neither requires
+application services or third-party packages.
 See the [candidate contract](../../docs/standards/STD-009/README.md).
