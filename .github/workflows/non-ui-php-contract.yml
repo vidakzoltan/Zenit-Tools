@@ -33,3 +33,12 @@ jobs:
           php packages/audit/tests/contract.php
           php packages/error-handling/tests/contract.php
           php packages/licensing/tests/contract.php
+  browser-json-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node --test packages/error-handling/tests/browser-json-response.test.js
