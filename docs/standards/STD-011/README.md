@@ -29,7 +29,7 @@ The first tests use two unrelated synthetic SQLite applications with distinct
 ledger shapes. Production MySQL/MariaDB integration must test concurrent
 requests, deadlocks, uncertain acknowledgement and the exact application audit
 log before replacing an existing MCP writer. Candidate status means no release
-identity, artifact manifest, approved license or consumer adoption exists.
+identity, artifact manifest or confirmed consumer adoption exists.
 
 ## Magyar összefoglaló
 

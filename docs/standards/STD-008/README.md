@@ -2,8 +2,7 @@
 
 `packages/licensing` contains a dependency-free PHP 8.2+ entitlement gate. It
 can be loaded with Composer's PSR-4 autoloader or with three direct `require`
-statements. This is candidate source, not a released package or an effective
-license grant for this repository.
+statements. This package is a candidate awaiting release.
 
 ## Contract
 
@@ -34,8 +33,8 @@ the `reservationActive` flag alone is insufficient proof.
 No database table, account, endpoint, customer data, product key, token format,
 package hierarchy, seat timeout, price or offline rule is specified here.
 These are private provider configuration or application-owned product rules.
-This runtime licensing standard is independent of the **source-code license**
-for Zenit-Tools, which has not been approved.
+The [Boost Software License 1.0](../../../LICENSE) covers the source code.
+Each application controls access to its features separately.
 
 ## Magyarul
 

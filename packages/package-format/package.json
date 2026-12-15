@@ -1,5 +1,6 @@
 {
   "name": "@zenit-tools/package-format",
+  "license": "BSL-1.0",
   "private": true,
   "type": "module",
   "exports": "./src/index.js"

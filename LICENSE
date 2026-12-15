@@ -1,12 +1,3 @@
-# Proposed Boost Software License 1.0 / Licenctervezet
-
-**Proposal only — not an effective license grant.** No project-specific copyright attribution, registered-mark claim or ownership assertion is made. The maintainer must authorize adoption of the license and verify rights to the material before adding a root LICENSE. Do not remove genuine notices required by third-party licenses.
-
-A licenc tervezet, nem hatályos engedély. Nincs kitalált szerzői jogi megjelölés vagy védjegyigény. Jóváhagyás után az alábbi változatlan szabványos szöveg kerülhet a gyökér LICENSE fájlba.
-
-Source: https://opensource.org/license/BSL-1.0 and https://github.com/boostorg/boost/blob/master/LICENSE_1_0.txt. SPDX: BSL-1.0.
-
-```text
 Boost Software License - Version 1.0 - August 17th, 2003
 
 Permission is hereby granted, free of charge, to any person or organization
@@ -30,4 +21,3 @@ SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
 FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
-```

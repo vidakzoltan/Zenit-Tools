@@ -30,7 +30,7 @@ interface; no shared PDO or server-side user workspace is assumed.
 The current PHP source is a candidate, not an approved release. Its proposed
 contract revision is 0.2; no registry package/version or distribution manifest
 has been set. The consumer can require this package independently via Composer
-once licensing and release are approved. Until then, application integrations
+once a release is approved. Until then, application integrations
 must not claim a pinned released dependency. Each consumer adapter keeps its
 own credential lookup, central/local DB separation, SQL dialect and schema
 checks. Adoption requires a MySQL/MariaDB integration test for connection,
