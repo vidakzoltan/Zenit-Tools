@@ -13,4 +13,4 @@ payload digest, one transactional ledger row and the consumer's business
 mutation. The consumer provides its ledger table/column mapping and remains
 responsible for its audit event schema and authorization. See
 [the candidate receipt contract](../../docs/standards/STD-011/README.md).
-No released package or licensed artifact exists yet.
+The [source license](../../LICENSE) applies to this candidate. No package has been released.

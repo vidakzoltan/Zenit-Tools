@@ -12,5 +12,5 @@ The initial PHP source implements session-backed CSRF token issue, verification
 and rotation, and explicit HTML text/attribute escaping. It does not start a
 session, read HTTP globals, emit responses or choose an application's fields.
 See [the versioned candidate contract](../../docs/standards/STD-007/README.md).
-The Composer metadata describes this source tree; no license or release has
-yet been approved.
+Composer metadata identifies the [source license](../../LICENSE).
+A distribution release still requires approval.

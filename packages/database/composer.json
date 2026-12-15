@@ -1,5 +1,6 @@
 {
   "name": "zenit-tools/database",
+  "license": "BSL-1.0",
   "description": "Application-neutral PDO connection, query and transaction helpers (candidate)",
   "type": "library",
   "require": {"php": ">=8.2", "ext-pdo": "*"},

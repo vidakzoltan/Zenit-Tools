@@ -16,7 +16,7 @@ Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [b
 - [STD-008](docs/standards/STD-008/README.md): provider-neutral PHP license entitlement gate.
 - [STD-009](docs/standards/STD-009/README.md): PHP JSON error and diagnostic contract, plus a browser-side JSON response helper.
 - [STD-032](docs/standards/STD-032/README.md) contains the chart standard and renderer contract.
-- [Licensing proposal](docs/licensing/README.md): proposed Boost Software License 1.0, pending approval. This is not an effective license grant.
+- [Boost Software License 1.0](LICENSE) (SPDX `BSL-1.0`) covers the project’s own source and accompanying documentation. See [license scope and redistribution](docs/licensing/README.md).
 
 Run `python3 -m unittest discover -s tests -v`, `node --test packages/local-storage-engine/tests/*.test.js` and `python3 tools/release_manifest.py verify --allow-missing` for baseline checks. The PHP candidate contract tests for database, security and audit receipts run in CI. These do not replace licensing, security or full release review.
 

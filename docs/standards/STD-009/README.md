@@ -21,7 +21,7 @@ that differ from this contract in their own adapters.
 
 Run `php packages/error-handling/tests/contract.php`. A development pilot may
 use a byte-identical checkout snapshot pinned by commit and SHA-256. This is
-not a distribution release. Approved packaging, licensing, independent
+not a distribution release. Packaging approval, dependency license review, independent
 consumer validation and release identity remain separate steps.
 
 The optional browser source `packages/error-handling/src/browser-json-response.js`

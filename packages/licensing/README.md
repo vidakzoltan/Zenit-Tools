@@ -12,5 +12,5 @@ See the [candidate contract](../../docs/standards/STD-008/README.md).
 Magyarul: Szolgáltatófüggetlen licencjogok és funkciókapuk.
 
 The provider's central schema, credentials, product rules and transaction logic
-remain outside this public source. The Composer metadata describes this
-candidate tree; licensing and a distribution release are not approved yet.
+remain outside this public source. Composer metadata identifies the
+[source license](../../LICENSE). A distribution release still requires approval.

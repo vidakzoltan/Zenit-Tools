@@ -1,5 +1,6 @@
 {
   "name": "zenit-tools/security",
+  "license": "BSL-1.0",
   "description": "Session-neutral CSRF and contextual HTML escaping (candidate)",
   "type": "library",
   "require": {"php": ">=8.2"},
