@@ -11,7 +11,7 @@ boundaries, including the distinct STD-010 local SQLite motor.
 | STD-001 | Bootstrap: initialize runtime and dependencies | Alkalmazásindítás, környezet és függőségek ellenőrzése |
 | STD-002 | Database: connections, parameterized queries, transactions | Adatbázis-kapcsolat, paraméterezett lekérdezések, tranzakciók |
 | STD-003 | [Configuration](STD-003/README.md): validation and injected settings | Konfigurációs sémák, validálás, környezeti felülírások |
-| STD-004 | Authentication and SSO: provider-neutral identity | Hitelesítés, bejelentkezés, identitásátadás |
+| STD-004 | [Authentication and SSO](STD-004/README.md): provider-neutral identity | Hitelesítés, bejelentkezés, identitásátadás |
 | STD-005 | Session: lifecycle, expiry and revocation | Munkamenet, lejárat, megújítás, visszavonás |
 | STD-006 | Authorization: resource and capability checks | Szerepkörök, jogosultságok, erőforrás-hozzáférés |
 | STD-007 | CSRF, escaping and validation | Bemenetvalidálás, kontextusfüggő escaping, CSRF |

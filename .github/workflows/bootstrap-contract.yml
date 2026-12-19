@@ -1,15 +1,17 @@
-name: Bootstrap and configuration candidate contracts
+name: Bootstrap, configuration and authentication candidate contracts
 on:
   pull_request:
     paths:
       - 'packages/bootstrap/**'
       - 'packages/configuration/**'
+      - 'packages/authentication/**'
       - '.github/workflows/bootstrap-contract.yml'
   push:
     branches: [main]
     paths:
       - 'packages/bootstrap/**'
       - 'packages/configuration/**'
+      - 'packages/authentication/**'
       - '.github/workflows/bootstrap-contract.yml'
 permissions:
   contents: read
@@ -33,3 +35,5 @@ jobs:
       - run: php packages/bootstrap/tests/contract.php
       - run: php -l packages/configuration/src/EnvironmentSettings.php
       - run: php packages/configuration/tests/contract.php
+      - run: php -l packages/authentication/src/Authentication.php
+      - run: php packages/authentication/tests/contract.php
