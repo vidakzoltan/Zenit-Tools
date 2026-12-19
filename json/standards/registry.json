@@ -76,7 +76,9 @@
       "priority": "P1",
       "status": "candidate",
       "operations": [
-        "authenticate user"
+        "authenticate user",
+        "accept verified identity",
+        "revoke authentication"
       ],
       "aliases": [
         "authentication-and-sso"
@@ -87,8 +89,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-004/README.md"],
+      "tests": ["packages/authentication/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },
