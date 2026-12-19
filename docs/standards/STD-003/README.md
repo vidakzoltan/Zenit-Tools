@@ -1,0 +1,45 @@
+# STD-003 · Environment settings / Környezeti beállítások
+
+## English
+
+Candidate source contract v0.1 for PHP 7.1 and later. Load
+`packages/configuration/src/EnvironmentSettings.php` with `require_once`.
+The component has no package or service dependencies.
+
+| API | Contract |
+| --- | --- |
+| `EnvironmentSettings::text($name, $default = '', $read = null)` | Trim a configured string with PHP `trim`. Use the default verbatim when the key is absent. An empty configured value remains empty. |
+| `EnvironmentSettings::enabled($name, $read = null)` | Enable only for the exact string `'1'`. |
+
+Both use `getenv($name)` unless the caller injects a reader. The reader
+returns a string or `false` for absence. A type mismatch raises
+`UnexpectedValueException` with `CONFIGURATION_SOURCE_INVALID` and no
+configuration value in the error. A reader exception propagates to the caller.
+Callers supply trusted setting names and own file configuration, override order,
+range and domain validation, and credentials. Use the text operation for settings
+where trimming is part of the application contract.
+
+```php
+use ZenitTools\Configuration\EnvironmentSettings;
+
+$title = EnvironmentSettings::text('EXAMPLE_TITLE', 'Sample');
+$preview = EnvironmentSettings::enabled('EXAMPLE_PREVIEW');
+```
+
+Run `php packages/configuration/tests/contract.php` to test an injected
+reader and the CLI environment with synthetic values.
+
+## Magyar
+
+Jelölt v0.1 forrásszerződés PHP 7.1-től. A fenti forrásfájl `require_once`
+betöltése elegendő. A `text()` PHP `trim` szerint vágja le a beállított
+érték széleit. Hiányzó kulcsnál változatlanul hagyja az alapértéket,
+az explicit üres értéket üresen adja vissza. Az `enabled()` kizárólag a
+pontosan `'1'` értéknél ad igazat.
+
+A forrás alapértelmezésben `getenv()`. Az átadott olvasó szöveget vagy
+hiány esetén `false`-t adhat. Hibás típusnál az egységes hibakód
+`CONFIGURATION_SOURCE_INVALID`, az érték kihagyásával. Az olvasó kivételeit
+a hívó kezeli. Az alkalmazás választja ki a megbízható kulcsokat, a
+fájlforrásokat és sorrendjüket, valamint a tartomány- és üzleti ellenőrzést.
+A hitelesítési adatok kezeléséért továbbra is az alkalmazás felel.

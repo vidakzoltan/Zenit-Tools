@@ -52,7 +52,9 @@
       "priority": "P1",
       "status": "candidate",
       "operations": [
-        "load configuration"
+        "load configuration",
+        "read an environment text setting",
+        "read an explicit environment opt-in flag"
       ],
       "aliases": [
         "configuration"
@@ -63,8 +65,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-003/README.md"],
+      "tests": ["packages/configuration/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },
