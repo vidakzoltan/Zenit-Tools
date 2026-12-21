@@ -100,7 +100,11 @@
       "priority": "P1",
       "status": "candidate",
       "operations": [
-        "manage session"
+        "manage session",
+        "start cookie session",
+        "rotate session identifier",
+        "check exclusive deadline",
+        "destroy active session"
       ],
       "aliases": [
         "session"
@@ -111,8 +115,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["docs/standards/STD-005/README.md"],
+      "tests": ["packages/session/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },
