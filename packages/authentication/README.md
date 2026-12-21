@@ -1,11 +1,11 @@
 # Authentication
 
-**Status: candidate — reserved source directory, documentation only.**
+**Status: candidate**
 
-Standard reference: STD-004. See the [standard catalog](../../docs/standards/STANDARD-CATALOG.md).
+Candidate PHP source for verified identity handoff and remote revocation.
+No released package or external dependency.
 
-Provider-neutral authentication and SSO contracts.
+[STD-004 · Authentication and SSO / Hitelesítés és SSO](../../docs/standards/STD-004/README.md)
 
-Magyarul: Szolgáltatófüggetlen hitelesítés és SSO.
-
-No runtime code, installable package, API, version or released artifact exists here yet. Implementation boundaries and necessary dependencies will be validated by consumer source audits. No application-specific business logic or mandatory project service dependency is allowed.
+A jelölt PHP-forrás ellenőrzött identitást fogad és visszavonást kezdeményez.
+A konkrét szolgáltatót az alkalmazás illeszti.
