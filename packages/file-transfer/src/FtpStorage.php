@@ -35,6 +35,7 @@ require_once __DIR__.'/TransferFailure.php';
 final class FtpStorage
 {
     private \CurlHandle $template;
+    private readonly \CurlShareHandle $connections;
     private readonly string $base;
     private readonly string $root;
 
@@ -63,6 +64,11 @@ final class FtpStorage
         $ip = self::address($literal ? [$host] : (@gethostbynamel($host) ?: []), $publicOnly);
         if (!extension_loaded('curl')) throw new TransferFailure('open', reason: 'extension');
         $this->template = curl_init();
+        // One private pool per authenticated adapter, never shared across users or processes.
+        $this->connections = curl_share_init();
+        if (!curl_share_setopt($this->connections, CURLSHOPT_SHARE, CURL_LOCK_DATA_CONNECT)) {
+            throw new TransferFailure('open');
+        }
         $this->base = 'ftp://'.$host.':'.$port.'/';
         $options = [
             CURLOPT_PROTOCOLS => CURLPROTO_FTP, CURLOPT_PROXY => '', CURLOPT_FOLLOWLOCATION => false,
@@ -122,7 +128,7 @@ final class FtpStorage
         return $this->base.($home ? '' : '/').$encoded.($directory && $encoded !== '' ? '/' : '');
     }
 
-    /** A new handle isolates the working directory, range, body and commands of each request. */
+    /** Keep range, body and command options request-local while reusing the control channel. */
     private function run(string $operation, string $url, int $limit, array $extra = []): string
     {
         if ($limit < 1) throw new TransferFailure($operation, reason: 'limit');
@@ -138,7 +144,7 @@ final class FtpStorage
             return strlen($chunk);
         };
         if (!$handle || !@curl_setopt_array($handle, [
-            CURLOPT_URL => $url, CURLOPT_WRITEFUNCTION => $sink,
+            CURLOPT_SHARE => $this->connections, CURLOPT_URL => $url, CURLOPT_WRITEFUNCTION => $sink,
         ] + $extra)) throw new TransferFailure($operation);
         if (@curl_exec($handle) === false) {
             throw new TransferFailure($operation, curl_errno($handle),

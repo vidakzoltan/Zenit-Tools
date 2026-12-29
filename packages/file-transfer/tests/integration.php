@@ -21,7 +21,9 @@ if (isset($argv[3])) {
 }
 $reader = storage('/shared');
 $reader->probe();
-checkTransfer($reader->names() === ['sample.txt'], 'names');
+for ($index=0; $index<5; ++$index) {
+    checkTransfer($reader->names() === ['sample.txt'], 'names');
+}
 checkTransfer($reader->read('sample.txt', 6) === 'shared', 'absolute');
 checkTransfer(storage('./shared')->read('sample.txt', 20) === 'start/shared', 'relative');
 checkTransfer(storage('./', false, false)->read('sample.txt', 10) === 'start', 'active');

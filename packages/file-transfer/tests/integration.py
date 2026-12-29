@@ -16,6 +16,7 @@ logging.basicConfig(level=logging.ERROR)
 
 class Storage(TLS_FTPHandler):
     def on_login(self, username):
+        Storage.logins += 1
         self.fs.cwd = '/start'
 
     def ftp_AUTH(self, arg):
@@ -52,6 +53,7 @@ with tempfile.TemporaryDirectory() as work:
                    stderr=subprocess.DEVNULL, check=True)
     env = dict(os.environ, TEST_FTP_PASSWORD=secrets.token_hex(20))
     for secure in (True, False):
+        Storage.logins = 0
         Storage.authorizer = DummyAuthorizer()
         Storage.authorizer.add_user('fixture', env['TEST_FTP_PASSWORD'], str(root), perm='elradfmw')
         Storage.certfile, Storage.keyfile = str(cert), str(key)
@@ -64,6 +66,7 @@ with tempfile.TemporaryDirectory() as work:
                 cmd = [os.getenv('PHP_BINARY', 'php'), '-d', 'curl.cainfo=' + str(cert),
                        str(HERE / 'integration.php'), str(port), str(int(secure))]
                 subprocess.run(cmd, check=True, env=env, timeout=40)
+                assert Storage.logins < 13, ('connection reuse', Storage.logins)
                 if secure:
                     subprocess.run([cmd[0], '-d', 'curl.cainfo=', *cmd[3:], 'untrusted'],
                                    check=True, env=env, timeout=15)
