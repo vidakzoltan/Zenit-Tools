@@ -248,11 +248,41 @@ final class FtpStorage
         } catch (TransferFailure $failure) {
             if ($failure->curlCode !== 9 || $failure->replyCode !== 550) throw $failure;
         }
-        // Retry CWD after a concurrent creator wins MKD (libcurl CURLFTP_CREATE_DIR_RETRY).
-        $this->run('probe', $this->url($folder, true), 1, [
-            CURLOPT_NOBODY => true, CURLOPT_FTP_FILEMETHOD => CURLFTPMETHOD_MULTICWD,
-            CURLOPT_FTP_CREATE_MISSING_DIRS => 2,
-        ]);
+        // Find the nearest accessible parent by direct CWD, not by walking its ancestors.
+        // Only a missing configured root retains the original root-creation behavior.
+        $missing = [];
+        $parent = $folder;
+        while ($parent !== '') {
+            $slash = strrpos($parent, '/');
+            $ancestor = $slash === false ? '' : substr($parent, 0, $slash);
+            $leaf = $slash === false ? $parent : substr($parent, $slash + 1);
+            $missing[] = [$ancestor, $leaf, $parent];
+            $parent = $ancestor;
+            try {
+                $this->probe($parent);
+                break;
+            } catch (TransferFailure $failure) {
+                if ($failure->curlCode !== 9 || $failure->replyCode !== 550) throw $failure;
+            }
+        }
+        if ($parent === '') {
+            try {
+                $this->probe();
+            } catch (TransferFailure $failure) {
+                if ($failure->curlCode !== 9 || $failure->replyCode !== 550) throw $failure;
+                $this->run('probe', $this->url('', true), 1, [
+                    CURLOPT_NOBODY => true, CURLOPT_FTP_FILEMETHOD => CURLFTPMETHOD_MULTICWD,
+                    CURLOPT_FTP_CREATE_MISSING_DIRS => 2,
+                ]);
+            }
+        }
+        foreach (array_reverse($missing) as [$ancestor, $leaf, $target]) {
+            // A concurrent creator may win MKD; only a successful direct CWD confirms success.
+            $this->run('mkdir', $this->url($ancestor, true), 1, [
+                CURLOPT_NOBODY => true, CURLOPT_POSTQUOTE => ['*MKD '.$leaf],
+            ]);
+            $this->probe($target);
+        }
     }
 
     public function upload(string $path, #[\SensitiveParameter] string $bytes): void
