@@ -27,10 +27,16 @@ class Storage(TLS_FTPHandler):
             super().ftp_AUTH(arg)
 
     def ftp_CWD(self, path):
-        if self.fs.fs2ftp(path) == '/':
+        if self.fs.fs2ftp(path) in ('/', '/start/blocked'):
             self.respond('550 INTERNAL-TEST-ONLY')
         else:
             super().ftp_CWD(path)
+
+    def ftp_MKD(self, path):
+        if Path(path).name == 'denied':
+            self.respond('550 Write refused')
+        else:
+            super().ftp_MKD(path)
 
     def ftp_MLSD(self, path):
         if Path(path).name == 'legacy':
@@ -42,7 +48,7 @@ class Storage(TLS_FTPHandler):
 with tempfile.TemporaryDirectory() as work:
     base = Path(work)
     root = base / 'storage'
-    for name in ('start', 'shared', 'start/shared', 'legacy'):
+    for name in ('start', 'shared', 'start/shared', 'legacy', 'start/blocked/shared'):
         (root / name).mkdir(parents=True)
         (root / name / 'sample.txt').write_text(name, encoding='ascii')
     cert = base / 'test.crt'
@@ -66,12 +72,20 @@ with tempfile.TemporaryDirectory() as work:
                 cmd = [os.getenv('PHP_BINARY', 'php'), '-d', 'curl.cainfo=' + str(cert),
                        str(HERE / 'integration.php'), str(port), str(int(secure))]
                 subprocess.run(cmd, check=True, env=env, timeout=40)
-                assert Storage.logins < 13, ('connection reuse', Storage.logins)
+                assert Storage.logins < 18, ('connection reuse', Storage.logins)
                 if secure:
                     subprocess.run([cmd[0], '-d', 'curl.cainfo=', *cmd[3:], 'untrusted'],
                                    check=True, env=env, timeout=15)
                 assert not (root / 'absent').exists()
                 assert not (root / 'start' / 'nested' / 'data.bin').exists()
+                assert (root / 'start' / ('created-root-' + str(int(secure))) / 'child').is_dir()
+                for shared in ('shared', 'start/blocked/shared'):
+                    assert not (root / shared / 'denied').exists()
+                    created = root / shared / ('direct-' + str(int(secure)))
+                    assert (created / 'new child').is_dir()
+                    assert not (created / 'new child' / 'data.bin').exists()
+                    (created / 'new child').rmdir()
+                    created.rmdir()
             finally:
                 server.close_all()
                 thread.join(2)

@@ -46,4 +46,21 @@ checkTransfer($writer->read('nested/data.bin', strlen($data)) === $data, 'round 
 checkTransfer($writer->readRange('nested/data.bin', 65536, 13000) === substr($data, 65536, 13000), 'range');
 $writer->delete('nested/data.bin');
 checkTransfer($writer->names('nested') === [], 'delete');
+// The configured root is accessible, but an ancestor outside it denies CWD.
+foreach (['/shared', './blocked/shared'] as $root) {
+    $direct = storage($root, true);
+    $direct->probe();
+    $folder = 'direct-' . $argv[2] . '/new child';
+    $direct->ensureDirectory($folder);
+    $direct->ensureDirectory($folder); // idempotent existing target
+    rejected(fn()=>$direct->ensureDirectory('denied'), 'directory');
+    $direct->upload($folder.'/data.bin', $data);
+    checkTransfer($direct->read($folder.'/data.bin', strlen($data)) === $data, 'direct root round trip');
+    $direct->delete($folder.'/data.bin');
+    checkTransfer($direct->names($folder) === [], 'direct root delete');
+}
+// A genuinely missing configured root retains the original permitted creation path.
+$missingRoot = storage('./created-root-' . $argv[2], true);
+$missingRoot->ensureDirectory('child');
+$missingRoot->probe('child');
 echo ($argv[2] ? 'FTPS' : 'FTP')." OK\n";
