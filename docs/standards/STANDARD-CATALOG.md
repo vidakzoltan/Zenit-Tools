@@ -2,15 +2,15 @@
 
 [Source coverage / Forráslefedettség](SOURCE-STATUS.md) lists runtime files and checks by standard.
 
-All 32 entries are candidates; an initial source implementation exists for some,
-but no released package is asserted here. See [registry](../../json/standards/registry.json)
-for machine-readable identifiers and status. Package boundaries follow source audits.
+[STD-001](STD-001/README.md) is experimental at `0.1.0-rc.1`. The other 31 standards remain candidates.
+Az STD-001 kísérleti kiadása a `0.1.0-rc.1`. A másik 31 standard jelölt.
+See the [registry](../../json/standards/registry.json) for identifiers and status. Package boundaries follow source audits.
 The [non-UI contract map](../architecture/non-ui-contracts.hu.md) records backend
 boundaries, including the distinct STD-010 local SQLite motor.
 
 | STD-ID | English purpose | Magyar funkcionális leírás |
 |---|---|---|
-| STD-001 | Bootstrap: initialize runtime and dependencies | Alkalmazásindítás, környezet és függőségek ellenőrzése |
+| STD-001 | Bootstrap preflight for startup dependencies | Indítás előtti környezet- és függőségellenőrzés |
 | STD-002 | Database: connections, parameterized queries, transactions | Adatbázis-kapcsolat, paraméterezett lekérdezések, tranzakciók |
 | STD-003 | [Configuration](STD-003/README.md): validation and injected settings | Konfigurációs sémák, validálás, környezeti felülírások |
 | STD-004 | [Authentication and SSO](STD-004/README.md): provider-neutral identity | Hitelesítés, bejelentkezés, identitásátadás |

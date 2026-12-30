@@ -16,11 +16,12 @@ from release_manifest import verify
 
 
 class CandidateReview(unittest.TestCase):
-    def test_bootstrap_release_rehearsal(self):
+    def test_bootstrap_release(self):
         with tempfile.TemporaryDirectory() as work:
             snapshot = Path(work) / 'candidate'
             digest = build(ROOT, snapshot)
-            self.assertEqual(verify(snapshot, tracked=False), digest)
+            self.assertEqual(digest, '44f72565962ab6fd635a8edc84d9498555013e492d74532462d35d0097144d09')
+            self.assertEqual(verify(ROOT, tracked=False), digest)
             self.assertFalse((snapshot / 'packages/database').exists())
             with self.assertRaises(FileExistsError):
                 build(ROOT, snapshot)
@@ -28,6 +29,13 @@ class CandidateReview(unittest.TestCase):
             source.write_bytes(b'changed')
             with self.assertRaises(ValueError):
                 verify(snapshot, tracked=False)
+
+    @unittest.skipUnless(shutil.which('php'), 'PHP required')
+    def test_standalone_bootstrap(self):
+        with tempfile.TemporaryDirectory() as work:
+            snapshot = Path(work) / 'standalone'
+            build(ROOT, snapshot)
+            subprocess.run(['php', '-n', '-r', STANDALONE_SMOKE], cwd=snapshot, check=True, timeout=15)
 
     def test_exact_packet(self):
         for name, expected in packet(ROOT).items():
@@ -108,7 +116,34 @@ class CandidateReview(unittest.TestCase):
                     subprocess.run(['php', '-r', DATABASE_SMOKE], cwd=work, check=True)
 
 
+STANDALONE_SMOKE = r'''
+namespace ArchiveExample;
+use ZenitTools\Bootstrap\StartupPlan;
+require 'packages/bootstrap/src/StartupPlan.php';
+$root = sys_get_temp_dir() . '/catalog-' . bin2hex(random_bytes(6));
+if (!mkdir($root, 0700)) exit(2);
+try {
+    file_put_contents($root . '/settings.php', '<?php return ["limit" => 12];');
+    $inputs = ['settings' => ['settings.php'], 'plugins' => []];
+    $plan = StartupPlan::prepare($root, $inputs, ['standard']);
+    $config = require $plan['settings'][0];
+    if ($config['limit'] !== 12 || $plan['plugins'] !== []) throw new \LogicException('Invalid settings');
+    try {
+        StartupPlan::prepare($root, $inputs, ['absent_example_extension']);
+        throw new \LogicException('Missing extension accepted');
+    } catch (\RuntimeException $error) {
+        if ($error->getMessage() !== 'BOOTSTRAP_EXTENSION_UNAVAILABLE') throw $error;
+    }
+} finally {
+    unlink($root . '/settings.php');
+    rmdir($root);
+}
+'''
+
+
 BOOTSTRAP_SMOKE = r'''
+namespace ShopExample;
+use RuntimeException;
 require "vendor/autoload.php";
 use ZenitTools\Bootstrap\StartupPlan;
 $steps = ['entry' => ['first.php'], 'core' => ['last.php']];

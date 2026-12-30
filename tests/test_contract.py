@@ -59,7 +59,7 @@ class ManifestContract(unittest.TestCase):
             verify(self.root)
 
 class RegistryBaseline(unittest.TestCase):
-    def test_candidate_registry(self):
+    def test_registry(self):
         data = json.loads((ROOT / "json/standards/registry.json").read_text())
         schema = json.loads((ROOT / "json/schemas/standards-registry.schema.json").read_text())
         rows = data["standards"]
@@ -69,10 +69,21 @@ class RegistryBaseline(unittest.TestCase):
         aliases = set()
         for row in rows:
             self.assertEqual(set(row), required)
-            self.assertEqual(row["status"], "candidate")
             self.assertTrue(row["operations"])
-            for field in ("owner","package","entrypoint","contract","version"):
-                self.assertIsNone(row[field])
+            if row["id"] == "STD-001":
+                self.assertEqual(row["status"], "experimental")
+                self.assertEqual(row["owner"], "vidakzoltan")
+                self.assertEqual(row["package"], "zenit-tools/bootstrap")
+                self.assertEqual(row["version"], "0.1.0-rc.1")
+                self.assertEqual(row["entrypoint"], r"ZenitTools\Bootstrap\StartupPlan::prepare")
+                self.assertEqual(row["compatibility"], ["PHP >=7.1"])
+                self.assertEqual(row["contract"], "docs/standards/STD-001/README.md")
+                self.assertIn(row["contract"], row["documentation"])
+                self.assertIn(row["version"], (ROOT / row["contract"]).read_text(encoding="utf-8"))
+            else:
+                self.assertEqual(row["status"], "candidate")
+                for field in ("owner", "package", "entrypoint", "contract", "version"):
+                    self.assertIsNone(row[field])
             self.assertEqual(row["consumers"], [])
             for alias in row["aliases"]:
                 self.assertNotIn(alias, aliases)

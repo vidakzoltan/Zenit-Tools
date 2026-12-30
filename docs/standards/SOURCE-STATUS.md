@@ -1,15 +1,15 @@
 # Source coverage / Forráslefedettség
 
-All entries remain candidates. Counts cover reviewed runtime files and test
+Only STD-001 has an experimental release. Counts cover reviewed runtime files and test
 entry points. A test path records an available check, not an accepted release.
 See the [registry](../../json/standards/registry.json) for exact paths.
 
-Minden tétel jelölt. A számok a vizsgált forrásfájlokat és az önállóan futtatható
+Az STD-001 kiadása kísérleti, a többi standard jelölt. A számok a vizsgált forrásfájlokat és az önállóan futtatható
 próbákat jelölik. A tervhez még nem tartozik átvehető kód.
 
 | ID | Package / Csomag | Stage / Állapot | Tests / Próbák |
 | --- | --- | --- | ---: |
-| STD-001 | [bootstrap](../../packages/bootstrap/README.md) | Source / Forrás (1) | 1 |
+| STD-001 | [bootstrap](../../packages/bootstrap/README.md) | Experimental / Kísérleti 0.1.0-rc.1 (1) | 1 |
 | STD-002 | [database](../../packages/database/README.md) | Source / Forrás (5) | 2 |
 | STD-003 | [configuration](../../packages/configuration/README.md) | Source / Forrás (1) | 1 |
 | STD-004 | [authentication](../../packages/authentication/README.md) | Source / Forrás (1) | 1 |
