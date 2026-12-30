@@ -1,0 +1,43 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "zenit-tools/bootstrap",
+      "version": "0.1.0-rc.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "standard",
+          "value": "STD-001"
+        },
+        {
+          "name": "platform",
+          "value": "PHP >=7.1"
+        },
+        {
+          "name": "entrypoint",
+          "value": "ZenitTools\\Bootstrap\\StartupPlan::prepare"
+        },
+        {
+          "name": "source.commit",
+          "value": "091e72990ad042efd1c78450c6a926dd17e2ecf7"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "manifest.sha256",
+      "value": "44f72565962ab6fd635a8edc84d9498555013e492d74532462d35d0097144d09"
+    }
+  ]
+}
