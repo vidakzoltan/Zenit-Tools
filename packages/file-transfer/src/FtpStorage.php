@@ -179,6 +179,23 @@ final class FtpStorage
             && !str_contains($name, '\\') && !preg_match('/[\x00-\x1f\x7f]/', $name);
     }
 
+    /** Unix LIST omits the year for recent files. Allow one day for server clock differences. */
+    private static function listTimestamp(string $text, \DateTimeImmutable $now): int
+    {
+        $text = preg_replace('/\s+/', ' ', trim($text));
+        if (!preg_match('/^[A-Za-z]{3} \d{1,2} (\d{4}|\d{1,2}:\d{2})$/D', $text, $match)) return 0;
+        $short = str_contains($match[1], ':');
+        $year = (int)$now->format('Y');
+        foreach ($short ? [$year, $year - 1] : [$year] as $candidate) {
+            $date = \DateTimeImmutable::createFromFormat(
+                $short ? '!M j H:i Y' : '!M j Y', $short ? $text.' '.$candidate : $text, $now->getTimezone()
+            );
+            if (!$date || \DateTimeImmutable::getLastErrors() !== false) continue;
+            if (!$short || $date->getTimestamp() <= $now->getTimestamp() + 86400) return $date->getTimestamp();
+        }
+        return 0;
+    }
+
     /** Prefer machine-readable metadata. Fall back to Unix LIST only for unsupported commands. */
     public function entries(string $folder = '', int $limit = 4194304): array
     {
@@ -192,6 +209,7 @@ final class FtpStorage
             $raw = $this->run('list', $url, $limit);
         }
         $items = [];
+        $now = new \DateTimeImmutable();
         foreach (explode("\n", $raw) as $line) {
             $line = rtrim($line, "\r");
             if (str_contains($line, "\0")) continue;
@@ -213,7 +231,7 @@ final class FtpStorage
                 if (!preg_match('/^([d-])[rwxstST-]{9}\s+\d+\s+\S+\s+\S+\s+(\d+)\s+([A-Za-z]{3}\s+\d{1,2}\s+[\d:]+)\s+(.+)$/D', $line, $match)) continue;
                 $type = $match[1] === 'd' ? 'dir' : 'file';
                 $size = (int)$match[2];
-                $mtime = strtotime($match[3]) ?: 0;
+                $mtime = self::listTimestamp($match[3], $now);
                 $name = $match[4];
             }
             if (self::leaf($name)) $items[] = compact('name', 'type', 'size', 'mtime');

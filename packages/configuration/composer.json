@@ -1,0 +1,14 @@
+{
+  "name": "zenit-tools/configuration",
+  "license": "BSL-1.0",
+  "description": "Typed environment settings (candidate)",
+  "type": "library",
+  "require": {
+    "php": ">=7.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "ZenitTools\\Configuration\\": "src/"
+    }
+  }
+}
