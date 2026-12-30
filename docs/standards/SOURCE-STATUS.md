@@ -20,7 +20,7 @@ próbákat jelölik. A tervhez még nem tartozik átvehető kód.
 | STD-009 | [error-handling](../../packages/error-handling/README.md) | Source / Forrás (2) | 2 |
 | STD-010 | [package-format](../../packages/package-format/README.md), [local-storage-engine](../../packages/local-storage-engine/README.md) | Source / Forrás (9) | 6 |
 | STD-011 | [audit](../../packages/audit/README.md) | Source / Forrás (4) | 1 |
-| STD-012 | [mcp](../../packages/mcp/README.md) | Design / Terv | 0 |
+| STD-012 | [mcp](../../packages/mcp/README.md) | Source / Forrás (8) | 1 |
 | STD-013 | [demo](../../packages/demo/README.md) | Design / Terv | 0 |
 | STD-014 | [maintenance-mode](../../packages/maintenance-mode/README.md) | Design / Terv | 0 |
 | STD-015 | [file-transfer](../../packages/file-transfer/README.md) | Source / Forrás (2) | 2 |

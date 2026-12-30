@@ -247,6 +247,28 @@
     },
     {
       "type": "library",
+      "name": "zenit-tools/mcp",
+      "version": "0.1.0-rc.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "standard",
+          "value": "STD-012"
+        },
+        {
+          "name": "platform",
+          "value": "{\"ext-json\": \"*\", \"php\": \">=8.2\"}"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "zenit-tools/file-transfer",
       "version": "0.1.0-rc.1",
       "licenses": [
@@ -315,7 +337,7 @@
   "properties": [
     {
       "name": "manifest.sha256",
-      "value": "c4247d1ffab8da9d02cf1211395d58e99e1e612fc7b0e67a358a0ca7d8a0afcf"
+      "value": "5a8b7c79a93938cfe25a6bc8d6a709d6c347c47df3bf734e3309dfd0cc44ffde"
     }
   ]
 }

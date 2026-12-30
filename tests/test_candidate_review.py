@@ -131,6 +131,11 @@ class CandidateReview(unittest.TestCase):
                                 'require "vendor/autoload.php"; foreach (array_slice($argv,1) as $c) '
                                 '{if (!class_exists($c) && !interface_exists($c)) exit(2);}', '--', *classes],
                                cwd=work, check=True)
+                if descriptor.parent.name == 'mcp':
+                    # Only Composer can resolve classes in this fresh consumer.
+                    shutil.copy(descriptor.parent / 'tests/contract.php', Path(work) / 'contract.php')
+                    subprocess.run(['php', '-n', '-d', 'auto_prepend_file=vendor/autoload.php',
+                                    'contract.php'], cwd=work, check=True, timeout=15)
                 if descriptor.parent.name == 'bootstrap':
                     subprocess.run(['php', '-r', BOOTSTRAP_SMOKE], cwd=work, check=True)
                 if descriptor.parent.name == 'database':
