@@ -42,7 +42,7 @@
       "version": null,
       "compatibility": [],
       "documentation": ["docs/standards/STD-002/README.md", "packages/database/README.md"],
-      "tests": ["packages/database/tests/contract.php", "packages/database/tests/prepared-execution.php"],
+      "tests": ["packages/database/tests/contract.php", "packages/database/tests/prepared-execution.php", "packages/database/tests/mysql.php"],
       "consumers": [],
       "replaces": []
     },

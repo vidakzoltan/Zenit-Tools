@@ -69,4 +69,53 @@ check($events->all('SELECT * FROM events') === [], 'Rollback');
 $literalRow = $events->one("SELECT ':literal' AS value, ? AS id", [8]);
 check(is_array($literalRow) && $literalRow['value'] === ':literal' && (int) $literalRow['id'] === 8, 'SQL literals');
 
+// Silent drivers signal a failed COMMIT with false. A deferred constraint
+// reproduces this without an unavailable server or a timing dependency.
+$silent = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT]);
+$silent->exec('PRAGMA foreign_keys=ON');
+$silent->exec('CREATE TABLE parent (id INTEGER PRIMARY KEY)');
+$silent->exec('CREATE TABLE child (parent_id INTEGER REFERENCES parent(id) DEFERRABLE INITIALLY DEFERRED)');
+try {
+    Transactions::run($silent, function (PDO $db): string {
+        check($db->exec('INSERT INTO child VALUES (42)') === 1, 'Deferred write');
+        return 'uncommitted';
+    });
+    throw new LogicException('A failed commit returned the callback result');
+} catch (RuntimeException $error) {
+    check($error->getMessage() === 'PDO_COMMIT_FAILED', 'Silent commit failure');
+}
+check(!$silent->inTransaction(), 'Failed commit left an open transaction');
+check((int) $silent->query('SELECT COUNT(*) FROM child')->fetchColumn() === 0, 'Failed commit leaked a row');
+check(Transactions::run($silent, fn () => 17) === 17, 'Connection reusable after failed commit');
+
+$unavailable = new class('sqlite::memory:') extends PDO {
+    public function beginTransaction(): bool { return false; }
+};
+try {
+    Transactions::run($unavailable, function (): void {
+        throw new LogicException('Work started after a failed begin');
+    });
+    throw new LogicException('Failed begin went unnoticed');
+} catch (RuntimeException $error) {
+    check($error->getMessage() === 'PDO_BEGIN_FAILED', 'Silent begin failure');
+}
+
+$broken = new class('sqlite::memory:') extends PDO {
+    public function rollBack(): bool { return false; }
+};
+$original = new DomainException('Rejected');
+try {
+    Transactions::run($broken, fn () => throw $original);
+    throw new LogicException('Failed rollback went unnoticed');
+} catch (RuntimeException $error) {
+    check($error->getMessage() === 'PDO_ROLLBACK_FAILED' && $error->getPrevious() === $original,
+        'Rollback failure must preserve the cause');
+}
+unset($broken);
+
+$ledger->beginTransaction();
+rejects(fn () => Transactions::run($ledger, fn () => 1), 'Nested transaction');
+check($ledger->inTransaction(), 'The caller still owns its transaction');
+$ledger->rollBack();
+
 echo "database contract OK\n";
