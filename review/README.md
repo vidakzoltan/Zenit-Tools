@@ -8,6 +8,22 @@ two packages. The aggregate packet is a proposal. Only the separate
 [bootstrap manifest](../release/manifest.tsv) identifies a release.
 Review each file list together with its source commit and exact digest.
 
+## STD-002 · Database 0.2.0-rc.1
+
+The [database proposal](database/manifest.tsv) contains the license, Composer
+descriptor and five runtime files. Check its [digest](database/manifest.sha256)
+and [CycloneDX inventory](database/bom.json) against the
+[reviewed source](https://github.com/vidakzoltan/Zenit-Tools/commit/08bc9296aad0531f23e88a10a030b7a5fadf7a0b).
+Run `python3 tools/database_candidate.py` to reproduce the standalone snapshot
+in a temporary directory. PHP 8.2+ and PDO are required. The optional
+[MySQL test](../docs/standards/STD-002/README.md#optional-mysql-integration-test)
+also needs pdo_mysql and an isolated fixture.
+
+Az STD-002 hétfájlos [javaslata](database/manifest.tsv) külön jóváhagyásra vár.
+Az érvényes kiadási jegyzék továbbra is csak az STD-001-et tartalmazza.
+
+## Combined review / Összesített ellenőrzés
+
 Run `python3 tools/review_candidates.py` from a clean LF checkout. The command
 checks license coverage, reference paths, package metadata, a narrow private-key
 and token scan, SHA-256 and reproducibility. Use `--write-review` only after

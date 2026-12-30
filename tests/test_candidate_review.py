@@ -12,10 +12,30 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from review_candidates import packet
 from bootstrap_candidate import build
+from database_candidate import FILES as DATABASE_FILES, build as build_database
 from release_manifest import verify
 
 
 class CandidateReview(unittest.TestCase):
+    def test_database_review(self):
+        with tempfile.TemporaryDirectory() as work:
+            snapshot = Path(work) / 'candidate'
+            digest = build_database(ROOT, snapshot)
+            self.assertEqual(digest, '077abc1359cbbbff48084b1e359885b2f930307a9332d8d91a95743a771afcba')
+            self.assertEqual({p.relative_to(snapshot).as_posix() for p in snapshot.rglob('*') if p.is_file()},
+                             set(DATABASE_FILES) | {'release/manifest.tsv'})
+            with self.assertRaises(FileExistsError):
+                build_database(ROOT, snapshot)
+            for name in DATABASE_FILES + ['release/manifest.tsv']:
+                with self.subTest(path=name):
+                    target = snapshot / name
+                    saved = target.read_bytes()
+                    target.write_bytes(saved + b'!')
+                    with self.assertRaises(ValueError):
+                        verify(snapshot, tracked=False)
+                    target.write_bytes(saved)
+            self.assertEqual(verify(snapshot, tracked=False), digest)
+
     def test_bootstrap_release(self):
         with tempfile.TemporaryDirectory() as work:
             snapshot = Path(work) / 'candidate'
@@ -82,10 +102,11 @@ class CandidateReview(unittest.TestCase):
                 name = manifest['name']
                 config = packages[descriptor.parent.name]
                 dest = Path(work) / 'source'
-                if descriptor.parent.name == 'bootstrap':
+                if descriptor.parent.name in ('bootstrap', 'database'):
                     snapshot = Path(work) / 'candidate'
-                    build(ROOT, snapshot)
-                    shutil.copytree(snapshot / 'packages/bootstrap', dest)
+                    stage = build_database if descriptor.parent.name == 'database' else build
+                    stage(ROOT, snapshot)
+                    shutil.copytree(snapshot / 'packages' / descriptor.parent.name, dest)
                     notice = json.loads((snapshot / 'json/standards/source-license.json').read_bytes())
                     (dest / 'LICENSE').write_bytes(notice['text'].encode('utf-8'))
                     shutil.rmtree(snapshot)

@@ -1,0 +1,43 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "zenit-tools/database",
+      "version": "0.2.0-rc.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "standard",
+          "value": "STD-002"
+        },
+        {
+          "name": "platform",
+          "value": "{\"ext-pdo\": \"*\", \"php\": \">=8.2\"}"
+        },
+        {
+          "name": "source.commit",
+          "value": "08bc9296aad0531f23e88a10a030b7a5fadf7a0b"
+        },
+        {
+          "name": "mysql.driver",
+          "value": "ext-pdo_mysql"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "manifest.sha256",
+      "value": "077abc1359cbbbff48084b1e359885b2f930307a9332d8d91a95743a771afcba"
+    }
+  ]
+}
