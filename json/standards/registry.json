@@ -5,19 +5,19 @@
       "id": "STD-001",
       "title": "Bootstrap",
       "priority": "P1",
-      "status": "candidate",
+      "status": "experimental",
       "operations": [
         "initialize application"
       ],
       "aliases": [
         "bootstrap"
       ],
-      "owner": null,
-      "package": null,
-      "entrypoint": null,
-      "contract": null,
-      "version": null,
-      "compatibility": [],
+      "owner": "vidakzoltan",
+      "package": "zenit-tools/bootstrap",
+      "entrypoint": "ZenitTools\\Bootstrap\\StartupPlan::prepare",
+      "contract": "docs/standards/STD-001/README.md",
+      "version": "0.1.0-rc.1",
+      "compatibility": ["PHP >=7.1"],
       "documentation": ["docs/standards/STD-001/README.md", "packages/bootstrap/README.md"],
       "tests": ["packages/bootstrap/tests/contract.php"],
       "consumers": [],

@@ -26,10 +26,11 @@ class DocumentationLayout(unittest.TestCase):
             if path.is_dir():
                 self.assertIsNone(re.fullmatch(r"std[-_]?\d+", path.name, re.I))
 
-    def test_candidate_source_directories_present(self):
+    def test_source_directories_present(self):
         expected = ["bootstrap","database","configuration","authentication","session","authorization","security","licensing","error-handling","package-format","local-storage-engine","audit","mcp","demo","maintenance-mode","file-transfer","document-engine","import-engine","export-engine","master-data","bulk-operations","backup-restore","theme","ui-components","lists-search","user-preferences","localization","error-reporting","workspace","schema-compatibility","data-quality","pwa-offline","chart-diagram-engine"]
         for name in expected:
             with self.subTest(package=name):
                 path = ROOT / "packages" / name / "README.md"
                 self.assertTrue(path.is_file())
-                self.assertIn("Status: candidate", path.read_text())
+                status = "experimental" if name == "bootstrap" else "candidate"
+                self.assertIn(f"Status: {status}", path.read_text(encoding="utf-8"))
