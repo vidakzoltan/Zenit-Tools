@@ -2,8 +2,8 @@
 
 [Exact files](candidate.tsv) · [SHA-256](candidate.sha256) · [CycloneDX inventory](bom.json) · [Versions and allowlist](packages.json) · [License](../LICENSE)
 
-This packet contains 43 runtime files from 15 packages for 14 standards, their
-15 package descriptors and the complete source license in JSON. STD-010 uses
+The MCP proposal adds eight sources and a descriptor to the original 35 runtime files,
+14 package descriptors and the complete source license in JSON. STD-010 uses
 two packages. The aggregate packet is a proposal. Only the separate
 [bootstrap manifest](../release/manifest.tsv) identifies a release.
 Review each file list together with its source commit and exact digest.
@@ -51,6 +51,7 @@ of the full candidate packet.
 
 ## STD-012 · MCP 0.1.0-rc.1
 
+The combined inventory now covers 43 runtime files in 15 packages across 14 standards.
 The [MCP proposal](mcp/manifest.tsv) contains eight PHP source files, the
 Composer descriptor and the full license. Compare the [digest](mcp/manifest.sha256)
 and [CycloneDX inventory](mcp/bom.json) with the
