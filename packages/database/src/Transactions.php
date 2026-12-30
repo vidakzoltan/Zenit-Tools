@@ -5,6 +5,7 @@ namespace ZenitTools\Database;
 
 use LogicException;
 use PDO;
+use RuntimeException;
 use Throwable;
 
 final class Transactions
@@ -15,17 +16,21 @@ final class Transactions
         if ($connection->inTransaction()) {
             throw new LogicException('A transaction is already active.');
         }
-        $connection->beginTransaction();
+        if (!$connection->beginTransaction()) {
+            throw new RuntimeException('PDO_BEGIN_FAILED');
+        }
         try {
             $result = $work($connection);
             if (!$connection->inTransaction()) {
                 throw new LogicException('The callback ended the transaction.');
             }
-            $connection->commit();
+            if (!$connection->commit()) {
+                throw new RuntimeException('PDO_COMMIT_FAILED');
+            }
             return $result;
         } catch (Throwable $error) {
-            if ($connection->inTransaction()) {
-                $connection->rollBack();
+            if ($connection->inTransaction() && !$connection->rollBack()) {
+                throw new RuntimeException('PDO_ROLLBACK_FAILED', 0, $error);
             }
             throw $error;
         }

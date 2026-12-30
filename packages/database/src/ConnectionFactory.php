@@ -37,7 +37,9 @@ final class ConnectionFactory
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
         ];
-        if (defined('PDO::MYSQL_ATTR_MULTI_STATEMENTS')) {
+        if (defined('Pdo\\Mysql::ATTR_MULTI_STATEMENTS')) {
+            $options[\Pdo\Mysql::ATTR_MULTI_STATEMENTS] = false;
+        } elseif (defined('PDO::MYSQL_ATTR_MULTI_STATEMENTS')) {
             $options[constant('PDO::MYSQL_ATTR_MULTI_STATEMENTS')] = false;
         }
         return new PDO($dsn, $username, $password, $options);

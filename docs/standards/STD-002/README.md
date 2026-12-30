@@ -16,6 +16,14 @@ fail. It does **not** parse or rewrite SQL. `Queries(pdo)` exposes
 placeholder parsing. `Transactions::run(pdo, callback)` owns one transaction,
 commits on success and rolls back on failure. Nesting is rejected.
 
+With a silent PDO driver, a false return from begin or commit raises
+`PDO_BEGIN_FAILED` or `PDO_COMMIT_FAILED`. The callback runs only after a
+successful begin. The result is returned only after a successful commit.
+A failed commit rolls back any still-active transaction. A false return from
+rollback raises `PDO_ROLLBACK_FAILED` with the original error as its cause.
+Discard the connection if rollback fails. The callback must leave transaction
+control to the wrapper and avoid statements that commit implicitly.
+
 The caller supplies the target, credentials, SQL, approved schema, isolation
 policy and authorization. No default database, time zone, connection caching,
 retry, tenant selection or fallback is implicit. Never pass an untrusted
@@ -57,6 +65,19 @@ the connection factory or transaction API, nor proof of production MySQL behavio
 Run `php packages/database/tests/prepared-execution.php` for the isolated
 execution contract.
 
+## Optional MySQL integration test
+
+Use an isolated MySQL instance on a dedicated loopback port above 1023,
+excluding 3306. In a disposable database named `zt_std002_fixture`, create an
+empty `restricted_example` table with an integer `id`. Give the local
+`zt_fixture` account only `CREATE TEMPORARY TABLES` on this database.
+Set `STD002_TEST_PORT` and `STD002_TEST_PASSWORD` for the test process and
+run `php packages/database/tests/mysql.php`. The test expects access to
+the restricted table to fail. All test writes use a connection-local temporary
+InnoDB table. It also checks native prepares, multi-statement rejection,
+transaction commit and rollback after a duplicate key. Destroy the fixture
+after testing. Application-specific database adapters require separate checks.
+
 ## Magyar összefoglaló
 
 A közös PHP-kód ellenőrzött PDO célparamétereket, paraméterkötést és egyetlen
@@ -68,3 +89,9 @@ nem kiadott csomag.
 A `PreparedExecution` külön is bevezethető: meglévő PDO-kapcsolaton futtatja
 a paraméterezett utasítást, a helyi paraméterkezelés és eredményolvasás
 megtartásával. Nem választ adatbázist, nem nyit tranzakciót és nem készít SQL-t.
+
+A tranzakciókezelő a PDO `false` visszatérését is hibaként kezeli. Csak
+sikeres véglegesítés után ad vissza eredményt. Ha a visszagörgetés is
+sikertelen, az eredeti hiba az új kivétel előzményében marad meg.
+Az elkülönített MySQL-próba helyi tesztpéldányon ellenőrzi a korlátozott
+jogosultságot és az ideiglenes InnoDB-táblán végzett műveleteket.
