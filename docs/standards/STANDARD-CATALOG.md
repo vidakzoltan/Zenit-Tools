@@ -2,8 +2,9 @@
 
 [Source coverage / Forráslefedettség](SOURCE-STATUS.md) lists runtime files and checks by standard.
 
-[STD-001](STD-001/README.md) is experimental at `0.1.0-rc.1`. The other 31 standards remain candidates.
-Az STD-001 kísérleti kiadása a `0.1.0-rc.1`. A másik 31 standard jelölt.
+[STD-001](STD-001/README.md) `0.1.0-rc.1` and [STD-002](STD-002/README.md) `0.2.0-rc.1` are experimental. The other 30 standards remain candidates.
+
+Az STD-001 `0.1.0-rc.1` és az STD-002 `0.2.0-rc.1` kísérleti kiadás. A többi 30 standard jelölt.
 See the [registry](../../json/standards/registry.json) for identifiers and status. Package boundaries follow source audits.
 The [non-UI contract map](../architecture/non-ui-contracts.hu.md) records backend
 boundaries, including the distinct STD-010 local SQLite motor.

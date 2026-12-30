@@ -4,13 +4,14 @@
 
 This packet contains 35 runtime files from 14 packages for 13 standards, their
 14 package descriptors and the complete source license in JSON. STD-010 uses
-two packages. The aggregate packet is a proposal. Only the separate
-[bootstrap manifest](../release/manifest.tsv) identifies a release.
+two packages. The aggregate packet is a proposal. The [bootstrap manifest](bootstrap/manifest.tsv)
+and [database manifest](database/manifest.tsv) identify separate experimental releases.
+The [active distribution](../release/manifest.tsv) matches the database manifest.
 Review each file list together with its source commit and exact digest.
 
 ## STD-002 · Database 0.2.0-rc.1
 
-The [database proposal](database/manifest.tsv) contains the license, Composer
+The [database release](database/manifest.tsv) contains the license, Composer
 descriptor and five runtime files. Check its [digest](database/manifest.sha256)
 and [CycloneDX inventory](database/bom.json) against the
 [reviewed source](https://github.com/vidakzoltan/Zenit-Tools/commit/08bc9296aad0531f23e88a10a030b7a5fadf7a0b).
@@ -19,8 +20,8 @@ in a temporary directory. PHP 8.2+ and PDO are required. The optional
 [MySQL test](../docs/standards/STD-002/README.md#optional-mysql-integration-test)
 also needs pdo_mysql and an isolated fixture.
 
-Az STD-002 hétfájlos [javaslata](database/manifest.tsv) külön jóváhagyásra vár.
-Az érvényes kiadási jegyzék továbbra is csak az STD-001-et tartalmazza.
+Az STD-002 [hét fájlját](database/manifest.tsv) tartalmazza a jelenlegi kiadás.
+Az STD-001 háromfájlos jegyzéke és ellenőrzőösszege változatlan.
 
 ## Combined review / Összesített ellenőrzés
 

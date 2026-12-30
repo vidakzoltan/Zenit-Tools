@@ -1,6 +1,6 @@
 # Shared packages / Közös csomagok
 
-This is the source root for independently consumable, application-agnostic packages. The directory list links to implementations and design documents. The [coverage table](../docs/standards/SOURCE-STATUS.md) identifies implementations and documentation-only directories. Only [bootstrap](bootstrap/README.md) has an experimental release, `0.1.0-rc.1`.
+This is the source root for independently consumable, application-agnostic packages. The directory list links to implementations and design documents. The [coverage table](../docs/standards/SOURCE-STATUS.md) identifies implementations and documentation-only directories. [Bootstrap](bootstrap/README.md) `0.1.0-rc.1` and [database](database/README.md) `0.2.0-rc.1` are experimental releases.
 
 | Directory | Standard reference | Purpose |
 |---|---|---|

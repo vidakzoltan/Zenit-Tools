@@ -80,6 +80,16 @@ class RegistryBaseline(unittest.TestCase):
                 self.assertEqual(row["contract"], "docs/standards/STD-001/README.md")
                 self.assertIn(row["contract"], row["documentation"])
                 self.assertIn(row["version"], (ROOT / row["contract"]).read_text(encoding="utf-8"))
+            elif row["id"] == "STD-002":
+                self.assertEqual(row["status"], "experimental")
+                self.assertEqual(row["owner"], "vidakzoltan")
+                self.assertEqual(row["package"], "zenit-tools/database")
+                self.assertEqual(row["version"], "0.2.0-rc.1")
+                self.assertEqual(row["entrypoint"], r"ZenitTools\Database\PreparedExecution::run")
+                self.assertEqual(row["compatibility"], ["PHP >=8.2", "ext-pdo", "ext-pdo_mysql for MySQL/MariaDB"])
+                self.assertEqual(row["contract"], "docs/standards/STD-002/README.md")
+                self.assertIn(row["contract"], row["documentation"])
+                self.assertIn(row["version"], (ROOT / row["contract"]).read_text(encoding="utf-8"))
             else:
                 self.assertEqual(row["status"], "candidate")
                 for field in ("owner", "package", "entrypoint", "contract", "version"):

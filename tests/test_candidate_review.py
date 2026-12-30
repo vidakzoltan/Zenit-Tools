@@ -17,11 +17,14 @@ from release_manifest import verify
 
 
 class CandidateReview(unittest.TestCase):
-    def test_database_review(self):
+    def test_database_release(self):
         with tempfile.TemporaryDirectory() as work:
             snapshot = Path(work) / 'candidate'
             digest = build_database(ROOT, snapshot)
             self.assertEqual(digest, '077abc1359cbbbff48084b1e359885b2f930307a9332d8d91a95743a771afcba')
+            self.assertEqual(verify(ROOT, tracked=False), digest)
+            self.assertEqual((ROOT / 'release/manifest.tsv').read_bytes(),
+                             (ROOT / 'review/database/manifest.tsv').read_bytes())
             self.assertEqual({p.relative_to(snapshot).as_posix() for p in snapshot.rglob('*') if p.is_file()},
                              set(DATABASE_FILES) | {'release/manifest.tsv'})
             with self.assertRaises(FileExistsError):
@@ -41,7 +44,9 @@ class CandidateReview(unittest.TestCase):
             snapshot = Path(work) / 'candidate'
             digest = build(ROOT, snapshot)
             self.assertEqual(digest, '44f72565962ab6fd635a8edc84d9498555013e492d74532462d35d0097144d09')
-            self.assertEqual(verify(ROOT, tracked=False), digest)
+            self.assertEqual(verify(snapshot, tracked=False), digest)
+            self.assertEqual((snapshot / 'release/manifest.tsv').read_bytes(),
+                             (ROOT / 'review/bootstrap/manifest.tsv').read_bytes())
             self.assertFalse((snapshot / 'packages/database').exists())
             with self.assertRaises(FileExistsError):
                 build(ROOT, snapshot)

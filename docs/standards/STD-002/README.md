@@ -1,4 +1,4 @@
-# STD-002 — Database, candidate v0.2 contract
+# STD-002 — Database, experimental `0.2.0-rc.1`
 
 ## Purpose and API
 
@@ -35,12 +35,25 @@ interface; no shared PDO or server-side user workspace is assumed.
 
 ## Compatibility and adoption
 
-The current PHP source is a candidate, not an approved release. Its proposed
-contract revision is 0.2; no registry package/version or distribution manifest
-has been set. The consumer can require this package independently via Composer
-once a release is approved. Until then, application integrations
-must not claim a pinned released dependency. Each consumer adapter keeps its
-own credential lookup, central/local DB separation, SQL dialect and schema
+The experimental release `zenit-tools/database` `0.2.0-rc.1` uses the
+[reviewed source](https://github.com/vidakzoltan/Zenit-Tools/tree/08bc9296aad0531f23e88a10a030b7a5fadf7a0b).
+The [inventory](../../../review/database/bom.json) lists the platform requirements
+and BSL-1.0 license. There are no external library dependencies.
+
+1. Check the SHA-256 of [the seven-file manifest](../../../review/database/manifest.tsv)
+   against `077abc1359cbbbff48084b1e359885b2f930307a9332d8d91a95743a771afcba`.
+   Run `sha256sum -c review/database/manifest.tsv` from the repository root.
+2. Copy the listed `packages/database` files with their relative paths. Save the
+   complete `text` from `json/standards/source-license.json` as `LICENSE` next to
+   the Composer descriptor. Its original description retains the word
+   `candidate` to preserve the approved bytes.
+3. For an independent Composer installation, use a local `path` repository,
+   set `options.versions` to `{"zenit-tools/database":"0.2.0-rc.1"}` and require
+   that exact version. See [the installation test](../../../tests/test_candidate_review.py).
+4. Restore the previous adapter and version lock together to roll back.
+   Keep the previous runtime files until the old caller is active.
+
+Each consumer adapter keeps its own credential lookup, central/local DB separation, SQL dialect and schema
 checks. Adoption requires a MySQL/MariaDB integration test for connection,
 transactions, privilege failures and prepared queries, plus a clean independent
 Composer install. The synthetic inventory/ledger contract test covers the
@@ -58,10 +71,11 @@ Silent PDO failures are explicit `PDO_PREPARE_FAILED` or `PDO_EXECUTE_FAILED`
 exceptions without SQL or parameters in their messages. The helper does not
 parse SQL, interpolate values, change attributes, connect, commit or retry.
 
-A DEV pilot may use only this file with an existing application PDO and
-its existing binding policy. `Queries` still uses the stricter
-`ParameterBindings` policy. A pilot of this small seam is not adoption of
-the connection factory or transaction API, nor proof of production MySQL behavior.
+A consumer may load only `src/PreparedExecution.php` with an existing PDO,
+its own binding policy and the complete license. This single file uses PHP 7.1
+syntax. The full Composer package requires PHP 8.2+. `Queries` uses the stricter
+`ParameterBindings` policy. Test the connection factory and transaction API
+separately before deploying them.
 Run `php packages/database/tests/prepared-execution.php` for the isolated
 execution contract.
 
@@ -83,8 +97,11 @@ after testing. Application-specific database adapters require separate checks.
 A közös PHP-kód ellenőrzött PDO célparamétereket, paraméterkötést és egyetlen
 tranzakcióhatárt ad. A kapcsolati adatokat, a lekérdezéseket, a felhasználói
 jogosultságot és az adatbázissémát az alkalmazás adja. A `.zkny` csomag
-SQLite WASM kapcsolata az STD-010 külön szerződése. Az első kód jelölt,
-nem kiadott csomag.
+SQLite WASM kapcsolata az STD-010 külön szerződése. A `zenit-tools/database`
+`0.2.0-rc.1` kísérleti kiadás PHP 8.2-től használható PDO-val. Ellenőrizze
+a fenti jegyzék lenyomatát és a hét fájlt. Tartsa meg a teljes BSL-1.0
+licencet. Visszaállításkor együtt állítsa vissza az előző adaptert,
+a hozzá tartozó forrást és a verziórögzítést.
 
 A `PreparedExecution` külön is bevezethető: meglévő PDO-kapcsolaton futtatja
 a paraméterezett utasítást, a helyi paraméterkezelés és eredményolvasás
