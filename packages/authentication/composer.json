@@ -1,0 +1,14 @@
+{
+  "name": "zenit-tools/authentication",
+  "license": "BSL-1.0",
+  "description": "Provider-neutral identity verification (candidate)",
+  "type": "library",
+  "require": {
+    "php": ">=7.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "ZenitTools\\Authentication\\": "src/"
+    }
+  }
+}

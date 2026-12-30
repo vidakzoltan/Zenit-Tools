@@ -1,0 +1,107 @@
+"""Check reviewed bytes and install each candidate in a fresh, unrelated consumer."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from review_candidates import packet
+
+
+class CandidateReview(unittest.TestCase):
+    def test_exact_packet(self):
+        for name, expected in packet(ROOT).items():
+            self.assertEqual((ROOT / 'review' / name).read_bytes(), expected, name)
+        packages = json.loads((ROOT / 'review/packages.json').read_bytes())
+        sources = {f'packages/{name}/src/{file}' for name, pkg in packages.items() for file in pkg['runtime']}
+        available = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'packages').glob('*/src/**/*') if p.is_file()}
+        self.assertEqual(available, sources)
+        with tempfile.TemporaryDirectory() as work:
+            checkout = Path(work)
+            for path in ['LICENSE', 'json', 'review', 'docs', 'packages']:
+                dest = checkout / path
+                if path == 'LICENSE':
+                    shutil.copy(ROOT / path, dest)
+                else:
+                    shutil.copytree(ROOT / path, dest, ignore=shutil.ignore_patterns('node_modules', 'vendor'))
+            (checkout / 'packages/bootstrap/src/StartupPlan.php').write_bytes(b'changed')
+            self.assertNotEqual(packet(checkout)['candidate.tsv'], packet(ROOT)['candidate.tsv'])
+            (checkout / 'json/standards/source-license.json').write_bytes(b'{}')
+            with self.assertRaises(ValueError):
+                packet(checkout)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is required')
+    def test_browser_consumers(self):
+        subprocess.run(['node', '--test', 'packages/user-preferences/tests/preference.test.js',
+                        'packages/error-handling/tests/browser-json-response.test.js',
+                        'packages/chart-diagram-engine/tests/chart-engine.test.js'], cwd=ROOT, check=True)
+        for descriptor in sorted((ROOT / 'packages').glob('*/package.json')):
+            with self.subTest(package=descriptor.parent.name), tempfile.TemporaryDirectory() as work:
+                name = json.loads(descriptor.read_bytes())['name']
+                dest = Path(work) / 'node_modules' / name
+                shutil.copytree(descriptor.parent / 'src', dest / 'src')
+                shutil.copy(descriptor, dest)
+                shutil.copy(ROOT / 'LICENSE', dest)
+                test = 'const api = await import(' + json.dumps(name) + '); if (!Object.keys(api).length) process.exit(1);'
+                subprocess.run(['node', '--input-type=module', '-e', test], cwd=work, check=True)
+
+    @unittest.skipUnless(shutil.which('composer') and shutil.which('php'), 'Composer and PHP required')
+    def test_composer_consumers(self):
+        packages = json.loads((ROOT / 'review/packages.json').read_bytes())
+        for descriptor in sorted((ROOT / 'packages').glob('*/composer.json')):
+            with self.subTest(package=descriptor.parent.name), tempfile.TemporaryDirectory() as work:
+                manifest = json.loads(descriptor.read_bytes())
+                name = manifest['name']
+                config = packages[descriptor.parent.name]
+                dest = Path(work) / 'source'
+                shutil.copytree(descriptor.parent / 'src', dest / 'src')
+                shutil.copy(descriptor, dest)
+                shutil.copy(ROOT / 'LICENSE', dest)
+                consumer = {
+                    'name': 'example/consumer',
+                    'repositories': [{'type': 'path', 'url': 'source', 'options': {
+                        'symlink': False, 'versions': {name: config['version']}}}, {'packagist.org': False}],
+                    'require': {name: config['version']},
+                }
+                (Path(work) / 'composer.json').write_text(json.dumps(consumer), encoding='utf-8')
+                subprocess.run(['composer', 'install', '--no-plugins', '--no-scripts', '--no-interaction',
+                                '--no-progress', '--quiet'], cwd=work, check=True, timeout=60,
+                               env=dict(os.environ, COMPOSER_DISABLE_NETWORK='1'))
+                prefix = next(iter(manifest['autoload']['psr-4']))
+                classes = [prefix + Path(f).stem for f in config['runtime'] if f.endswith('.php')]
+                shutil.rmtree(dest)
+                subprocess.run(['php', '-r',
+                                'require "vendor/autoload.php"; foreach (array_slice($argv,1) as $c) '
+                                '{if (!class_exists($c) && !interface_exists($c)) exit(2);}', '--', *classes],
+                               cwd=work, check=True)
+                if descriptor.parent.name == 'database':
+                    subprocess.run(['php', '-r', DATABASE_SMOKE], cwd=work, check=True)
+
+
+DATABASE_SMOKE = r'''
+require "vendor/autoload.php";
+use ZenitTools\Database\ConnectionFactory;
+use ZenitTools\Database\Queries;
+use ZenitTools\Database\Transactions;
+if (ConnectionFactory::mysqlDsn(['host'=>'db.test', 'name'=>'items']) !==
+    'mysql:host=db.test;port=3306;dbname=items;charset=utf8mb4') exit(3);
+$db = new PDO('sqlite::memory:');
+$db->exec('CREATE TABLE items (id INT PRIMARY KEY)');
+$q = new Queries($db);
+Transactions::run($db, fn() => $q->affected('INSERT INTO items VALUES (?)', [1]));
+try {
+    Transactions::run($db, function () use ($q) {
+        $q->affected('INSERT INTO items VALUES (?)', [2]);
+        throw new RuntimeException('fixture');
+    });
+    exit(4);
+} catch (RuntimeException $e) {
+    if ($e->getMessage() !== 'fixture') throw $e;
+}
+if ($db->inTransaction() || $q->all('SELECT id FROM items') !== [['id' => 1]]) exit(5);
+'''

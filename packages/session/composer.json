@@ -1,0 +1,15 @@
+{
+  "name": "zenit-tools/session",
+  "license": "BSL-1.0",
+  "description": "PHP session lifecycle (candidate)",
+  "type": "library",
+  "require": {
+    "php": ">=7.1",
+    "ext-session": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "ZenitTools\\Session\\": "src/"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "zenit-tools/file-transfer",
+  "license": "BSL-1.0",
+  "description": "Bounded FTP and explicit FTPS transfers (candidate)",
+  "type": "library",
+  "require": {
+    "php": ">=8.2",
+    "ext-curl": "*",
+    "ext-filter": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "ZenitTools\\FileTransfer\\": "src/"
+    }
+  }
+}

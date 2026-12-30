@@ -4,6 +4,8 @@ Zenit Webapp Tools – application-independent, versioned shared components for 
 
 Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [bilingual standard catalog](docs/standards/STANDARD-CATALOG.md), [candidate registry](json/standards/registry.json) and [release contract](docs/release-contract.md). The registry tracks candidate standards. A published package must pass its licensing, security and compatibility checks. Consumers pin exact release and artifact hashes. No package is released yet.
 
+The [review packet](review/README.md) lists exact candidate bytes, pre-release versions and dependencies. [Source coverage](docs/standards/SOURCE-STATUS.md) separates design entries from implemented candidates.
+
 ## Source layout
 
 - [packages/](packages/README.md) contains the documented candidate source directories and development implementations.

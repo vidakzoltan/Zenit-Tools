@@ -1,5 +1,7 @@
 # Standard catalog / Standardkatalógus
 
+[Source coverage / Forráslefedettség](SOURCE-STATUS.md) lists runtime files and checks by standard.
+
 All 32 entries are candidates; an initial source implementation exists for some,
 but no released package is asserted here. See [registry](../../json/standards/registry.json)
 for machine-readable identifiers and status. Package boundaries follow source audits.

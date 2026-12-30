@@ -42,7 +42,7 @@ if (!is_file($source)) {
 function runCase(string $case): array
 {
     $process = proc_open(
-        [PHP_BINARY, '-n', '-d', 'log_errors=1', '-d', 'error_log=/dev/stderr', __FILE__, $case],
+        [PHP_BINARY, '-n', '-d', 'log_errors=1', __FILE__, $case],
         [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
         $pipes
     );
@@ -54,7 +54,7 @@ function runCase(string $case): array
     fclose($pipes[1]);
     fclose($pipes[2]);
     $status = proc_close($process);
-    return [$status, $stdout, $stderr];
+    return [$status, $stdout, str_replace("\r\n", "\n", $stderr)];
 }
 
 foreach ([

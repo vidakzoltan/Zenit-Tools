@@ -48,4 +48,16 @@ if (extension_loaded('curl')) {
     rejected(fn()=>$reader->readRange('file',-1,12), 'limit');
     checkTransfer(!str_contains(print_r($reader,true),'fixture'), 'secret in diagnostic');
 }
+$clock = new DateTimeImmutable('2027-01-01 01:00:00 UTC');
+$stamp = new ReflectionMethod(FtpStorage::class, 'listTimestamp');
+foreach ([
+    'Dec 31 23:59' => '2026-12-31 23:59',
+    'Jan  1 01:00' => '2027-01-01 01:00',
+    'Dec 31 2023' => '2023-12-31 00:00',
+    'Feb 31 23:59' => null,
+    'Jan  1 25:00' => null,
+] as $input => $expected) {
+    $time = $expected === null ? 0 : (new DateTimeImmutable($expected.' UTC'))->getTimestamp();
+    checkTransfer($stamp->invoke(null, $input, $clock) === $time, 'Unix LIST '.$input);
+}
 echo "File transfer contract OK\n";

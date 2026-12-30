@@ -18,7 +18,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-001/README.md"],
+      "documentation": ["docs/standards/STD-001/README.md", "packages/bootstrap/README.md"],
       "tests": ["packages/bootstrap/tests/contract.php"],
       "consumers": [],
       "replaces": []
@@ -41,7 +41,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-002/README.md"],
+      "documentation": ["docs/standards/STD-002/README.md", "packages/database/README.md"],
       "tests": ["packages/database/tests/contract.php", "packages/database/tests/prepared-execution.php"],
       "consumers": [],
       "replaces": []
@@ -65,7 +65,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-003/README.md"],
+      "documentation": ["docs/standards/STD-003/README.md", "packages/configuration/README.md"],
       "tests": ["packages/configuration/tests/contract.php"],
       "consumers": [],
       "replaces": []
@@ -89,7 +89,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-004/README.md"],
+      "documentation": ["docs/standards/STD-004/README.md", "packages/authentication/README.md"],
       "tests": ["packages/authentication/tests/contract.php"],
       "consumers": [],
       "replaces": []
@@ -115,7 +115,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-005/README.md"],
+      "documentation": ["docs/standards/STD-005/README.md", "packages/session/README.md"],
       "tests": ["packages/session/tests/contract.php"],
       "consumers": [],
       "replaces": []
@@ -137,7 +137,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/authorization/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -159,7 +159,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-007/README.md"],
+      "documentation": ["docs/standards/STD-007/README.md", "packages/security/README.md"],
       "tests": ["packages/security/tests/contract.php"],
       "consumers": [],
       "replaces": []
@@ -181,7 +181,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-008/README.md"],
+      "documentation": ["docs/standards/STD-008/README.md", "packages/licensing/README.md"],
       "tests": ["packages/licensing/tests/contract.php"],
       "consumers": [],
       "replaces": []
@@ -205,7 +205,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-009/README.md"],
+      "documentation": ["docs/standards/STD-009/README.md", "packages/error-handling/README.md"],
       "tests": ["packages/error-handling/tests/contract.php", "packages/error-handling/tests/browser-json-response.test.js"],
       "consumers": [],
       "replaces": []
@@ -227,8 +227,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["packages/package-format/README.md", "packages/local-storage-engine/README.md", "docs/standards/STD-010/README.md", "docs/standards/STD-010/browser-worker-boundary.hu.md", "docs/standards/STD-010/engine-api.md", "docs/standards/STD-010/package-format.hu.md", "docs/standards/STD-010/package-format.md"],
+      "tests": ["packages/package-format/tests/zpf-format-adapter.test.js", "packages/local-storage-engine/tests/local-storage-engine.test.js", "packages/local-storage-engine/tests/opfs-target.test.js", "packages/local-storage-engine/tests/sqlite-wasm.integration.js", "packages/local-storage-engine/tests/sqlite-worker-transport.test.js", "packages/local-storage-engine/tests/sqlite-worker.integration.js"],
       "consumers": [],
       "replaces": []
     },
@@ -249,7 +249,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["docs/standards/STD-011/README.md"],
+      "documentation": ["docs/standards/STD-011/README.md", "packages/audit/README.md"],
       "tests": ["packages/audit/tests/contract.php"],
       "consumers": [],
       "replaces": []
@@ -271,7 +271,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/mcp/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -293,7 +293,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/demo/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -315,7 +315,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/maintenance-mode/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -337,8 +337,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["packages/file-transfer/README.md"],
+      "tests": ["packages/file-transfer/tests/contract.php", "packages/file-transfer/tests/integration.py"],
       "consumers": [],
       "replaces": []
     },
@@ -359,7 +359,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/document-engine/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -381,7 +381,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/import-engine/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -403,7 +403,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/export-engine/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -425,7 +425,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/master-data/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -447,7 +447,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/bulk-operations/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -469,7 +469,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/backup-restore/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -491,7 +491,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/theme/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -513,7 +513,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/ui-components/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -535,7 +535,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/lists-search/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -557,8 +557,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["packages/user-preferences/README.md"],
+      "tests": ["packages/user-preferences/tests/preference.test.js"],
       "consumers": [],
       "replaces": []
     },
@@ -579,7 +579,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/localization/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -601,7 +601,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/error-reporting/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -623,7 +623,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/workspace/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -645,7 +645,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/schema-compatibility/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -667,7 +667,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/data-quality/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -689,7 +689,7 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
+      "documentation": ["packages/pwa-offline/README.md"],
       "tests": [],
       "consumers": [],
       "replaces": []
@@ -716,8 +716,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": [],
-      "tests": [],
+      "documentation": ["packages/chart-diagram-engine/README.md", "docs/standards/STD-032/README.md"],
+      "tests": ["packages/chart-diagram-engine/tests/chart-engine.test.js"],
       "consumers": [],
       "replaces": []
     }

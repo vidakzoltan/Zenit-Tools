@@ -1,0 +1,7 @@
+{
+  "name": "@zenit-tools/user-preferences",
+  "license": "BSL-1.0",
+  "private": true,
+  "type": "commonjs",
+  "exports": "./src/preference.js"
+}
