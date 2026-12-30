@@ -67,7 +67,34 @@ try {
         StartupPlan::prepare('relative/root', ['core' => ['a.php']]);
     });
     expectSame(['core' => [$a]], StartupPlan::prepare($root, ['core' => ['a.php']], ['standard']));
-    echo "OK: ordered phases, caller include scope and startup failure contracts.\n";
+    // A check-only phase can cover nested includes without executing them twice.
+    $stages = ['prerequisites' => [], 'entry' => ['a.php'], 'late' => ['b.php']];
+    expectSame(['prerequisites' => [], 'entry' => [$a], 'late' => [$b]],
+        StartupPlan::prepare($root . DIRECTORY_SEPARATOR, $stages));
+    foreach (['entry', 'late'] as $phase) {
+        $incomplete = $stages;
+        $incomplete[$phase] = ['missing.php'];
+        expectFailure('BOOTSTRAP_FILE_UNAVAILABLE', function () use ($root, $incomplete): void {
+            StartupPlan::prepare($root, $incomplete);
+        });
+    }
+    foreach ([
+        [], ['Entry' => ['a.php']], ['entry' => [1 => 'a.php']],
+        ['entry' => ['a.php'], 'late' => ['A.php']],
+        ['entry' => ['/a.php']], ['entry' => ['sub\\a.php']],
+        ['entry' => ['a.php' . "\0"]], ['entry' => [false]],
+    ] as $invalid) {
+        expectFailure('BOOTSTRAP_INVALID_PLAN', function () use ($root, $invalid): void {
+            StartupPlan::prepare($root, $invalid);
+        });
+    }
+    foreach ([[''], [1 => 'standard'], [false]] as $extensions) {
+        expectFailure('BOOTSTRAP_INVALID_PLAN', function () use ($root, $stages, $extensions): void {
+            StartupPlan::prepare($root, $stages, $extensions);
+        });
+    }
+    expectSame(['first', 'caller', 'last'], $requestState);
+    echo "OK: phases, caller scope, conditional inputs and startup failures.\n";
 } finally {
     unlink($a);
     unlink($b);

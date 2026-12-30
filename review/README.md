@@ -29,3 +29,7 @@ A fájllista kizárólag felülvizsgálatra készült. A pontos Git-azonosítóh
 jegyzék SHA-256 lenyomatához külön kiadási döntés tartozik. A forrásfájlok,
 a függőségek vagy a csomaghatárok módosítása után a jegyzéket újra kell
 ellenőrizni. A telepítés és a fogyasztók átállítása külön lépés.
+
+[STD-001 standalone review](../docs/standards/STD-001/README.md#standalone-review--önálló-kiadási-jelölt)
+has its own three-file manifest, digest and inventory. Its scope is independent
+of the full candidate packet.

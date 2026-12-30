@@ -11,9 +11,24 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from review_candidates import packet
+from bootstrap_candidate import build
+from release_manifest import verify
 
 
 class CandidateReview(unittest.TestCase):
+    def test_bootstrap_release_rehearsal(self):
+        with tempfile.TemporaryDirectory() as work:
+            snapshot = Path(work) / 'candidate'
+            digest = build(ROOT, snapshot)
+            self.assertEqual(verify(snapshot, tracked=False), digest)
+            self.assertFalse((snapshot / 'packages/database').exists())
+            with self.assertRaises(FileExistsError):
+                build(ROOT, snapshot)
+            source = snapshot / 'packages/bootstrap/src/StartupPlan.php'
+            source.write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                verify(snapshot, tracked=False)
+
     def test_exact_packet(self):
         for name, expected in packet(ROOT).items():
             self.assertEqual((ROOT / 'review' / name).read_bytes(), expected, name)
@@ -59,9 +74,17 @@ class CandidateReview(unittest.TestCase):
                 name = manifest['name']
                 config = packages[descriptor.parent.name]
                 dest = Path(work) / 'source'
-                shutil.copytree(descriptor.parent / 'src', dest / 'src')
-                shutil.copy(descriptor, dest)
-                shutil.copy(ROOT / 'LICENSE', dest)
+                if descriptor.parent.name == 'bootstrap':
+                    snapshot = Path(work) / 'candidate'
+                    build(ROOT, snapshot)
+                    shutil.copytree(snapshot / 'packages/bootstrap', dest)
+                    notice = json.loads((snapshot / 'json/standards/source-license.json').read_bytes())
+                    (dest / 'LICENSE').write_bytes(notice['text'].encode('utf-8'))
+                    shutil.rmtree(snapshot)
+                else:
+                    shutil.copytree(descriptor.parent / 'src', dest / 'src')
+                    shutil.copy(descriptor, dest)
+                    shutil.copy(ROOT / 'LICENSE', dest)
                 consumer = {
                     'name': 'example/consumer',
                     'repositories': [{'type': 'path', 'url': 'source', 'options': {
@@ -79,8 +102,32 @@ class CandidateReview(unittest.TestCase):
                                 'require "vendor/autoload.php"; foreach (array_slice($argv,1) as $c) '
                                 '{if (!class_exists($c) && !interface_exists($c)) exit(2);}', '--', *classes],
                                cwd=work, check=True)
+                if descriptor.parent.name == 'bootstrap':
+                    subprocess.run(['php', '-r', BOOTSTRAP_SMOKE], cwd=work, check=True)
                 if descriptor.parent.name == 'database':
                     subprocess.run(['php', '-r', DATABASE_SMOKE], cwd=work, check=True)
+
+
+BOOTSTRAP_SMOKE = r'''
+require "vendor/autoload.php";
+use ZenitTools\Bootstrap\StartupPlan;
+$steps = ['entry' => ['first.php'], 'core' => ['last.php']];
+$history = [];
+file_put_contents('first.php', '<?php $history[] = "first";');
+try {
+    StartupPlan::prepare(getcwd(), $steps);
+    exit(6);
+} catch (RuntimeException $error) {
+    if ($error->getMessage() !== 'BOOTSTRAP_FILE_UNAVAILABLE' || $history !== []) exit(7);
+}
+file_put_contents('last.php', '<?php $history[] = "last";');
+$plan = StartupPlan::prepare(getcwd(), $steps, ['standard']);
+if ($history !== []) exit(8);
+require $plan['entry'][0];
+$history[] = 'caller';
+require $plan['core'][0];
+if ($history !== ['first', 'caller', 'last']) exit(9);
+'''
 
 
 DATABASE_SMOKE = r'''
