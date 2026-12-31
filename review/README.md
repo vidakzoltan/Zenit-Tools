@@ -23,6 +23,25 @@ also needs pdo_mysql and an isolated fixture.
 Az STD-002 [hét fájlját](database/manifest.tsv) tartalmazza a jelenlegi kiadás.
 Az STD-001 háromfájlos jegyzéke és ellenőrzőösszege változatlan.
 
+## STD-003 · Configuration 0.1.0-rc.1 (candidate)
+
+The [configuration proposal](configuration/manifest.tsv) includes the complete
+license, the Composer descriptor and one PHP class from the
+[reviewed commit](https://github.com/vidakzoltan/Zenit-Tools/commit/db659f01538fd5c0ba7a907a47be1fac93fc820d).
+Compare its [SHA-256](configuration/manifest.sha256) and
+[CycloneDX inventory](configuration/bom.json) with the
+[PHP 7.1+ contract](../docs/standards/STD-003/README.md).
+
+Run `python3 tools/configuration_candidate.py` from the repository root.
+It creates a temporary copy and verifies its exact contents against the
+external manifest. Run `python3 -m unittest discover -s tests -p test_configuration_candidate.py -v`
+for the standalone PHP consumer and the modified-file checks. The full suite
+also installs the same payload with Composer when PHP and Composer are available.
+
+Az STD-003 önálló csomagjelölt. A fenti parancs az eredeti három fájlt
+ideiglenes könyvtárban ellenőrzi. Az aktív jegyzék az STD-002 kiadását
+tartalmazza. A kiadáshoz és az alkalmazások átállításához külön döntés kell.
+
 ## Combined review / Összesített ellenőrzés
 
 Run `python3 tools/review_candidates.py` from a clean LF checkout. The command

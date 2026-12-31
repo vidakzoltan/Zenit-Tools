@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from review_candidates import packet
 from bootstrap_candidate import build
+from configuration_candidate import build as build_configuration
 from database_candidate import FILES as DATABASE_FILES, build as build_database
 from release_manifest import verify
 
@@ -101,16 +102,16 @@ class CandidateReview(unittest.TestCase):
     @unittest.skipUnless(shutil.which('composer') and shutil.which('php'), 'Composer and PHP required')
     def test_composer_consumers(self):
         packages = json.loads((ROOT / 'review/packages.json').read_bytes())
+        standalone = {'bootstrap': build, 'database': build_database, 'configuration': build_configuration}
         for descriptor in sorted((ROOT / 'packages').glob('*/composer.json')):
             with self.subTest(package=descriptor.parent.name), tempfile.TemporaryDirectory() as work:
                 manifest = json.loads(descriptor.read_bytes())
                 name = manifest['name']
                 config = packages[descriptor.parent.name]
                 dest = Path(work) / 'source'
-                if descriptor.parent.name in ('bootstrap', 'database'):
+                if descriptor.parent.name in standalone:
                     snapshot = Path(work) / 'candidate'
-                    stage = build_database if descriptor.parent.name == 'database' else build
-                    stage(ROOT, snapshot)
+                    standalone[descriptor.parent.name](ROOT, snapshot)
                     shutil.copytree(snapshot / 'packages' / descriptor.parent.name, dest)
                     notice = json.loads((snapshot / 'json/standards/source-license.json').read_bytes())
                     (dest / 'LICENSE').write_bytes(notice['text'].encode('utf-8'))
@@ -140,6 +141,22 @@ class CandidateReview(unittest.TestCase):
                     subprocess.run(['php', '-r', BOOTSTRAP_SMOKE], cwd=work, check=True)
                 if descriptor.parent.name == 'database':
                     subprocess.run(['php', '-r', DATABASE_SMOKE], cwd=work, check=True)
+                if descriptor.parent.name == 'configuration':
+                    subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', CONFIGURATION_SMOKE],
+                                   cwd=work, check=True, timeout=15)
+
+
+CONFIGURATION_SMOKE = r'''
+namespace CatalogExample;
+require "vendor/autoload.php";
+use ZenitTools\Configuration\EnvironmentSettings;
+putenv('CATALOG_TITLE=  Spring  ');
+putenv('CATALOG_PREVIEW= 1 ');
+if (EnvironmentSettings::text('CATALOG_TITLE') !== 'Spring'
+    || EnvironmentSettings::enabled('CATALOG_PREVIEW')) exit(2);
+putenv('CATALOG_PREVIEW=1');
+if (!EnvironmentSettings::enabled('CATALOG_PREVIEW')) exit(3);
+'''
 
 
 STANDALONE_SMOKE = r'''

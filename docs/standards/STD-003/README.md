@@ -29,6 +29,26 @@ $preview = EnvironmentSettings::enabled('EXAMPLE_PREVIEW');
 Run `php packages/configuration/tests/contract.php` to test an injected
 reader and the CLI environment with synthetic values.
 
+### Standalone candidate
+
+The [file list](../../../review/configuration/manifest.tsv) for
+`zenit-tools/configuration` `0.1.0-rc.1` has SHA-256
+`234d09968989de85152287d8e9eb070cbf77e1ab9d140b78171f3ca16a2b6b10`.
+The [inventory](../../../review/configuration/bom.json) records the source commit.
+Keep the manifest outside the three-file payload. From the repository root,
+verify a clean copy before loading any PHP code or installing dependencies.
+
+```sh
+python3 tools/release_manifest.py --root /path/to/copy verify-installed \
+  --manifest review/configuration/manifest.tsv \
+  --sha256 234d09968989de85152287d8e9eb070cbf77e1ab9d140b78171f3ca16a2b6b10
+```
+
+The copy contains `json/standards/source-license.json`,
+`packages/configuration/composer.json` and
+`packages/configuration/src/EnvironmentSettings.php` at their original paths.
+Keep the complete license text with the PHP package when installing it separately.
+
 ## Magyar
 
 Jelölt v0.1 forrásszerződés PHP 7.1-től. A fenti forrásfájl `require_once`
@@ -43,3 +63,12 @@ hiány esetén `false`-t adhat. Hibás típusnál az egységes hibakód
 a hívó kezeli. Az alkalmazás választja ki a megbízható kulcsokat, a
 fájlforrásokat és sorrendjüket, valamint a tartomány- és üzleti ellenőrzést.
 A hitelesítési adatok kezeléséért továbbra is az alkalmazás felel.
+
+### Önálló csomagjelölt
+
+A `0.1.0-rc.1` jelölt három fájlja a teljes licenc, a Composer-leíró és
+az `EnvironmentSettings.php`. A fenti parancsnál a `/path/to/copy` helyére
+a három fájlt eredeti könyvtárszerkezetben tartalmazó mappa útvonala kerül.
+Az ellenőrzés a csomagon kívüli jegyzéket használja. A PHP-fájl betöltése
+előtt ellenőrzi a fájlok nevét, számát és tartalmát. A jelölt előkészítése
+az alkalmazások beállításait és az aktív kiadást változatlanul hagyja.
