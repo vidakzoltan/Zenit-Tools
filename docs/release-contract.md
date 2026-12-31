@@ -28,3 +28,19 @@ The [distribution manifest](../release/manifest.tsv) covers only [bootstrap 0.1.
 ## Developer tooling
 
 Python 3.9+ required. Run `python3 tools/release_manifest.py generate packages/example/library.php` (illustrative path only). Select explicit built artifact paths, review stdout, save it as release/manifest.tsv, stage it and the listed files, then run `python3 tools/release_manifest.py verify`. Verification checks exact staged regular blobs, SHA-256, path and size limits. `--allow-missing` is for pre-release documentation/baseline only; it does not declare or approve a release. CI does not deploy or execute the listed artifacts.
+
+### Verify a distributed snapshot
+
+Run `verify-installed` from the source checkout before installing dependencies
+or adding files to the distribution. Supply the package manifest from outside
+the distribution root and the separately approved digest. This example
+verifies `zenit-tools/bootstrap` `0.1.0-rc.1`.
+
+```sh
+python3 tools/release_manifest.py --root ./snapshot verify-installed \
+  --manifest review/bootstrap/manifest.tsv \
+  --sha256 44f72565962ab6fd635a8edc84d9498555013e492d74532462d35d0097144d09
+```
+
+The command verifies the manifest digest and the complete distribution tree.
+It returns a nonzero exit status for missing, modified, or unexpected files.
