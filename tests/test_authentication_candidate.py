@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from authentication_candidate import build
-from release_manifest import verify, verify_installed
+from release_manifest import verify_installed
 
 REVIEW = ROOT / 'review/authentication'
 DIGEST = '099aa553b3417c6ee32222bca3645de6fd004bfd9079689c7d59c1d987add18a'
@@ -19,11 +19,6 @@ PAYLOAD = {'json/standards/source-license.json', 'packages/authentication/compos
 
 
 class AuthenticationCandidate(unittest.TestCase):
-    def test_active_authentication_release(self):
-        self.assertEqual(verify(ROOT, tracked=False), DIGEST)
-        self.assertEqual((ROOT / 'release/manifest.tsv').read_bytes(),
-                         (REVIEW / 'manifest.tsv').read_bytes())
-
     def test_exact_standalone_payload(self):
         active = (ROOT / 'release/manifest.tsv').read_bytes()
         with tempfile.TemporaryDirectory() as work:

@@ -1,6 +1,8 @@
 # STD-005 · Session lifecycle / Munkamenet-kezelés
 
-Candidate v0.1 · PHP 7.1+ · ext-session · [SessionLifecycle.php](../../../packages/session/src/SessionLifecycle.php)
+Experimental release / Kísérleti kiadás `0.1.0-rc.1` · PHP 7.1+ · ext-session · [SessionLifecycle.php](../../../packages/session/src/SessionLifecycle.php)
+
+[Manifest / Jegyzék](../../../review/session/manifest.tsv) · [SHA-256](../../../review/session/manifest.sha256) · [CycloneDX](../../../review/session/bom.json)
 
 ## Magyar
 

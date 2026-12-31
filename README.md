@@ -4,7 +4,7 @@ Zenit Webapp Tools – application-independent, versioned shared components for 
 
 Read the proposed [STANDARD-FIRST policy](docs/standards/STANDARD-POLICY.md), [bilingual standard catalog](docs/standards/STANDARD-CATALOG.md), [registry](json/standards/registry.json) and [release contract](docs/release-contract.md).
 
-Four experimental releases are available. Pin the version, source commit and digest of the package you use.
+Five experimental releases are available. Pin the version, source commit and digest of the package you use.
 
 | Package | Version | Requirements | Verified files |
 | --- | --- | --- | --- |
@@ -12,8 +12,9 @@ Four experimental releases are available. Pin the version, source commit and dig
 | [STD-002 · Database](docs/standards/STD-002/README.md) | `0.2.0-rc.1` | PHP 8.2+, PDO and the appropriate driver | [7 files](review/database/manifest.tsv) |
 | [STD-003 · Configuration](docs/standards/STD-003/README.md) | `0.1.0-rc.1` | PHP 7.1+ | [3 files](review/configuration/manifest.tsv) |
 | [STD-004 · Authentication](docs/standards/STD-004/README.md) | `0.1.0-rc.1` | PHP 7.1+ | [3 files](review/authentication/manifest.tsv) |
+| [STD-005 · Session](docs/standards/STD-005/README.md) | `0.1.0-rc.1` | PHP 7.1+, ext-session | [3 files](review/session/manifest.tsv) |
 
-The [current distribution](release/manifest.tsv) contains STD-004. The other 28 standards remain candidates.
+The [current distribution](release/manifest.tsv) contains STD-005. The other 27 standards remain candidates.
 
 The [review packet](review/README.md) lists exact candidate bytes, pre-release versions and dependencies. [Source coverage](docs/standards/SOURCE-STATUS.md) separates design entries from implemented candidates.
 

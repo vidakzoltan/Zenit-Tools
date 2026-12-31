@@ -1,4 +1,4 @@
-"""Verify the standalone session proposal and a consumer outside the checkout."""
+"""Verify the standalone session release and a consumer outside the checkout."""
 import json
 from pathlib import Path
 import shutil
@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from session_candidate import build
-from release_manifest import verify_installed
+from release_manifest import verify, verify_installed
 
 REVIEW = ROOT / 'review/session'
 DIGEST = '692471c1b035d671fb2c49f763d1a468d4606a01ee3eee10ae1854d00fcf9905'
@@ -19,6 +19,11 @@ PAYLOAD = {'json/standards/source-license.json', 'packages/session/composer.json
 
 
 class SessionCandidate(unittest.TestCase):
+    def test_active_session_release(self):
+        self.assertEqual(verify(ROOT, tracked=False), DIGEST)
+        self.assertEqual((ROOT / 'release/manifest.tsv').read_bytes(),
+                         (REVIEW / 'manifest.tsv').read_bytes())
+
     def test_review_identity(self):
         bom = json.loads((REVIEW / 'bom.json').read_bytes())
         component, = bom['components']
