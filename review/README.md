@@ -5,9 +5,10 @@
 This packet contains 35 runtime files from 14 packages for 13 standards, their
 14 package descriptors and the complete source license in JSON. STD-010 uses
 two packages. The aggregate packet is a proposal. [Bootstrap](bootstrap/manifest.tsv),
-[database](database/manifest.tsv), [configuration](configuration/manifest.tsv)
-and [authentication](authentication/manifest.tsv) have separate experimental releases. The [active distribution](../release/manifest.tsv)
-matches the authentication manifest.
+[database](database/manifest.tsv), [configuration](configuration/manifest.tsv),
+[authentication](authentication/manifest.tsv) and [session](session/manifest.tsv)
+have separate experimental releases. The [active distribution](../release/manifest.tsv)
+matches the session manifest.
 Review each file list together with its source commit and exact digest.
 
 ## STD-002 · Database 0.2.0-rc.1
@@ -51,7 +52,7 @@ license, the Composer descriptor and `Authentication.php` from the
 Check its [SHA-256](authentication/manifest.sha256), [CycloneDX inventory](authentication/bom.json)
 and [PHP 7.1+ contract](../docs/standards/STD-004/README.md).
 The provider verifies the credentials or SSO proof. The class checks the
-identity returned by that provider. The active distribution contains these three files.
+identity returned by that provider.
 
 Run `python3 tools/authentication_candidate.py` from the repository root.
 Use `python3 -m unittest discover -s tests -p test_authentication_candidate.py -v`
@@ -61,12 +62,11 @@ PHP and Composer are available.
 
 Az STD-004 háromfájlos kísérleti kiadása külön ellenőrizhető. A szolgáltató
 igazolja a belépési adatokat vagy az SSO-bizonyítékot. Az osztály a kapott
-azonosítókat, az aktív állapotot és a lejáratot vizsgálja. Az aktív
-jegyzék az STD-004 kiadását tartalmazza.
+azonosítókat, az aktív állapotot és a lejáratot vizsgálja.
 
 ## STD-005 · Session 0.1.0-rc.1
 
-The [standalone proposal](session/manifest.tsv) contains the full BSL-1.0
+The [session release](session/manifest.tsv) contains the full BSL-1.0
 license, the Composer descriptor and `SessionLifecycle.php` from the
 [reviewed source](https://github.com/vidakzoltan/Zenit-Tools/commit/72bc5cfabbd9fdcb82d3afbb9525c63a197caf97).
 Check the [digest](session/manifest.sha256), [CycloneDX inventory](session/bom.json)
@@ -81,11 +81,11 @@ to check the three files, the inventory and a standalone PHP consumer.
 The consumer tests session rotation, reuse of retired identifiers and the
 exact expiration boundary. The full suite also checks a fresh Composer install.
 
-Az STD-005 önálló csomagjelöltje a PHP beépített munkamenet-kezelését
+Az STD-005 kísérleti kiadása a PHP beépített munkamenet-kezelését
 használja. A próba ellenőrzi az indítást, az azonosítócserét, a lejárat
 pontos határát és a kijelentkezést. A munkamenet nevét, tárolóját, a süti
 hatókörét és az időkorlátot a hívó alkalmazás állítja be. A böngésző
-sütijét is az alkalmazás járatja le. Az aktív kiadási jegyzék változatlan.
+sütijét is az alkalmazás járatja le. Az aktív jegyzék az STD-005 három fájlját tartalmazza.
 
 ## Combined review / Összesített ellenőrzés
 

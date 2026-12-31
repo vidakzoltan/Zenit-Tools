@@ -98,7 +98,7 @@
       "id": "STD-005",
       "title": "Session",
       "priority": "P1",
-      "status": "candidate",
+      "status": "experimental",
       "operations": [
         "manage session",
         "start cookie session",
@@ -109,12 +109,12 @@
       "aliases": [
         "session"
       ],
-      "owner": null,
-      "package": null,
-      "entrypoint": null,
-      "contract": null,
-      "version": null,
-      "compatibility": [],
+      "owner": "vidakzoltan",
+      "package": "zenit-tools/session",
+      "entrypoint": "ZenitTools\\Session\\SessionLifecycle::start",
+      "contract": "docs/standards/STD-005/README.md",
+      "version": "0.1.0-rc.1",
+      "compatibility": ["PHP >=7.1", "ext-session"],
       "documentation": ["docs/standards/STD-005/README.md", "packages/session/README.md"],
       "tests": ["packages/session/tests/contract.php"],
       "consumers": [],

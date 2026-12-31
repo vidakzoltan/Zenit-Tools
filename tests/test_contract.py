@@ -110,6 +110,16 @@ class RegistryBaseline(unittest.TestCase):
                 self.assertEqual(row["contract"], "docs/standards/STD-004/README.md")
                 self.assertIn(row["contract"], row["documentation"])
                 self.assertIn(row["version"], (ROOT / row["contract"]).read_text(encoding="utf-8"))
+            elif row["id"] == "STD-005":
+                self.assertEqual(row["status"], "experimental")
+                self.assertEqual(row["owner"], "vidakzoltan")
+                self.assertEqual(row["package"], "zenit-tools/session")
+                self.assertEqual(row["version"], "0.1.0-rc.1")
+                self.assertEqual(row["entrypoint"], r"ZenitTools\Session\SessionLifecycle::start")
+                self.assertEqual(row["compatibility"], ["PHP >=7.1", "ext-session"])
+                self.assertEqual(row["contract"], "docs/standards/STD-005/README.md")
+                self.assertIn(row["contract"], row["documentation"])
+                self.assertIn(row["version"], (ROOT / row["contract"]).read_text(encoding="utf-8"))
             else:
                 self.assertEqual(row["status"], "candidate")
                 for field in ("owner", "package", "entrypoint", "contract", "version"):

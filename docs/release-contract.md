@@ -23,7 +23,7 @@ The manifest digest is the SHA-256 of its exact bytes. It identifies the candida
 - Consumers keep business rules, app definitions, database schemas, configuration and private data outside the shared generic packages.
 - No production credentials, private deployment configuration, logs or real customer data are permitted in this repository. Only synthetic examples and audited source are eligible for release.
 
-The [distribution manifest](../release/manifest.tsv) selects the three reviewed files of [authentication 0.1.0-rc.1](standards/STD-004/README.md). Each package keeps its own manifest and CycloneDX inventory. Use that package's digest when verifying a pinned copy.
+The [distribution manifest](../release/manifest.tsv) selects the three reviewed files of [session 0.1.0-rc.1](standards/STD-005/README.md). Each package keeps its own manifest and CycloneDX inventory. Use that package's digest when verifying a pinned copy.
 
 | Package | Manifest | Inventory |
 | --- | --- | --- |
@@ -31,6 +31,7 @@ The [distribution manifest](../release/manifest.tsv) selects the three reviewed 
 | `zenit-tools/database` `0.2.0-rc.1` | [Seven files](../review/database/manifest.tsv) | [Database](../review/database/bom.json) |
 | `zenit-tools/configuration` `0.1.0-rc.1` | [Three files](../review/configuration/manifest.tsv) | [Configuration](../review/configuration/bom.json) |
 | `zenit-tools/authentication` `0.1.0-rc.1` | [Three files](../review/authentication/manifest.tsv) | [Authentication](../review/authentication/bom.json) |
+| `zenit-tools/session` `0.1.0-rc.1` | [Three files](../review/session/manifest.tsv) | [Session](../review/session/bom.json) |
 
 These packages have no external library dependencies. Publication and consumer rollout require separate approvals.
 
@@ -71,3 +72,20 @@ Expect exit status `0` and `INSTALLED_RELEASE_OK` with the approved SHA-256
 digest and `FILES=3`. The three files are the license, `composer.json` and
 `Authentication.php`. If verification fails, stop before enabling the adapter.
 Test sign-in and session handling separately in the consuming application.
+
+### Verify an STD-005 session snapshot
+
+For `zenit-tools/session` `0.1.0-rc.1`, run this check from the reviewed checkout.
+Point `--root` at the installed snapshot containing `json/` and `packages/`.
+Keep the [reviewed manifest](../review/session/manifest.tsv) outside that snapshot.
+
+```sh
+python3 tools/release_manifest.py --root ./session-snapshot verify-installed \
+  --manifest review/session/manifest.tsv \
+  --sha256 692471c1b035d671fb2c49f763d1a468d4606a01ee3eee10ae1854d00fcf9905
+```
+
+Require exit status `0`, `INSTALLED_RELEASE_OK`, the approved SHA-256 digest
+and `FILES=3`. These files are the license, `composer.json` and `SessionLifecycle.php`.
+Before enabling a consumer, test its storage handler, cookie scope, expiry,
+session rotation and logout on PHP 7.1 or later with `ext-session`.
