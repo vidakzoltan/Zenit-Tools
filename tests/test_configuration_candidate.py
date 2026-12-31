@@ -63,12 +63,14 @@ class ConfigurationCandidate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             target = Path(work) / 'example'
             build(ROOT, target)
-            subprocess.run(['php', '-n', '-r',
-                            'require "packages/configuration/src/EnvironmentSettings.php";' + SMOKE],
+            subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', SMOKE],
                            cwd=target, check=True, timeout=15)
 
 
 SMOKE = r'''
+namespace WarehouseExample;
+require 'packages/configuration/src/EnvironmentSettings.php';
+use UnexpectedValueException;
 use ZenitTools\Configuration\EnvironmentSettings as Settings;
 $values = ['LABEL' => '  Example ', 'NOTE' => '', 'SYNC' => '1', 'DEBUG' => ' 1 '];
 $read = static function ($key) use ($values) { return $values[$key] ?? false; };

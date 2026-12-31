@@ -142,18 +142,20 @@ class CandidateReview(unittest.TestCase):
                 if descriptor.parent.name == 'database':
                     subprocess.run(['php', '-r', DATABASE_SMOKE], cwd=work, check=True)
                 if descriptor.parent.name == 'configuration':
-                    subprocess.run(['php', '-n', '-r', CONFIGURATION_SMOKE], cwd=work, check=True)
+                    subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', CONFIGURATION_SMOKE],
+                                   cwd=work, check=True, timeout=15)
 
 
 CONFIGURATION_SMOKE = r'''
+namespace CatalogExample;
 require "vendor/autoload.php";
 use ZenitTools\Configuration\EnvironmentSettings;
-putenv('EXAMPLE_TITLE=  Catalog  ');
-putenv('EXAMPLE_OPT_IN= 1 ');
-if (EnvironmentSettings::text('EXAMPLE_TITLE') !== 'Catalog'
-    || EnvironmentSettings::enabled('EXAMPLE_OPT_IN')) exit(2);
-putenv('EXAMPLE_OPT_IN=1');
-if (!EnvironmentSettings::enabled('EXAMPLE_OPT_IN')) exit(3);
+putenv('CATALOG_TITLE=  Spring  ');
+putenv('CATALOG_PREVIEW= 1 ');
+if (EnvironmentSettings::text('CATALOG_TITLE') !== 'Spring'
+    || EnvironmentSettings::enabled('CATALOG_PREVIEW')) exit(2);
+putenv('CATALOG_PREVIEW=1');
+if (!EnvironmentSettings::enabled('CATALOG_PREVIEW')) exit(3);
 '''
 
 
