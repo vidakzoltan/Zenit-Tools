@@ -32,5 +32,5 @@ class DocumentationLayout(unittest.TestCase):
             with self.subTest(package=name):
                 path = ROOT / "packages" / name / "README.md"
                 self.assertTrue(path.is_file())
-                status = "experimental" if name in {"bootstrap", "database", "configuration"} else "candidate"
+                status = "experimental" if name in {"bootstrap", "database", "configuration", "authentication"} else "candidate"
                 self.assertIn(f"Status: {status}", path.read_text(encoding="utf-8"))

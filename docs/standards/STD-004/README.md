@@ -1,6 +1,8 @@
 # STD-004 · Authentication and SSO / Hitelesítés és SSO
 
-Candidate v0.1 · PHP 7.1+ · [Authentication.php](../../../packages/authentication/src/Authentication.php)
+Experimental release / Kísérleti kiadás `0.1.0-rc.1` · PHP 7.1+ · [Authentication.php](../../../packages/authentication/src/Authentication.php)
+
+[Manifest / Jegyzék](../../../review/authentication/manifest.tsv) · [SHA-256](../../../review/authentication/manifest.sha256) · [CycloneDX](../../../review/authentication/bom.json)
 
 ## Magyar
 
