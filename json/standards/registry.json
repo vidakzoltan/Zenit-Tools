@@ -50,7 +50,7 @@
       "id": "STD-003",
       "title": "Configuration",
       "priority": "P1",
-      "status": "candidate",
+      "status": "experimental",
       "operations": [
         "load configuration",
         "read an environment text setting",
@@ -59,12 +59,12 @@
       "aliases": [
         "configuration"
       ],
-      "owner": null,
-      "package": null,
-      "entrypoint": null,
-      "contract": null,
-      "version": null,
-      "compatibility": [],
+      "owner": "vidakzoltan",
+      "package": "zenit-tools/configuration",
+      "entrypoint": "ZenitTools\\Configuration\\EnvironmentSettings::text",
+      "contract": "docs/standards/STD-003/README.md",
+      "version": "0.1.0-rc.1",
+      "compatibility": ["PHP >=7.1"],
       "documentation": ["docs/standards/STD-003/README.md", "packages/configuration/README.md"],
       "tests": ["packages/configuration/tests/contract.php"],
       "consumers": [],

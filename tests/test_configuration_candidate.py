@@ -1,4 +1,4 @@
-"""Verify the standalone configuration proposal and a consumer outside the checkout."""
+"""Verify the standalone configuration release and a consumer outside the checkout."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from configuration_candidate import build
-from release_manifest import verify_installed
+from release_manifest import verify, verify_installed
 
 REVIEW = ROOT / 'review/configuration'
 DIGEST = '234d09968989de85152287d8e9eb070cbf77e1ab9d140b78171f3ca16a2b6b10'
@@ -18,6 +18,11 @@ PAYLOAD = {'json/standards/source-license.json', 'packages/configuration/compose
 
 
 class ConfigurationCandidate(unittest.TestCase):
+    def test_active_configuration_release(self):
+        self.assertEqual(verify(ROOT, tracked=False), DIGEST)
+        self.assertEqual((ROOT / 'release/manifest.tsv').read_bytes(),
+                         (REVIEW / 'manifest.tsv').read_bytes())
+
     def test_exact_standalone_payload(self):
         active = (ROOT / 'release/manifest.tsv').read_bytes()
         with tempfile.TemporaryDirectory() as work:

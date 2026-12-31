@@ -1,17 +1,17 @@
 # Source coverage / Forráslefedettség
 
-STD-001 and STD-002 have experimental releases. Counts cover reviewed runtime files and test
+STD-001, STD-002 and STD-003 have experimental releases. Counts cover reviewed runtime files and test
 entry points. A test path records an available check, not an accepted release.
 See the [registry](../../json/standards/registry.json) for exact paths.
 
-Az STD-001 és az STD-002 kiadása kísérleti, a többi standard jelölt. A számok a vizsgált forrásfájlokat és az önállóan futtatható
+Az STD-001, az STD-002 és az STD-003 kiadása kísérleti, a többi standard jelölt. A számok a vizsgált forrásfájlokat és az önállóan futtatható
 próbákat jelölik. A tervhez még nem tartozik átvehető kód.
 
 | ID | Package / Csomag | Stage / Állapot | Tests / Próbák |
 | --- | --- | --- | ---: |
 | STD-001 | [bootstrap](../../packages/bootstrap/README.md) | Experimental / Kísérleti 0.1.0-rc.1 (1) | 1 |
 | STD-002 | [database](../../packages/database/README.md) | Experimental / Kísérleti 0.2.0-rc.1 (5) | 3 |
-| STD-003 | [configuration](../../packages/configuration/README.md) | Source / Forrás (1) | 1 |
+| STD-003 | [configuration](../../packages/configuration/README.md) | Experimental / Kísérleti 0.1.0-rc.1 (1) | 1 |
 | STD-004 | [authentication](../../packages/authentication/README.md) | Source / Forrás (1) | 1 |
 | STD-005 | [session](../../packages/session/README.md) | Source / Forrás (1) | 1 |
 | STD-006 | [authorization](../../packages/authorization/README.md) | Design / Terv | 0 |

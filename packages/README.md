@@ -1,6 +1,6 @@
 # Shared packages / Közös csomagok
 
-This is the source root for independently consumable, application-agnostic packages. The directory list links to implementations and design documents. The [coverage table](../docs/standards/SOURCE-STATUS.md) identifies implementations and documentation-only directories. [Bootstrap](bootstrap/README.md) `0.1.0-rc.1` and [database](database/README.md) `0.2.0-rc.1` are experimental releases.
+This is the source root for independently consumable, application-agnostic packages. The directory list links to implementations and design documents. The [coverage table](../docs/standards/SOURCE-STATUS.md) identifies implementations and documentation-only directories. [Bootstrap](bootstrap/README.md) `0.1.0-rc.1`, [database](database/README.md) `0.2.0-rc.1` and [configuration](configuration/README.md) `0.1.0-rc.1` are experimental releases.
 
 | Directory | Standard reference | Purpose |
 |---|---|---|
@@ -40,4 +40,4 @@ This is the source root for independently consumable, application-agnostic packa
 
 Each directory has a short bilingual README. Source, tests and Composer/npm metadata exist only where an implementation has begun. No fictitious entrypoint or empty runtime package is published. Actual package boundaries are subject to source audit and documented change review.
 
-A bootstrap csomag kiadása kísérleti. A többi könyvtár a jelöltek terveit és elérhető forrásait tartalmazza. A [mappaszerkezet](../docs/architecture/repository-layout.md) és a [standardkatalógus](../docs/standards/STANDARD-CATALOG.md) rögzíti az elnevezéseket és a felelősségi köröket.
+A bootstrap, a database és a configuration csomag kiadása kísérleti. A többi könyvtár a jelöltek terveit és elérhető forrásait tartalmazza. A [mappaszerkezet](../docs/architecture/repository-layout.md) és a [standardkatalógus](../docs/standards/STANDARD-CATALOG.md) rögzíti az elnevezéseket és a felelősségi köröket.

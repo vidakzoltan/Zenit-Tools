@@ -23,8 +23,8 @@ class CandidateReview(unittest.TestCase):
             snapshot = Path(work) / 'candidate'
             digest = build_database(ROOT, snapshot)
             self.assertEqual(digest, '077abc1359cbbbff48084b1e359885b2f930307a9332d8d91a95743a771afcba')
-            self.assertEqual(verify(ROOT, tracked=False), digest)
-            self.assertEqual((ROOT / 'release/manifest.tsv').read_bytes(),
+            self.assertEqual(verify(snapshot, tracked=False), digest)
+            self.assertEqual((snapshot / 'release/manifest.tsv').read_bytes(),
                              (ROOT / 'review/database/manifest.tsv').read_bytes())
             self.assertEqual({p.relative_to(snapshot).as_posix() for p in snapshot.rglob('*') if p.is_file()},
                              set(DATABASE_FILES) | {'release/manifest.tsv'})
