@@ -53,3 +53,21 @@ python3 tools/release_manifest.py --root ./snapshot verify-installed \
 
 The command verifies the manifest digest and the complete distribution tree.
 It returns a nonzero exit status for missing, modified, or unexpected files.
+
+### Verify an STD-004 authentication snapshot
+
+For `zenit-tools/authentication` `0.1.0-rc.1`, use the [package manifest](../review/authentication/manifest.tsv)
+from the reviewed source checkout. Run this command from the checkout root.
+Replace `./authentication-snapshot` with the directory that contains the
+installed `json/` and `packages/` directories.
+
+```sh
+python3 tools/release_manifest.py --root ./authentication-snapshot verify-installed \
+  --manifest review/authentication/manifest.tsv \
+  --sha256 099aa553b3417c6ee32222bca3645de6fd004bfd9079689c7d59c1d987add18a
+```
+
+Expect exit status `0` and `INSTALLED_RELEASE_OK` with the approved SHA-256
+digest and `FILES=3`. The three files are the license, `composer.json` and
+`Authentication.php`. If verification fails, stop before enabling the adapter.
+Test sign-in and session handling separately in the consuming application.
