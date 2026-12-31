@@ -74,7 +74,7 @@
       "id": "STD-004",
       "title": "Authentication and SSO",
       "priority": "P1",
-      "status": "candidate",
+      "status": "experimental",
       "operations": [
         "authenticate user",
         "accept verified identity",
@@ -83,12 +83,12 @@
       "aliases": [
         "authentication-and-sso"
       ],
-      "owner": null,
-      "package": null,
-      "entrypoint": null,
-      "contract": null,
-      "version": null,
-      "compatibility": [],
+      "owner": "vidakzoltan",
+      "package": "zenit-tools/authentication",
+      "entrypoint": "ZenitTools\\Authentication\\Authentication::authenticate",
+      "contract": "docs/standards/STD-004/README.md",
+      "version": "0.1.0-rc.1",
+      "compatibility": ["PHP >=7.1"],
       "documentation": ["docs/standards/STD-004/README.md", "packages/authentication/README.md"],
       "tests": ["packages/authentication/tests/contract.php"],
       "consumers": [],

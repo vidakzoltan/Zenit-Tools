@@ -23,14 +23,16 @@ The manifest digest is the SHA-256 of its exact bytes. It identifies the candida
 - Consumers keep business rules, app definitions, database schemas, configuration and private data outside the shared generic packages.
 - No production credentials, private deployment configuration, logs or real customer data are permitted in this repository. Only synthetic examples and audited source are eligible for release.
 
-The [distribution manifest](../release/manifest.tsv) selects the seven reviewed files of [database 0.2.0-rc.1](standards/STD-002/README.md). Each package keeps its own manifest and CycloneDX inventory. Use that package's digest when verifying a pinned copy.
+The [distribution manifest](../release/manifest.tsv) selects the three reviewed files of [authentication 0.1.0-rc.1](standards/STD-004/README.md). Each package keeps its own manifest and CycloneDX inventory. Use that package's digest when verifying a pinned copy.
 
 | Package | Manifest | Inventory |
 | --- | --- | --- |
 | `zenit-tools/bootstrap` `0.1.0-rc.1` | [Three files](../review/bootstrap/manifest.tsv) | [Bootstrap](../review/bootstrap/bom.json) |
 | `zenit-tools/database` `0.2.0-rc.1` | [Seven files](../review/database/manifest.tsv) | [Database](../review/database/bom.json) |
+| `zenit-tools/configuration` `0.1.0-rc.1` | [Three files](../review/configuration/manifest.tsv) | [Configuration](../review/configuration/bom.json) |
+| `zenit-tools/authentication` `0.1.0-rc.1` | [Three files](../review/authentication/manifest.tsv) | [Authentication](../review/authentication/bom.json) |
 
-Neither package has external library dependencies. Publication and consumer rollout require separate approvals.
+These packages have no external library dependencies. Publication and consumer rollout require separate approvals.
 
 ## Developer tooling
 

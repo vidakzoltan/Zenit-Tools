@@ -5,9 +5,9 @@
 This packet contains 35 runtime files from 14 packages for 13 standards, their
 14 package descriptors and the complete source license in JSON. STD-010 uses
 two packages. The aggregate packet is a proposal. [Bootstrap](bootstrap/manifest.tsv),
-[database](database/manifest.tsv) and [configuration](configuration/manifest.tsv)
-have separate experimental releases. The [active distribution](../release/manifest.tsv)
-matches the configuration manifest.
+[database](database/manifest.tsv), [configuration](configuration/manifest.tsv)
+and [authentication](authentication/manifest.tsv) have separate experimental releases. The [active distribution](../release/manifest.tsv)
+matches the authentication manifest.
 Review each file list together with its source commit and exact digest.
 
 ## STD-002 · Database 0.2.0-rc.1
@@ -39,30 +39,30 @@ external manifest. Run `python3 -m unittest discover -s tests -p test_configurat
 for the standalone PHP consumer and the modified-file checks. The full suite
 also installs the same payload with Composer when PHP and Composer are available.
 
-Az aktív jegyzék az STD-003 önálló kísérleti kiadását tartalmazza. A fenti
+Az STD-003 saját jegyzéke továbbra is elérhető. A fenti
 parancs az eredeti három fájlt ideiglenes könyvtárban ellenőrzi. Az alkalmazások
 külön vehetik át a rögzített verziót.
 
 ## STD-004 · Authentication 0.1.0-rc.1
 
-The [authentication proposal](authentication/manifest.tsv) contains the complete
+The [authentication release](authentication/manifest.tsv) contains the complete
 license, the Composer descriptor and `Authentication.php` from the
 [reviewed commit](https://github.com/vidakzoltan/Zenit-Tools/commit/e210c164ee43d916a9264f6bf6b6c514c6b2da74).
 Check its [SHA-256](authentication/manifest.sha256), [CycloneDX inventory](authentication/bom.json)
 and [PHP 7.1+ contract](../docs/standards/STD-004/README.md).
 The provider verifies the credentials or SSO proof. The class checks the
-identity returned by that provider. The active release remains STD-003.
+identity returned by that provider. The active distribution contains these three files.
 
 Run `python3 tools/authentication_candidate.py` from the repository root.
 Use `python3 -m unittest discover -s tests -p test_authentication_candidate.py -v`
 to check the isolated PHP consumer, exact file list and handling of changed files.
-The full suite also installs the proposed package with Composer when both
+The full suite also installs the released package with Composer when both
 PHP and Composer are available.
 
-Az STD-004 háromfájlos csomagjelöltje külön ellenőrizhető. A szolgáltató
+Az STD-004 háromfájlos kísérleti kiadása külön ellenőrizhető. A szolgáltató
 igazolja a belépési adatokat vagy az SSO-bizonyítékot. Az osztály a kapott
-azonosítókat, az aktív állapotot és a lejáratot vizsgálja. A kiadás külön
-jóváhagyást igényel. Az aktív jegyzék továbbra is az STD-003 kiadásé.
+azonosítókat, az aktív állapotot és a lejáratot vizsgálja. Az aktív
+jegyzék az STD-004 kiadását tartalmazza.
 
 ## Combined review / Összesített ellenőrzés
 
