@@ -27,7 +27,7 @@
       "id": "STD-002",
       "title": "Database",
       "priority": "P1",
-      "status": "candidate",
+      "status": "experimental",
       "operations": [
         "connect to database",
         "execute prepared statement on an existing connection"
@@ -35,12 +35,12 @@
       "aliases": [
         "database"
       ],
-      "owner": null,
-      "package": null,
-      "entrypoint": null,
-      "contract": null,
-      "version": null,
-      "compatibility": [],
+      "owner": "vidakzoltan",
+      "package": "zenit-tools/database",
+      "entrypoint": "ZenitTools\\Database\\PreparedExecution::run",
+      "contract": "docs/standards/STD-002/README.md",
+      "version": "0.2.0-rc.1",
+      "compatibility": ["PHP >=8.2", "ext-pdo", "ext-pdo_mysql for MySQL/MariaDB"],
       "documentation": ["docs/standards/STD-002/README.md", "packages/database/README.md"],
       "tests": ["packages/database/tests/contract.php", "packages/database/tests/prepared-execution.php", "packages/database/tests/mysql.php"],
       "consumers": [],

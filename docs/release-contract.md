@@ -23,7 +23,14 @@ The manifest digest is the SHA-256 of its exact bytes. It identifies the candida
 - Consumers keep business rules, app definitions, database schemas, configuration and private data outside the shared generic packages.
 - No production credentials, private deployment configuration, logs or real customer data are permitted in this repository. Only synthetic examples and audited source are eligible for release.
 
-The [distribution manifest](../release/manifest.tsv) covers only [bootstrap 0.1.0-rc.1](standards/STD-001/README.md). Its [CycloneDX inventory](../review/bootstrap/bom.json) records the source commit, version, runtime and manifest digest. The pinned Composer descriptor requires only PHP >=7.1. The external package dependency set is empty. Publication and consumer rollout require separate approvals.
+The [distribution manifest](../release/manifest.tsv) selects the seven reviewed files of [database 0.2.0-rc.1](standards/STD-002/README.md). Each package keeps its own manifest and CycloneDX inventory. Use that package's digest when verifying a pinned copy.
+
+| Package | Manifest | Inventory |
+| --- | --- | --- |
+| `zenit-tools/bootstrap` `0.1.0-rc.1` | [Three files](../review/bootstrap/manifest.tsv) | [Bootstrap](../review/bootstrap/bom.json) |
+| `zenit-tools/database` `0.2.0-rc.1` | [Seven files](../review/database/manifest.tsv) | [Database](../review/database/bom.json) |
+
+Neither package has external library dependencies. Publication and consumer rollout require separate approvals.
 
 ## Developer tooling
 

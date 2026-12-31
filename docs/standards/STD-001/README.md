@@ -64,14 +64,14 @@ fájlokat hagyja ki az indulási tervből.
 
 ## Installation
 
-The [manifest](../../../release/manifest.tsv) pins exactly three files from
+The [manifest](../../../review/bootstrap/manifest.tsv) pins exactly three files from
 [`091e72990ad042efd1c78450c6a926dd17e2ecf7`](https://github.com/vidakzoltan/Zenit-Tools/tree/091e72990ad042efd1c78450c6a926dd17e2ecf7).
 The [inventory](../../../review/bootstrap/bom.json) records the package version,
 BSL-1.0 license and PHP requirement. There are no additional package dependencies.
 
 1. Check the SHA-256 of the manifest against
    `44f72565962ab6fd635a8edc84d9498555013e492d74532462d35d0097144d09`.
-   Verify the three files with `sha256sum -c release/manifest.tsv` from the distribution root.
+   Verify the three files with `sha256sum -c review/bootstrap/manifest.tsv` from the repository root.
 2. Copy only the listed files under `packages/bootstrap/`, keeping their
    directory structure. Save the complete
    `text` value of `json/standards/source-license.json` as `LICENSE` alongside
@@ -89,7 +89,7 @@ BSL-1.0 license and PHP requirement. There are no additional package dependencie
 ## Telepítés
 
 Az önálló csomag PHP 7.1-től használható. A fenti SHA-256 értékkel ellenőrizze
-a jegyzéket, majd a `sha256sum -c release/manifest.tsv` paranccsal mindhárom fájlt.
+a jegyzéket, majd a `sha256sum -c review/bootstrap/manifest.tsv` paranccsal mindhárom fájlt.
 Másolja át a csomag könyvtárát, és mentse a licenc JSON `text` mezőjének
 teljes tartalmát a `composer.json` melletti `LICENSE` fájlba.
 A `src/StartupPlan.php` közvetlenül betölthető. Composer esetén helyi

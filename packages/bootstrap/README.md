@@ -14,7 +14,7 @@ application, framework, or hosting dependency.
 
 Run `php packages/bootstrap/tests/contract.php` and
 `python3 tools/bootstrap_candidate.py` from the repository root.
-The [distribution manifest](../../release/manifest.tsv) covers the PHP source,
+The [distribution manifest](../../review/bootstrap/manifest.tsv) covers the PHP source,
 Composer descriptor and full license. See [installation and rollback](../../docs/standards/STD-001/README.md#installation).
 
 A kísérleti kiadás három fájlját a [jegyzék lenyomata](../../review/bootstrap/manifest.sha256)
