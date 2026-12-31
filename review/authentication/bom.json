@@ -1,0 +1,39 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "zenit-tools/authentication",
+      "version": "0.1.0-rc.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "standard",
+          "value": "STD-004"
+        },
+        {
+          "name": "platform",
+          "value": "{\"php\": \">=7.1\"}"
+        },
+        {
+          "name": "source.commit",
+          "value": "e210c164ee43d916a9264f6bf6b6c514c6b2da74"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "manifest.sha256",
+      "value": "099aa553b3417c6ee32222bca3645de6fd004bfd9079689c7d59c1d987add18a"
+    }
+  ]
+}
