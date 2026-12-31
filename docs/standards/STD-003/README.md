@@ -2,7 +2,7 @@
 
 ## English
 
-Candidate source contract v0.1 for PHP 7.1 and later. Load
+Experimental release `0.1.0-rc.1` for PHP 7.1 and later. Load
 `packages/configuration/src/EnvironmentSettings.php` with `require_once`.
 The component has no package or service dependencies.
 
@@ -29,7 +29,7 @@ $preview = EnvironmentSettings::enabled('EXAMPLE_PREVIEW');
 Run `php packages/configuration/tests/contract.php` to test an injected
 reader and the CLI environment with synthetic values.
 
-### Standalone candidate
+### Standalone release
 
 The [file list](../../../review/configuration/manifest.tsv) for
 `zenit-tools/configuration` `0.1.0-rc.1` has SHA-256
@@ -47,11 +47,14 @@ python3 tools/release_manifest.py --root /path/to/copy verify-installed \
 The copy contains `json/standards/source-license.json`,
 `packages/configuration/composer.json` and
 `packages/configuration/src/EnvironmentSettings.php` at their original paths.
-Keep the complete license text with the PHP package when installing it separately.
+Keep the complete BSL-1.0 license with the PHP package when installing it separately.
+Pin the release commit, version and manifest digest in the consumer. To roll back,
+restore the previous adapter and its matching lock and files together. Recheck
+missing, empty and explicit opt-in settings before enabling the caller.
 
 ## Magyar
 
-Jelölt v0.1 forrásszerződés PHP 7.1-től. A fenti forrásfájl `require_once`
+Kísérleti kiadás (`0.1.0-rc.1`) PHP 7.1-től. A fenti forrásfájl `require_once`
 betöltése elegendő. A `text()` PHP `trim` szerint vágja le a beállított
 érték széleit. Hiányzó kulcsnál változatlanul hagyja az alapértéket,
 az explicit üres értéket üresen adja vissza. Az `enabled()` kizárólag a
@@ -64,11 +67,13 @@ a hívó kezeli. Az alkalmazás választja ki a megbízható kulcsokat, a
 fájlforrásokat és sorrendjüket, valamint a tartomány- és üzleti ellenőrzést.
 A hitelesítési adatok kezeléséért továbbra is az alkalmazás felel.
 
-### Önálló csomagjelölt
+### Önálló kiadás
 
-A `0.1.0-rc.1` jelölt három fájlja a teljes licenc, a Composer-leíró és
+A `0.1.0-rc.1` kiadás három fájlja a teljes licenc, a Composer-leíró és
 az `EnvironmentSettings.php`. A fenti parancsnál a `/path/to/copy` helyére
 a három fájlt eredeti könyvtárszerkezetben tartalmazó mappa útvonala kerül.
 Az ellenőrzés a csomagon kívüli jegyzéket használja. A PHP-fájl betöltése
-előtt ellenőrzi a fájlok nevét, számát és tartalmát. A jelölt előkészítése
-az alkalmazások beállításait és az aktív kiadást változatlanul hagyja.
+előtt ellenőrzi a fájlok nevét, számát és tartalmát. Az alkalmazásban rögzíteni kell
+a kiadási commitot, a verziót és a jegyzék lenyomatát. Visszaállításkor együtt
+állítsd vissza a korábbi adaptert, fájlokat és verziórögzítést. Ellenőrizd a
+hiányzó és az üres beállítást, valamint a kapcsoló pontos értékét.

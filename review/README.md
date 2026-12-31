@@ -4,9 +4,10 @@
 
 This packet contains 35 runtime files from 14 packages for 13 standards, their
 14 package descriptors and the complete source license in JSON. STD-010 uses
-two packages. The aggregate packet is a proposal. The [bootstrap manifest](bootstrap/manifest.tsv)
-and [database manifest](database/manifest.tsv) identify separate experimental releases.
-The [active distribution](../release/manifest.tsv) matches the database manifest.
+two packages. The aggregate packet is a proposal. [Bootstrap](bootstrap/manifest.tsv),
+[database](database/manifest.tsv) and [configuration](configuration/manifest.tsv)
+have separate experimental releases. The [active distribution](../release/manifest.tsv)
+matches the configuration manifest.
 Review each file list together with its source commit and exact digest.
 
 ## STD-002 · Database 0.2.0-rc.1
@@ -20,12 +21,12 @@ in a temporary directory. PHP 8.2+ and PDO are required. The optional
 [MySQL test](../docs/standards/STD-002/README.md#optional-mysql-integration-test)
 also needs pdo_mysql and an isolated fixture.
 
-Az STD-002 [hét fájlját](database/manifest.tsv) tartalmazza a jelenlegi kiadás.
+Az STD-002 [hét fájlja](database/manifest.tsv) külön ellenőrizhető.
 Az STD-001 háromfájlos jegyzéke és ellenőrzőösszege változatlan.
 
-## STD-003 · Configuration 0.1.0-rc.1 (candidate)
+## STD-003 · Configuration 0.1.0-rc.1
 
-The [configuration proposal](configuration/manifest.tsv) includes the complete
+The [configuration release](configuration/manifest.tsv) includes the complete
 license, the Composer descriptor and one PHP class from the
 [reviewed commit](https://github.com/vidakzoltan/Zenit-Tools/commit/db659f01538fd5c0ba7a907a47be1fac93fc820d).
 Compare its [SHA-256](configuration/manifest.sha256) and
@@ -38,9 +39,9 @@ external manifest. Run `python3 -m unittest discover -s tests -p test_configurat
 for the standalone PHP consumer and the modified-file checks. The full suite
 also installs the same payload with Composer when PHP and Composer are available.
 
-Az STD-003 önálló csomagjelölt. A fenti parancs az eredeti három fájlt
-ideiglenes könyvtárban ellenőrzi. Az aktív jegyzék az STD-002 kiadását
-tartalmazza. A kiadáshoz és az alkalmazások átállításához külön döntés kell.
+Az aktív jegyzék az STD-003 önálló kísérleti kiadását tartalmazza. A fenti
+parancs az eredeti három fájlt ideiglenes könyvtárban ellenőrzi. Az alkalmazások
+külön vehetik át a rögzített verziót.
 
 ## Combined review / Összesített ellenőrzés
 
