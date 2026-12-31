@@ -16,6 +16,7 @@ from bootstrap_candidate import build
 from configuration_candidate import build as build_configuration
 from database_candidate import FILES as DATABASE_FILES, build as build_database
 from release_manifest import verify
+from session_candidate import build as build_session
 
 
 class CandidateReview(unittest.TestCase):
@@ -104,7 +105,8 @@ class CandidateReview(unittest.TestCase):
     def test_composer_consumers(self):
         packages = json.loads((ROOT / 'review/packages.json').read_bytes())
         standalone = {'bootstrap': build, 'database': build_database,
-                      'configuration': build_configuration, 'authentication': build_authentication}
+                      'configuration': build_configuration, 'authentication': build_authentication,
+                      'session': build_session}
         for descriptor in sorted((ROOT / 'packages').glob('*/composer.json')):
             with self.subTest(package=descriptor.parent.name), tempfile.TemporaryDirectory() as work:
                 manifest = json.loads(descriptor.read_bytes())
@@ -149,6 +151,23 @@ class CandidateReview(unittest.TestCase):
                 if descriptor.parent.name == 'authentication':
                     subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', AUTHENTICATION_SMOKE],
                                    cwd=work, check=True, timeout=15)
+                if descriptor.parent.name == 'session':
+                    subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', SESSION_SMOKE],
+                                   cwd=work, check=True, timeout=15)
+
+
+SESSION_SMOKE = r'''
+require 'vendor/autoload.php';
+use ZenitTools\Session\SessionLifecycle as Session;
+session_save_path(getcwd());
+session_name('example');
+if (!Session::start(true, true) || session_cache_limiter() !== '') exit(2);
+$_SESSION['item'] = 'example';
+$before = session_id();
+if (!Session::rotate() || session_id() === $before || $_SESSION['item'] !== 'example') exit(3);
+if (!Session::validUntil(100, 99) || Session::validUntil(100, 100)) exit(4);
+if (!Session::destroy() || $_SESSION !== []) exit(5);
+'''
 
 
 AUTHENTICATION_SMOKE = r'''

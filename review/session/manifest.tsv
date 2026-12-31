@@ -1,0 +1,3 @@
+a8c5f70e0f1db124b0d5ba9f3fc084f0c3772340f8ea00d65965c9b6b252c603  json/standards/source-license.json
+285ac7f228dad8447ee0b06f6d3ba58e69ed85d3122f65c4ac4868e84d2dd127  packages/session/composer.json
+3d09c391c32214ed03f66e5bc4afb93f8491f5bcaebf262de626e5da251f8acc  packages/session/src/SessionLifecycle.php
