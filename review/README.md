@@ -43,6 +43,27 @@ Az aktív jegyzék az STD-003 önálló kísérleti kiadását tartalmazza. A fe
 parancs az eredeti három fájlt ideiglenes könyvtárban ellenőrzi. Az alkalmazások
 külön vehetik át a rögzített verziót.
 
+## STD-004 · Authentication 0.1.0-rc.1
+
+The [authentication proposal](authentication/manifest.tsv) contains the complete
+license, the Composer descriptor and `Authentication.php` from the
+[reviewed commit](https://github.com/vidakzoltan/Zenit-Tools/commit/e210c164ee43d916a9264f6bf6b6c514c6b2da74).
+Check its [SHA-256](authentication/manifest.sha256), [CycloneDX inventory](authentication/bom.json)
+and [PHP 7.1+ contract](../docs/standards/STD-004/README.md).
+The provider verifies the credentials or SSO proof. The class checks the
+identity returned by that provider. The active release remains STD-003.
+
+Run `python3 tools/authentication_candidate.py` from the repository root.
+Use `python3 -m unittest discover -s tests -p test_authentication_candidate.py -v`
+to check the isolated PHP consumer, exact file list and handling of changed files.
+The full suite also installs the proposed package with Composer when both
+PHP and Composer are available.
+
+Az STD-004 háromfájlos csomagjelöltje külön ellenőrizhető. A szolgáltató
+igazolja a belépési adatokat vagy az SSO-bizonyítékot. Az osztály a kapott
+azonosítókat, az aktív állapotot és a lejáratot vizsgálja. A kiadás külön
+jóváhagyást igényel. Az aktív jegyzék továbbra is az STD-003 kiadásé.
+
 ## Combined review / Összesített ellenőrzés
 
 Run `python3 tools/review_candidates.py` from a clean LF checkout. The command

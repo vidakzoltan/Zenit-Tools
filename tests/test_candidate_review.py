@@ -11,6 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from review_candidates import packet
+from authentication_candidate import build as build_authentication
 from bootstrap_candidate import build
 from configuration_candidate import build as build_configuration
 from database_candidate import FILES as DATABASE_FILES, build as build_database
@@ -102,7 +103,8 @@ class CandidateReview(unittest.TestCase):
     @unittest.skipUnless(shutil.which('composer') and shutil.which('php'), 'Composer and PHP required')
     def test_composer_consumers(self):
         packages = json.loads((ROOT / 'review/packages.json').read_bytes())
-        standalone = {'bootstrap': build, 'database': build_database, 'configuration': build_configuration}
+        standalone = {'bootstrap': build, 'database': build_database,
+                      'configuration': build_configuration, 'authentication': build_authentication}
         for descriptor in sorted((ROOT / 'packages').glob('*/composer.json')):
             with self.subTest(package=descriptor.parent.name), tempfile.TemporaryDirectory() as work:
                 manifest = json.loads(descriptor.read_bytes())
@@ -144,6 +146,23 @@ class CandidateReview(unittest.TestCase):
                 if descriptor.parent.name == 'configuration':
                     subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', CONFIGURATION_SMOKE],
                                    cwd=work, check=True, timeout=15)
+                if descriptor.parent.name == 'authentication':
+                    subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', AUTHENTICATION_SMOKE],
+                                   cwd=work, check=True, timeout=15)
+
+
+AUTHENTICATION_SMOKE = r'''
+namespace MuseumExample;
+require 'vendor/autoload.php';
+use ZenitTools\Authentication\Authentication;
+$verify = static function () {
+    return ['issuer' => 'museum', 'subject' => 'reader', 'active' => true, 'expiresAt' => 101];
+};
+if (Authentication::authenticate('museum', $verify, 100) !==
+    ['issuer' => 'museum', 'subject' => 'reader', 'expiresAt' => 101]) exit(2);
+if (Authentication::authenticate('museum', $verify, 101) !== null) exit(3);
+if (Authentication::logout(static function () { return 1; }) !== false) exit(4);
+'''
 
 
 CONFIGURATION_SMOKE = r'''
