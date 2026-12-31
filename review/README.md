@@ -64,6 +64,29 @@ igazolja a belépési adatokat vagy az SSO-bizonyítékot. Az osztály a kapott
 azonosítókat, az aktív állapotot és a lejáratot vizsgálja. Az aktív
 jegyzék az STD-004 kiadását tartalmazza.
 
+## STD-005 · Session 0.1.0-rc.1
+
+The [standalone proposal](session/manifest.tsv) contains the full BSL-1.0
+license, the Composer descriptor and `SessionLifecycle.php` from the
+[reviewed source](https://github.com/vidakzoltan/Zenit-Tools/commit/72bc5cfabbd9fdcb82d3afbb9525c63a197caf97).
+Check the [digest](session/manifest.sha256), [CycloneDX inventory](session/bom.json)
+and [session contract](../docs/standards/STD-005/README.md).
+The package requires PHP 7.1+ and the native session extension.
+The host supplies the session name, storage, cookie scope and deadlines.
+It also expires the browser cookie on logout.
+
+Run `python3 tools/session_candidate.py` from the repository root.
+Run `python3 -m unittest discover -s tests -p test_session_candidate.py -v`
+to check the three files, the inventory and a standalone PHP consumer.
+The consumer tests session rotation, reuse of retired identifiers and the
+exact expiration boundary. The full suite also checks a fresh Composer install.
+
+Az STD-005 önálló csomagjelöltje a PHP beépített munkamenet-kezelését
+használja. A próba ellenőrzi az indítást, az azonosítócserét, a lejárat
+pontos határát és a kijelentkezést. A munkamenet nevét, tárolóját, a süti
+hatókörét és az időkorlátot a hívó alkalmazás állítja be. A böngésző
+sütijét is az alkalmazás járatja le. Az aktív kiadási jegyzék változatlan.
+
 ## Combined review / Összesített ellenőrzés
 
 Run `python3 tools/review_candidates.py` from a clean LF checkout. The command
