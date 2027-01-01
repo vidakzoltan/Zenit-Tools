@@ -117,5 +117,12 @@
       "index.js",
       "svg-renderer.js"
     ]
+  },
+  "password-management": {
+    "standard": "STD-033",
+    "version": "0.1.0-rc.1",
+    "runtime": [
+      "PasswordManagement.php"
+    ]
   }
 }

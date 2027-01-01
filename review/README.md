@@ -2,8 +2,8 @@
 
 [Exact files](candidate.tsv) · [SHA-256](candidate.sha256) · [CycloneDX inventory](bom.json) · [Versions and allowlist](packages.json) · [License](../LICENSE)
 
-This packet contains 35 runtime files from 14 packages for 13 standards, their
-14 package descriptors and the complete source license in JSON. STD-010 uses
+This packet contains 36 runtime files from 15 packages for 14 standards, their
+15 package descriptors and the complete source license in JSON. STD-010 uses
 two packages. The aggregate packet is a proposal. [Bootstrap](bootstrap/manifest.tsv),
 [database](database/manifest.tsv), [configuration](configuration/manifest.tsv),
 [authentication](authentication/manifest.tsv) and [session](session/manifest.tsv)

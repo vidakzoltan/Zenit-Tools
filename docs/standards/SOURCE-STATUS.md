@@ -41,3 +41,4 @@ próbákat jelölik. A tervhez még nem tartozik átvehető kód.
 | STD-030 | [data-quality](../../packages/data-quality/README.md) | Design / Terv | 0 |
 | STD-031 | [pwa-offline](../../packages/pwa-offline/README.md) | Design / Terv | 0 |
 | STD-032 | [chart-diagram-engine](../../packages/chart-diagram-engine/README.md) | Source / Forrás (3) | 1 |
+| STD-033 | [password-management](../../packages/password-management/README.md) | Source / Forrás (1) | 1 |
