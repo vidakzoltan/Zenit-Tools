@@ -1,0 +1,39 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "zenit-tools/mcp",
+      "version": "0.1.0-rc.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "standard",
+          "value": "STD-012"
+        },
+        {
+          "name": "platform",
+          "value": "{\"ext-json\": \"*\", \"php\": \">=8.2\"}"
+        },
+        {
+          "name": "source.commit",
+          "value": "d809611572a8dea4b25604e3c7aefd724a43133a"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "name": "manifest.sha256",
+      "value": "b68502473d9c23e557f2f9e0baed3c29a6db4cd3a81564a9bc1fc451f03257f3"
+    }
+  ]
+}

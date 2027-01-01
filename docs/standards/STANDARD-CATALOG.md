@@ -22,7 +22,7 @@ boundaries, including the distinct STD-010 local SQLite motor.
 | STD-009 | Error handling: safe diagnostics and error contracts | Egységes hibakódok, kivételek, diagnosztika |
 | STD-010 | [Local storage and public package format](STD-010/README.md) | Nyilvános ZIP-csomagformátum és helyi tárolómotor |
 | STD-011 | Audit and mutation receipts | Adatváltozások tranzakciós naplózása és nyugtái |
-| STD-012 | Generic MCP and OAuth interfaces | MCP-protokoll, eszközregisztráció, OAuth és scope |
+| STD-012 | [MCP tools and OAuth](STD-012/README.md) | Eszközlista, hívás, hatókör és jóváhagyás |
 | STD-013 | Isolated demo environments | Elkülönített demó és szintetikus adatok |
 | STD-014 | Maintenance state and access exceptions | Karbantartási állapot, tájékoztatás, ellenőrzött kivétel |
 | STD-015 | FTP and FTPS adapters | Biztonságos fájlátviteli adapter |

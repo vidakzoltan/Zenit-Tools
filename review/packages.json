@@ -94,6 +94,20 @@
       "ReceiptLedger.php"
     ]
   },
+  "mcp": {
+    "standard": "STD-012",
+    "version": "0.1.0-rc.1",
+    "runtime": [
+      "AccessGrant.php",
+      "ApprovalStore.php",
+      "OAuthResource.php",
+      "Protocol.php",
+      "ScopeRequired.php",
+      "TokenVerifier.php",
+      "Tool.php",
+      "ToolServer.php"
+    ]
+  },
   "file-transfer": {
     "standard": "STD-015",
     "version": "0.1.0-rc.1",

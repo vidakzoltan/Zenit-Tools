@@ -1,0 +1,8 @@
+{
+  "name": "zenit-tools/mcp",
+  "license": "BSL-1.0",
+  "description": "MCP tool dispatch with OAuth resource and approval interfaces (candidate)",
+  "type": "library",
+  "require": {"php": ">=8.2", "ext-json": "*"},
+  "autoload": {"psr-4": {"ZenitTools\\Mcp\\": "src/"}}
+}

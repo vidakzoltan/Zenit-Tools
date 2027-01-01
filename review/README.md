@@ -2,7 +2,7 @@
 
 [Exact files](candidate.tsv) · [SHA-256](candidate.sha256) · [CycloneDX inventory](bom.json) · [Versions and allowlist](packages.json) · [License](../LICENSE)
 
-This packet contains 35 runtime files from 14 packages for 13 standards, their
+The MCP proposal adds eight sources and a descriptor to the original 35 runtime files,
 14 package descriptors and the complete source license in JSON. STD-010 uses
 two packages. The aggregate packet is a proposal. [Bootstrap](bootstrap/manifest.tsv),
 [database](database/manifest.tsv), [configuration](configuration/manifest.tsv),
@@ -113,3 +113,19 @@ ellenőrizni. A telepítés és a fogyasztók átállítása külön lépés.
 [STD-001 standalone release](../docs/standards/STD-001/README.md)
 has its own three-file manifest, digest and inventory. Its scope is independent
 of the full candidate packet.
+
+## STD-012 · MCP 0.1.0-rc.1
+
+The combined inventory now covers 43 runtime files in 15 packages across 14 standards.
+The [MCP proposal](mcp/manifest.tsv) contains eight PHP source files, the
+Composer descriptor and the full license. Compare the [digest](mcp/manifest.sha256)
+and [CycloneDX inventory](mcp/bom.json) with the
+[reviewed source](https://github.com/vidakzoltan/Zenit-Tools/commit/d809611572a8dea4b25604e3c7aefd724a43133a).
+Run `python3 tools/mcp_candidate.py` and
+`python3 -m unittest discover -s tests -p test_mcp.py -v` to stage and test
+the [standalone contract](../docs/standards/STD-012/README.md) with PHP 8.2+
+and JSON. The full suite also exercises an independent Composer installation
+when Composer and PHP are available.
+
+Az STD-012 önálló, tízfájlos csomagjelöltje külön jóváhagyásra vár.
+Az ellenőrzés ideiglenes könyvtárban fut. Az aktív kiadási jegyzéket érintetlenül hagyja.

@@ -271,8 +271,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["packages/mcp/README.md"],
-      "tests": [],
+      "documentation": ["docs/standards/STD-012/README.md", "packages/mcp/README.md"],
+      "tests": ["packages/mcp/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },
