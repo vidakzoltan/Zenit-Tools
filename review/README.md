@@ -87,6 +87,20 @@ pontos határát és a kijelentkezést. A munkamenet nevét, tárolóját, a sü
 hatókörét és az időkorlátot a hívó alkalmazás állítja be. A böngésző
 sütijét is az alkalmazás járatja le. Az aktív jegyzék az STD-005 három fájlját tartalmazza.
 
+## STD-006 · Authorization 0.1.0-rc.1
+
+The [candidate manifest](authorization/manifest.tsv) contains the source license,
+the Composer descriptor and `PermissionGate.php` from the
+[reviewed source](https://github.com/vidakzoltan/Zenit-Tools/commit/ffefc757caf82143b6bc0c17506e2744aafdf601).
+Check the [digest](authorization/manifest.sha256) and [CycloneDX inventory](authorization/bom.json)
+with `python3 tools/authorization_candidate.py`. The [contract](../docs/standards/STD-006/README.md)
+requires PHP 7.1 or later. No additional runtime packages are needed.
+
+Az STD-006 önálló, háromfájlos jelölt. A
+`python3 -m unittest discover -s tests -p test_authorization_candidate.py -v`
+parancs ellenőrzi a csomag tartalmát, a módosított fájlok elutasítását és az
+elkülönített PHP-próbát. Az aktív kiadás továbbra is az STD-005.
+
 ## Combined review / Összesített ellenőrzés
 
 Run `python3 tools/review_candidates.py` from a clean LF checkout. The command

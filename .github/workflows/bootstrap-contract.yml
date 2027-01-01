@@ -1,4 +1,4 @@
-name: Bootstrap, configuration, authentication and session candidate contracts
+name: Bootstrap, configuration, authentication, session and authorization contracts
 on:
   pull_request:
     paths:
@@ -6,6 +6,7 @@ on:
       - 'packages/configuration/**'
       - 'packages/authentication/**'
       - 'packages/session/**'
+      - 'packages/authorization/**'
       - '.github/workflows/bootstrap-contract.yml'
   push:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - 'packages/configuration/**'
       - 'packages/authentication/**'
       - 'packages/session/**'
+      - 'packages/authorization/**'
       - '.github/workflows/bootstrap-contract.yml'
 permissions:
   contents: read
@@ -41,3 +43,5 @@ jobs:
       - run: php packages/authentication/tests/contract.php
       - run: php -l packages/session/src/SessionLifecycle.php
       - run: php packages/session/tests/contract.php
+      - run: php -l packages/authorization/src/PermissionGate.php
+      - run: php -n packages/authorization/tests/contract.php
