@@ -310,12 +310,34 @@
           "value": "{\"JavaScript\": \"browser\"}"
         }
       ]
+    },
+    {
+      "type": "library",
+      "name": "zenit-tools/password-management",
+      "version": "0.1.0-rc.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "standard",
+          "value": "STD-033"
+        },
+        {
+          "name": "platform",
+          "value": "{\"ext-hash\": \"*\", \"php\": \">=8.2\"}"
+        }
+      ]
     }
   ],
   "properties": [
     {
       "name": "manifest.sha256",
-      "value": "c4247d1ffab8da9d02cf1211395d58e99e1e612fc7b0e67a358a0ca7d8a0afcf"
+      "value": "87e7e552229af7503d51b13dd6e859d33ce52d45a200f0c13e50cc8ba435e3a1"
     }
   ]
 }

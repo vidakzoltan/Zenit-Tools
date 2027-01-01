@@ -4,6 +4,7 @@ on:
     paths:
       - 'packages/database/**'
       - 'packages/security/**'
+      - 'packages/password-management/**'
       - 'packages/audit/**'
       - 'packages/error-handling/**'
       - 'packages/licensing/**'
@@ -12,6 +13,7 @@ on:
     paths:
       - 'packages/database/**'
       - 'packages/security/**'
+      - 'packages/password-management/**'
       - 'packages/audit/**'
       - 'packages/error-handling/**'
       - 'packages/licensing/**'
@@ -24,12 +26,13 @@ jobs:
       - name: Check PHP and SQLite PDO
         run: php -v && php -m | grep -Fx pdo_sqlite
       - name: Syntax
-        run: find packages/database packages/security packages/audit packages/error-handling packages/licensing -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find packages/database packages/security packages/audit packages/error-handling packages/licensing packages/password-management -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Independent synthetic consumers
         run: |
           php packages/database/tests/contract.php
           php packages/database/tests/prepared-execution.php
           php packages/security/tests/contract.php
+          php -n -d allow_url_fopen=0 packages/password-management/tests/contract.php
           php packages/audit/tests/contract.php
           php packages/error-handling/tests/contract.php
           php packages/licensing/tests/contract.php

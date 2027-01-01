@@ -2,9 +2,9 @@
 
 [Source coverage / Forráslefedettség](SOURCE-STATUS.md) lists runtime files and checks by standard.
 
-[STD-001](STD-001/README.md) `0.1.0-rc.1`, [STD-002](STD-002/README.md) `0.2.0-rc.1`, [STD-003](STD-003/README.md) `0.1.0-rc.1`, [STD-004](STD-004/README.md) `0.1.0-rc.1` and [STD-005](STD-005/README.md) `0.1.0-rc.1` are experimental. The other 27 standards remain candidates.
+[STD-001](STD-001/README.md) `0.1.0-rc.1`, [STD-002](STD-002/README.md) `0.2.0-rc.1`, [STD-003](STD-003/README.md) `0.1.0-rc.1`, [STD-004](STD-004/README.md) `0.1.0-rc.1` and [STD-005](STD-005/README.md) `0.1.0-rc.1` are experimental. The other 28 standards remain candidates.
 
-Az STD-001 `0.1.0-rc.1`, az STD-002 `0.2.0-rc.1`, az STD-003 `0.1.0-rc.1`, az STD-004 `0.1.0-rc.1` és az STD-005 `0.1.0-rc.1` kísérleti kiadás. A többi 27 standard jelölt.
+Az STD-001 `0.1.0-rc.1`, az STD-002 `0.2.0-rc.1`, az STD-003 `0.1.0-rc.1`, az STD-004 `0.1.0-rc.1` és az STD-005 `0.1.0-rc.1` kísérleti kiadás. A többi 28 standard jelölt.
 See the [registry](../../json/standards/registry.json) for identifiers and status. Package boundaries follow source audits.
 The [non-UI contract map](../architecture/non-ui-contracts.hu.md) records backend
 boundaries, including the distinct STD-010 local SQLite motor.
@@ -43,5 +43,6 @@ boundaries, including the distinct STD-010 local SQLite motor.
 | STD-030 | Declarative data-quality evaluation | Adatminőség, teljesség, konzisztencia |
 | STD-031 | PWA and offline capabilities | PWA, app shell, gyorsítótár, offline működés |
 | STD-032 | Chart and diagram engine: statistical and technical visualization | Statisztikai és műszaki diagramok megjelenítése, interakció és exportadapterek |
+| STD-033 | [Password management](STD-033/README.md), credential changes and single-use links | Jelszókezelés, első jelszó, címigazolás és helyreállítás |
 
-P1: STD-001–012; P2: STD-013–029, STD-032; P3: STD-030–031. The lifecycle follows candidate, experimental, stable, deprecated and retired; promotion requires registry and test evidence. Full bilingual per-standard specifications are developed with actual implementations, not empty placeholders. No domain schema or application-specific service belongs in these standards.
+P1 includes STD-001–012 and STD-033. P2 covers STD-013–029 and STD-032. P3 covers STD-030–031. The lifecycle follows candidate, experimental, stable, deprecated and retired; promotion requires registry and test evidence. Full bilingual per-standard specifications are developed with actual implementations, not empty placeholders. No domain schema or application-specific service belongs in these standards.

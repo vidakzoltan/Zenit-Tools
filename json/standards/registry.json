@@ -720,6 +720,30 @@
       "tests": ["packages/chart-diagram-engine/tests/chart-engine.test.js"],
       "consumers": [],
       "replaces": []
+    },
+    {
+      "id": "STD-033",
+      "title": "Password management",
+      "priority": "P1",
+      "status": "candidate",
+      "operations": [
+        "verify password",
+        "set first password",
+        "change password and revoke sessions",
+        "verify email address",
+        "reset password with a single-use link"
+      ],
+      "aliases": ["password-management", "password-recovery"],
+      "owner": null,
+      "package": null,
+      "entrypoint": null,
+      "contract": null,
+      "version": null,
+      "compatibility": [],
+      "documentation": ["docs/standards/STD-033/README.md", "packages/password-management/README.md"],
+      "tests": ["packages/password-management/tests/contract.php"],
+      "consumers": [],
+      "replaces": []
     }
   ]
 }

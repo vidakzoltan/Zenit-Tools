@@ -14,7 +14,7 @@ Five experimental releases are available. Pin the version, source commit and dig
 | [STD-004 · Authentication](docs/standards/STD-004/README.md) | `0.1.0-rc.1` | PHP 7.1+ | [3 files](review/authentication/manifest.tsv) |
 | [STD-005 · Session](docs/standards/STD-005/README.md) | `0.1.0-rc.1` | PHP 7.1+, ext-session | [3 files](review/session/manifest.tsv) |
 
-The [current distribution](release/manifest.tsv) contains STD-005. The other 27 standards remain candidates.
+The [current distribution](release/manifest.tsv) contains STD-005. The other 28 standards remain candidates.
 
 The [review packet](review/README.md) lists exact candidate bytes, pre-release versions and dependencies. [Source coverage](docs/standards/SOURCE-STATUS.md) separates design entries from implemented candidates.
 
@@ -30,6 +30,7 @@ The [review packet](review/README.md) lists exact candidate bytes, pre-release v
 - [STD-008](docs/standards/STD-008/README.md): provider-neutral PHP license entitlement gate.
 - [STD-009](docs/standards/STD-009/README.md): PHP JSON error and diagnostic contract, plus a browser-side JSON response helper.
 - [STD-032](docs/standards/STD-032/README.md) contains the chart standard and renderer contract.
+- [STD-033](docs/standards/STD-033/README.md) covers passwords and single-use account links.
 - [Boost Software License 1.0](LICENSE) (SPDX `BSL-1.0`) covers the project’s own source and accompanying documentation. See [license scope and redistribution](docs/licensing/README.md).
 
 Run `python3 -m unittest discover -s tests -v`, `node --test packages/local-storage-engine/tests/*.test.js` and `python3 tools/release_manifest.py verify` for baseline checks. The PHP candidate contract tests for database, security and audit receipts run in CI. These do not replace licensing, security or full release review.

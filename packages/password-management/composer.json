@@ -1,0 +1,8 @@
+{
+  "name": "zenit-tools/password-management",
+  "description": "Password policy, credential replacement and single-use links (candidate)",
+  "license": "BSL-1.0",
+  "type": "library",
+  "require": {"php": ">=8.2", "ext-hash": "*"},
+  "autoload": {"psr-4": {"ZenitTools\\PasswordManagement\\": "src/"}}
+}

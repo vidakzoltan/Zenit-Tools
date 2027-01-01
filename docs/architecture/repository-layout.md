@@ -48,7 +48,7 @@ packages/
     README.md
 ```
 
-Other candidate names include bootstrap, configuration, authentication, session, authorization, security, licensing, error-handling, audit, mcp, document-engine, import-engine, export-engine data-quality and chart-diagram-engine. All 33 candidate directories are present, including two for STD-010. Final boundaries follow consumer source audits; README-only reservations are permitted, but no empty installable packages or fictitious entrypoints.
+Other candidate names include bootstrap, configuration, authentication, session, authorization, security, licensing, error-handling, audit, mcp, document-engine, import-engine, export-engine, data-quality, chart-diagram-engine and password-management. All 34 candidate directories are present, including two for STD-010. Final boundaries follow consumer source audits; README-only reservations are permitted, but no empty installable packages or fictitious entrypoints.
 
 ## Standalone by design
 
