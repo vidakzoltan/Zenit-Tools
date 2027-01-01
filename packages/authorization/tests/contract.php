@@ -31,6 +31,10 @@ checkDecision(Gate::can('reader', 'view', 'Collection', $archive), false, 'exact
 $studio = ['collection' => ['view' => ['reviewer']], 'room:2' => ['plan.edit' => ['shift-lead_2']]];
 checkDecision(Gate::can('reader', 'view', 'collection', $studio), false, 'policy isolation');
 checkDecision(Gate::can('shift-lead_2', 'plan.edit', 'room:2', $studio), true, 'literal codes');
+$studio['room:2']['archive'] = ['shift-lead_2', false];
+$studio['storage'] = null;
+checkDecision(Gate::can('shift-lead_2', 'plan.edit', 'room:2', $studio), true, 'ignore unrelated rules');
+checkDecision(Gate::can('shift-lead_2', 'archive', 'room:2', $studio), false, 'deny selected invalid rule');
 unset($archive['collection']['view']);
 checkDecision(Gate::can('reader', 'view', 'collection', $archive), false, 'revocation');
 
