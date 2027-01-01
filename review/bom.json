@@ -115,6 +115,28 @@
     },
     {
       "type": "library",
+      "name": "zenit-tools/authorization",
+      "version": "0.1.0-rc.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSL-1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "standard",
+          "value": "STD-006"
+        },
+        {
+          "name": "platform",
+          "value": "{\"php\": \">=7.1\"}"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "zenit-tools/security",
       "version": "0.1.0-rc.1",
       "licenses": [
@@ -315,7 +337,7 @@
   "properties": [
     {
       "name": "manifest.sha256",
-      "value": "c4247d1ffab8da9d02cf1211395d58e99e1e612fc7b0e67a358a0ca7d8a0afcf"
+      "value": "b00f3ac7a64d5eba8d790ff679c3c80167b47b67b2911b3bb13e297da6c4cce2"
     }
   ]
 }

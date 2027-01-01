@@ -1,0 +1,3 @@
+a8c5f70e0f1db124b0d5ba9f3fc084f0c3772340f8ea00d65965c9b6b252c603  json/standards/source-license.json
+381ee55465c71dee355e9d017d5bdd4f87e187f18f54b27bf2def9cc8b2d4d5a  packages/authorization/composer.json
+9511e629722933dfefaf534ccba4fb03c1953da74be6a05bc8409f20b4ea818a  packages/authorization/src/PermissionGate.php

@@ -26,6 +26,7 @@ The [review packet](review/README.md) lists exact candidate bytes, pre-release v
 - [STD-010](docs/standards/STD-010/README.md): public package format and local storage engine design.
 - [Backend contract map](docs/architecture/non-ui-contracts.hu.md): application-neutral operations and boundaries, including the `.zkny` engine.
 - [STD-001](docs/standards/STD-001/README.md): PHP startup preflight.
+- [STD-006](docs/standards/STD-006/README.md) checks explicit role grants for actions on resources. This PHP package is a candidate.
 - [STD-002](docs/standards/STD-002/README.md), [STD-007](docs/standards/STD-007/README.md) and [STD-011](docs/standards/STD-011/README.md): initial PHP database, request security and mutation receipt contracts.
 - [STD-008](docs/standards/STD-008/README.md): provider-neutral PHP license entitlement gate.
 - [STD-009](docs/standards/STD-009/README.md): PHP JSON error and diagnostic contract, plus a browser-side JSON response helper.

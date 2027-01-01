@@ -2,8 +2,8 @@
 
 [Exact files](candidate.tsv) · [SHA-256](candidate.sha256) · [CycloneDX inventory](bom.json) · [Versions and allowlist](packages.json) · [License](../LICENSE)
 
-This packet contains 35 runtime files from 14 packages for 13 standards, their
-14 package descriptors and the complete source license in JSON. STD-010 uses
+This packet contains 36 runtime files from 15 packages for 14 standards, their
+15 package descriptors and the complete source license in JSON. STD-010 uses
 two packages. The aggregate packet is a proposal. [Bootstrap](bootstrap/manifest.tsv),
 [database](database/manifest.tsv), [configuration](configuration/manifest.tsv),
 [authentication](authentication/manifest.tsv) and [session](session/manifest.tsv)
@@ -86,6 +86,20 @@ használja. A próba ellenőrzi az indítást, az azonosítócserét, a lejárat
 pontos határát és a kijelentkezést. A munkamenet nevét, tárolóját, a süti
 hatókörét és az időkorlátot a hívó alkalmazás állítja be. A böngésző
 sütijét is az alkalmazás járatja le. Az aktív jegyzék az STD-005 három fájlját tartalmazza.
+
+## STD-006 · Authorization 0.1.0-rc.1
+
+The [candidate manifest](authorization/manifest.tsv) contains the source license,
+the Composer descriptor and `PermissionGate.php` from the
+[reviewed source](https://github.com/vidakzoltan/Zenit-Tools/commit/ffefc757caf82143b6bc0c17506e2744aafdf601).
+Check the [digest](authorization/manifest.sha256) and [CycloneDX inventory](authorization/bom.json)
+with `python3 tools/authorization_candidate.py`. The [contract](../docs/standards/STD-006/README.md)
+requires PHP 7.1 or later. No additional runtime packages are needed.
+
+Az STD-006 önálló, háromfájlos jelölt. A
+`python3 -m unittest discover -s tests -p test_authorization_candidate.py -v`
+parancs ellenőrzi a csomag tartalmát, a módosított fájlok elutasítását és az
+elkülönített PHP-próbát. Az aktív kiadás továbbra is az STD-005.
 
 ## Combined review / Összesített ellenőrzés
 

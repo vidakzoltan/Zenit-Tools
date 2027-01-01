@@ -1,11 +1,16 @@
 # Authorization
 
-**Status: candidate — reserved source directory, documentation only.**
+**Status: candidate** · PHP 7.1+ · BSL-1.0
 
-Standard reference: STD-006. See the [standard catalog](../../docs/standards/STANDARD-CATALOG.md).
+The [STD-006 contract](../../docs/standards/STD-006/README.md) defines
+the role, action, resource and trusted policy used by
+[`PermissionGate::can`](src/PermissionGate.php). Only an explicit match
+in a valid role list grants access. The caller verifies the identity and
+selects the policy for the current scope.
 
-Resource and capability checks.
+A kapu az alkalmazás által megadott, hitelesített szerepkört vizsgálja.
+Az adott művelethez és erőforráshoz tartozó lista hiányában megtagadja
+a hozzáférést. A jelölt közvetlenül, adatbázis és külső csomag nélkül
+kipróbálható.
 
-Magyarul: Erőforrás- és képességjogosultságok ellenőrzése.
-
-No runtime code, installable package, API, version or released artifact exists here yet. Implementation boundaries and necessary dependencies will be validated by consumer source audits. No application-specific business logic or mandatory project service dependency is allowed.
+Run `php -n packages/authorization/tests/contract.php` from the repository root.

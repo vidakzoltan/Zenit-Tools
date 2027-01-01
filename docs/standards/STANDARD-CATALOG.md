@@ -16,7 +16,7 @@ boundaries, including the distinct STD-010 local SQLite motor.
 | STD-003 | [Configuration](STD-003/README.md): validation and injected settings | Konfigurációs sémák, validálás, környezeti felülírások |
 | STD-004 | [Authentication and SSO](STD-004/README.md): provider-neutral identity | Hitelesítés, bejelentkezés, identitásátadás |
 | STD-005 | [Session](STD-005/README.md): lifecycle, expiry and revocation | Munkamenet, lejárat, megújítás, visszavonás |
-| STD-006 | Authorization: resource and capability checks | Szerepkörök, jogosultságok, erőforrás-hozzáférés |
+| STD-006 | [Authorization](STD-006/README.md) checks an explicit role grant for an action on a resource | Szerepkör ellenőrzése a művelet és az erőforrás alapján, alapértelmezett tiltással |
 | STD-007 | CSRF, escaping and validation | Bemenetvalidálás, kontextusfüggő escaping, CSRF |
 | STD-008 | License interface: provider-neutral entitlements | Licencjogok, lejárat és funkciókapuk |
 | STD-009 | Error handling: safe diagnostics and error contracts | Egységes hibakódok, kivételek, diagnosztika |

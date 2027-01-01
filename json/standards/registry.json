@@ -137,8 +137,8 @@
       "contract": null,
       "version": null,
       "compatibility": [],
-      "documentation": ["packages/authorization/README.md"],
-      "tests": [],
+      "documentation": ["docs/standards/STD-006/README.md", "packages/authorization/README.md"],
+      "tests": ["packages/authorization/tests/contract.php"],
       "consumers": [],
       "replaces": []
     },

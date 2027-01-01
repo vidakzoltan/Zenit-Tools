@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from review_candidates import packet
 from authentication_candidate import build as build_authentication
+from authorization_candidate import build as build_authorization
 from bootstrap_candidate import build
 from configuration_candidate import build as build_configuration
 from database_candidate import FILES as DATABASE_FILES, build as build_database
@@ -106,7 +107,7 @@ class CandidateReview(unittest.TestCase):
         packages = json.loads((ROOT / 'review/packages.json').read_bytes())
         standalone = {'bootstrap': build, 'database': build_database,
                       'configuration': build_configuration, 'authentication': build_authentication,
-                      'session': build_session}
+                      'session': build_session, 'authorization': build_authorization}
         for descriptor in sorted((ROOT / 'packages').glob('*/composer.json')):
             with self.subTest(package=descriptor.parent.name), tempfile.TemporaryDirectory() as work:
                 manifest = json.loads(descriptor.read_bytes())
@@ -154,6 +155,20 @@ class CandidateReview(unittest.TestCase):
                 if descriptor.parent.name == 'session':
                     subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', SESSION_SMOKE],
                                    cwd=work, check=True, timeout=15)
+                if descriptor.parent.name == 'authorization':
+                    subprocess.run(['php', '-n', '-d', 'allow_url_fopen=0', '-r', AUTHORIZATION_SMOKE],
+                                   cwd=work, check=True, timeout=15)
+
+
+AUTHORIZATION_SMOKE = r'''
+namespace GalleryExample;
+require 'vendor/autoload.php';
+use ZenitTools\Authorization\PermissionGate;
+$grants = ['gallery' => ['open' => ['guide'], 'edit' => ['curator']]];
+if (!PermissionGate::can('guide', 'open', 'gallery', $grants)
+    || PermissionGate::can('guide', 'edit', 'gallery', $grants)
+    || PermissionGate::can('guide', 'open', 'studio', $grants)) exit(2);
+'''
 
 
 SESSION_SMOKE = r'''

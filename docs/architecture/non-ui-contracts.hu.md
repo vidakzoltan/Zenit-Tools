@@ -14,7 +14,7 @@ csak publikálható, alkalmazásfüggetlen működési követelmények szerepeln
 | 003 | Típusos, sémával ellenőrzött beállítások; a titkokhoz külön, injektált forrás. | Konkrét kulcsok, privát tároló, felülírási szabály és jogosultság. |
 | 004 | Hitelesítési szolgáltató adapter: identitás, érvényesség, visszavonás. | Jelszós/DB/SSO szolgáltató, központi fiók és termékregisztráció. |
 | 005 | Session indítási/megújítási/kijelentkezési szerződés, cookie-policy. | Élettartam, név, tároló, HTTPS proxy bizalmi határa; titok nem kerül cookie-ba. |
-| 006 | `can(subject, action, resource, context)` döntés: explicit deny az alapérték. | Szerepkörök, licenccsomagok, könyvtárak, eszközök és tulajdonos. |
+| 006 | A [PermissionGate](../standards/STD-006/README.md) a `can(subject, action, resource, context)` döntéshez az alany szerepkörét és az adott hatókör szabálytábláját kapja. Alapértelmezésben tilt. | Szerepkör feloldása, hatókör, licenccsomagok, könyvtárak, eszközök és tulajdonos. |
 | 007 | CSRF és kontextusfüggő HTML-escape; első PHP-implementáció a `packages/security` alatt. | HTTP-mezők, hibaválasz, megjelenítés és URL/JS/CSS szabály. |
 | 008 | Jogosultság/entitlement ellenőrző interfész időponttal és képességgel. | Licenckulcs, értékesítési csomag, központi CLT és offline döntések. |
 | 009 | Gépi hibakód, biztonságos publikus üzenet, belső ok és korreláció különválasztva. | Fordítás, HTTP/MCP státusz és megjelenítés. |

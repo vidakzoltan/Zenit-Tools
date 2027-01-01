@@ -1,0 +1,14 @@
+{
+  "name": "zenit-tools/authorization",
+  "license": "BSL-1.0",
+  "description": "Explicit role checks for actions on resources (candidate)",
+  "type": "library",
+  "require": {
+    "php": ">=7.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "ZenitTools\\Authorization\\": "src/"
+    }
+  }
+}
