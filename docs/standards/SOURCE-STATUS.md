@@ -14,7 +14,7 @@ próbákat jelölik. A tervhez még nem tartozik átvehető kód.
 | STD-003 | [configuration](../../packages/configuration/README.md) | Experimental / Kísérleti 0.1.0-rc.1 (1) | 1 |
 | STD-004 | [authentication](../../packages/authentication/README.md) | Experimental / Kísérleti 0.1.0-rc.1 (1) | 1 |
 | STD-005 | [session](../../packages/session/README.md) | Experimental / Kísérleti 0.1.0-rc.1 (1) | 1 |
-| STD-006 | [authorization](../../packages/authorization/README.md) | Design / Terv | 0 |
+| STD-006 | [authorization](../../packages/authorization/README.md) | Source / Forrás (1) | 1 |
 | STD-007 | [security](../../packages/security/README.md) | Source / Forrás (2) | 1 |
 | STD-008 | [licensing](../../packages/licensing/README.md) | Source / Forrás (3) | 1 |
 | STD-009 | [error-handling](../../packages/error-handling/README.md) | Source / Forrás (2) | 2 |

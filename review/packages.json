@@ -38,6 +38,13 @@
       "SessionLifecycle.php"
     ]
   },
+  "authorization": {
+    "standard": "STD-006",
+    "version": "0.1.0-rc.1",
+    "runtime": [
+      "PermissionGate.php"
+    ]
+  },
   "security": {
     "standard": "STD-007",
     "version": "0.1.0-rc.1",
